@@ -306,13 +306,19 @@ partial class Hauptfenster
         Karte(null, b, null);
     }
 
+    // Meldungen können Pfade mit dem Benutzernamen und in „…“ den Namen eines Favoriten enthalten.
+    public static string Anonym(string t)
+    {
+        t = t.Replace(System.IO.Path.GetDirectoryName(Einst.Exe), "<App-Ordner>").Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "<Profil>");
+        return System.Text.RegularExpressions.Regex.Replace(t, "„.*“", "„…“");
+    }
+
     // Für Fehlermeldungen: bewusst ohne Namen, Pfade und Seriennummern.
     void Diagnose()
     {
         string t = "Display " + Programm.Version + "\r\nWindows " + Environment.OSVersion.Version + "\r\nMotor: " +
             (st.Bekannt ? "Drehwinkel " + st.X + ", Deckel " + st.Y : "nicht verbunden") + (st.Gesperrt ? ", gesperrt" : "") + "\r\nMeldung: " + (st.Meldung ?? "keine");
-        // Fehlermeldungen von Windows können Pfade mit dem Benutzernamen enthalten.
-        t = t.Replace(System.IO.Path.GetDirectoryName(Einst.Exe), "<App-Ordner>").Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "<Profil>");
+        t = Anonym(t);
         try
         {
             Clipboard.SetText(t);

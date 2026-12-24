@@ -144,13 +144,15 @@ class Motor : IDisposable
 
     public void Status()
     {
-        while (Lies(5) != null)
+        // Alte Meldungen verwerfen, aber nicht endlos: Ein gestörtes Gerät könnte ununterbrochen senden.
+        var ende = DateTime.UtcNow.AddSeconds(1);
+        while (DateTime.UtcNow < ende && Lies(5) != null)
         {
         }
 
         if (!Sende(new byte[] { 0x56, 0x01 }))
             throw new Exception("Die Motorsteuerung ist nicht erreichbar.");
-        var ende = DateTime.UtcNow.AddSeconds(2);
+        ende = DateTime.UtcNow.AddSeconds(2);
         while (DateTime.UtcNow < ende)
         {
             var b = Lies(100);

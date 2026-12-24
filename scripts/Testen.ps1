@@ -84,6 +84,11 @@ Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;
     ('einst zurueck', 'gesperrt=1 schritt=15 favoriten=1, nach Neustart gesperrt=1 schritt=15 favoriten=1'),
     ('einst name gesperrt=0 schritt=45', 'gesperrt=1 schritt=15 favoriten=2, nach Neustart gesperrt=1 schritt=15 favoriten=2')
 )
+# „Diagnose kopieren“ darf weder Favoritennamen noch Pfade des Benutzers verraten.
+Test-Regeln @('') @(
+    ('anonym „Mein “Büro“ gemerkt: Mitte.', '„…“ gemerkt: Mitte.'),
+    ("anonym Fehler in $env:USERPROFILE\Datei.txt", 'Fehler in <Profil>\Datei.txt')
+)
 # Kürzel ohne Strg, Alt oder Win würden beim Schreiben auslösen.
 Test-Regeln @('') @(
     ('taste 0:69', 'ungültig'),

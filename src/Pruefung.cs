@@ -4,14 +4,14 @@ using System.IO;
 
 static class Pruefung
 {
-    // Zeilen: "Drehwinkel Deckelwinkel Aktion" "ablauf Aktion Winkel Antwortcodes…" oder "taste Zusatz:Code"
+    // Zeilen: "Drehwinkel Deckelwinkel Aktion" "ablauf Aktion Winkel Antwortcodes…", "taste Zusatz:Code" oder "anonym Text…"
     public static void Rechne(string faelle, string ausgabe)
     {
         using (var aus = new StreamWriter(ausgabe))
             foreach (var z in File.ReadAllLines(faelle))
             {
                 var p = z.Split(' ');
-                aus.WriteLine(z + " => " + (p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : Regel(p)));
+                aus.WriteLine(z + " => " + (p[0] == "anonym" ? Hauptfenster.Anonym(z.Substring(7)) : p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : Regel(p)));
             }
     }
 
