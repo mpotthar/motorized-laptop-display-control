@@ -24,7 +24,7 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 - **Favoriten** für bis zu sechs Stellungen
 - **Tastenkürzel**, frei belegbar und überall in Windows
 - **Modi** Laptop, Tablet und Share
-- **Schutz** durch Motorsperre und Winkelgrenzen, auf Wunsch automatisch nach einer Blockade
+- **Schutz** durch Winkelgrenzen und Motorsperre, die nach einer Blockade automatisch greift
 - **Anpassbar**: Mitte, Drehschritt und Aufklappwinkel
 - **Design** hell, dunkel oder mit hohem Kontrast, in deiner Akzentfarbe
 

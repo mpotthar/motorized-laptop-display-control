@@ -26,7 +26,7 @@ The user interface is in German.
 - **Favorites** for up to six positions
 - **Global hotkeys**, freely assignable
 - **Modes** laptop, tablet and share
-- **Protection** by motor lock and angle limits, optionally automatic after a blockage
+- **Protection** with angle limits and a motor lock that engages after a blockage
 - **Adjustable** center, rotation step and opening angle
 - **Themes** light, dark and high contrast, in your accent color
 
