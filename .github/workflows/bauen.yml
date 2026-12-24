@@ -1,0 +1,73 @@
+name: Bauen und testen
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bauen
+        shell: powershell
+        run: .\scripts\Bauen.ps1
+      - name: Testen (ohne Motor)
+        shell: powershell
+        run: .\scripts\Testen.ps1
+      - name: Paket zusammenstellen
+        shell: powershell
+        run: |
+          # Eigener Ordner im ZIP: Neben der App sollen keine fremden Dateien aus „Downloads“ liegen.
+          New-Item -ItemType Directory paket, Display | Out-Null
+          Copy-Item Display.exe, LICENSE Display
+          Compress-Archive Display paket\Display.zip
+          "$((Get-FileHash paket\Display.zip).Hash)  Display.zip" | Set-Content paket\SHA256.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Display
+          path: paket
+          retention-days: 14
+
+  veroeffentlichen:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: bauen
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Display
+          path: paket
+      - name: Release anlegen
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # v2.0.0-beta.1 wird eine Vorabversion von 2.0.0
+          $v, $zusatz = $env:GITHUB_REF_NAME.TrimStart('v') -split '-', 2
+          Expand-Archive paket\Display.zip pruefung
+          if ((Get-Item pruefung\Display\Display.exe).VersionInfo.FileVersion -ne "$v.0") { throw "Tag $v passt nicht zu Version.cs" }
+          $alles = [IO.File]::ReadAllText("$PWD\CHANGELOG.md")
+          $m = [regex]::Match($alles, "(?ms)^## $([regex]::Escape($v))\s*\r?\n(.*?)(?=^## |\z)")
+          if (-not $m.Success) { throw "Kein Eintrag fuer $v im CHANGELOG" }
+          $kopf = [IO.File]::ReadAllText("$PWD\.github\release-kopf.md")
+          [IO.File]::WriteAllText("$PWD\notiz.md", $kopf + "`n" + $m.Groups[1].Value)
+          $titel = "Version $v" + $(if ($zusatz) { " ($zusatz)" })
+          $art = if ($zusatz) { '--prerelease' } else { '--latest' }
+          gh release create $env:GITHUB_REF_NAME paket\Display.zip paket\SHA256.txt --verify-tag --title $titel --notes-file notiz.md $art
+          if ($LASTEXITCODE -ne 0) { exit 1 }

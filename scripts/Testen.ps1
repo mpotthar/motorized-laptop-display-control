@@ -1,0 +1,128 @@
+﻿# Prüft Schutzregeln, Abläufe, Einstellungen, Oberfläche und Installation. Das Gerät wird dabei nicht angesprochen.
+param([string]$Exe = "$(Split-Path $PSScriptRoot)\Display.exe")
+
+$ordner = Join-Path ([IO.Path]::GetTempPath()) "display-test-$PID"
+New-Item -ItemType Directory $ordner -Force | Out-Null
+$script:gut = 0
+$script:schlecht = 0
+
+function Test-Fall($name, $ok) {
+    if ($ok) { $script:gut++ } else { $script:schlecht++; "FEHLER: $name" }
+}
+
+function Start-App([string[]]$argumente) {
+    Start-Process $Exe -ArgumentList $argumente -PassThru
+}
+
+function Wait-App($prozess, [int]$sekunden = 15) {
+    if (-not $prozess.WaitForExit($sekunden * 1000)) {
+        $prozess.Kill()
+        $script:schlecht++
+        'FEHLER: Die App hängt'
+    }
+}
+
+# Fall: "Drehwinkel Deckelwinkel Aktion", "ablauf Aktion Winkel Antwortcodes" oder "einst …", danach der erwartete Textteil
+function Test-Regeln([string[]]$ini, $faelle, [string]$datei) {
+    $basis = "$ordner\$([guid]::NewGuid().ToString('N'))"
+    if (-not $datei) {
+        $datei = "$basis.ini"
+        [IO.File]::WriteAllLines($datei, $ini)
+    }
+    [IO.File]::WriteAllLines("$basis.txt", [string[]]@($faelle | ForEach-Object { $_[0] }))
+    Wait-App (Start-App '--pruefe', "`"$datei`"", "`"$basis.txt`"", "`"$basis.out`"")
+    $aus = @([IO.File]::ReadAllLines("$basis.out"))
+    for ($i = 0; $i -lt $faelle.Count; $i++) {
+        Test-Fall "$($faelle[$i][0]) -> $($aus[$i])" ("$($aus[$i])" -like "*$($faelle[$i][1])*")
+    }
+}
+
+# Langsame Teile laufen nebenher
+$vorschau = Start-App '--vorschau', "`"$ordner\bilder`""
+$installation = Start-App '--einrichten-test', "`"$ordner\inst`""
+
+# --- Schutzregeln und Abläufe
+Test-Regeln @('') @(
+    ('0 111 links', '56-02-F2-80-F2-86'),
+    ('175 111 links', 'Ziel 180'),
+    ('180 111 links', 'BLOCKIERT'),
+    ('-90 111 rechts', 'BLOCKIERT'),
+    ('0 111 mitte', 'nichts zu tun'),
+    ('0 80 links', 'BLOCKIERT'),
+    ('30 111 zu', 'BLOCKIERT'),
+    ('0 111 zu', '56-04-53-00'),
+    ('0 111 tablet', '56-04-60-00'),
+    ('0 111 fav:1', 'BLOCKIERT'),
+    ('0 111 unsinn', 'BLOCKIERT'),
+    ('ablauf tablet 0 5', 'MELDUNG'),
+    ('ablauf share 0 0', 'share; fertig'),
+    ('ablauf auf 0 0', 'auf; fertig')
+)
+Test-Regeln @('gesperrt=1') @(
+    ('0 111 links', 'BLOCKIERT'),
+    ('0 111 laptop', 'BLOCKIERT')
+)
+Test-Regeln @('maxlinks=45', 'maxrechts=30', 'mindeckel=999', 'schritt=abc') @(
+    ('40 125 links', 'Ziel 45'),
+    ('0 125 winkel:-90', 'Ziel -30'),
+    ('0 125 share', 'BLOCKIERT'),
+    ('0 111 links', 'BLOCKIERT')
+)
+Test-Regeln @('ersatzweg=1', 'aufwinkel=125', 'fav.1=45;120;Test') @(
+    ('ablauf tablet 0 5 5', 'tablet; winkel:180; tablet; MELDUNG'),
+    ('ablauf share 0 5', 'share; winkel:180; fertig'),
+    ('ablauf laptop 180 4', 'laptop; winkel:0; fertig'),
+    ('ablauf auf 111 0', 'deckel:125; fertig'),
+    ('0 111 fav:1', 'Ziel 45/Deckel 120'),
+    ('0 111 deckel:170', 'Deckel 135'),
+    ('0 60 deckel:120', 'BLOCKIERT')
+)
+
+# --- Einstellungen
+Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;', '=', 'ohne Gleichheitszeichen') @(
+    ('einst sperre', 'gesperrt=1 schritt=30 favoriten=1, nach Neustart gesperrt=1 schritt=30 favoriten=1'),
+    ('einst zurueck', 'gesperrt=1 schritt=15 favoriten=1, nach Neustart gesperrt=1 schritt=15 favoriten=1'),
+    ('einst name gesperrt=0 schritt=45', 'gesperrt=1 schritt=15 favoriten=2, nach Neustart gesperrt=1 schritt=15 favoriten=2')
+)
+# Kürzel ohne Strg, Alt oder Win würden beim Schreiben auslösen.
+Test-Regeln @('') @(
+    ('taste 0:69', 'ungültig'),
+    ('taste 4:69', 'ungültig'),
+    ('taste 3:69', 'Strg + Alt + E'),
+    ('taste 0:112', 'F1')
+)
+# Lässt sich die Datei nicht schreiben, gilt die Sperre trotzdem.
+Test-Regeln @() @(, ('einst sperre', 'gesperrt=1 schritt=15')) "$ordner\gibt\es\nicht.ini"
+
+# Ein anderes Programm hält die Datei fest: im Zweifel gesperrt, und nichts wird überschrieben.
+$belegt = "$ordner\belegt.ini"
+[IO.File]::WriteAllLines($belegt, [string[]]@('gesperrt=1', 'schritt=30'))
+$griff = [IO.File]::Open($belegt, 'Open', 'Read', 'None')
+Test-Regeln @() @(('0 111 links', 'BLOCKIERT Der Motor ist gesperrt'), ('0 111 laptop', 'BLOCKIERT Der Motor ist gesperrt')) $belegt
+$griff.Close()
+Test-Fall 'belegte Datei unverändert' ((Get-Content $belegt) -contains 'schritt=30')
+
+# --- Installation in einen Testordner
+Wait-App $installation
+$app = "$ordner\inst\Lokal\Programs\MotorizedDisplayControl"
+Test-Fall 'App kopiert' (Test-Path "$app\Display.exe")
+Test-Fall 'Startmenü' (Test-Path "$ordner\inst\Start\Display\Display.lnk")
+Test-Fall 'Desktop' (Test-Path "$ordner\inst\Desktop\Display.lnk")
+if (Test-Path "$app\Display.exe") {
+    Set-Content "$app\Fremd.txt" 'bleibt'
+    Set-Content "$app\Einstellungen.ini" ''
+    Wait-App (Start-App '--deinstallieren-test', "`"$ordner\inst`"")
+    for ($i = 0; $i -lt 40 -and (Test-Path "$app\Display.exe"); $i++) { Start-Sleep -Milliseconds 250 }
+    Test-Fall 'App entfernt' (-not (Test-Path "$app\Display.exe"))
+    Test-Fall 'Verknüpfungen entfernt' (-not (Test-Path "$ordner\inst\Desktop\Display.lnk"))
+    Test-Fall 'Einstellungen entfernt' (-not (Test-Path "$app\Einstellungen.ini"))
+    Test-Fall 'fremde Datei bleibt' (Test-Path "$app\Fremd.txt")
+}
+
+# --- Oberfläche: alle Seiten in beiden Designs zeichnen
+Wait-App $vorschau 40
+Test-Fall "Oberfläche zeichnen $(if (Test-Path "$ordner\bilder\Fehler.txt") { Get-Content "$ordner\bilder\Fehler.txt" -TotalCount 2 })" (@(Get-ChildItem "$ordner\bilder\*.png" -ErrorAction SilentlyContinue).Count -eq 20)
+
+Remove-Item $ordner -Recurse -Force -ErrorAction SilentlyContinue
+"$script:gut bestanden, $script:schlecht fehlgeschlagen"
+exit ([int]($script:schlecht -gt 0))

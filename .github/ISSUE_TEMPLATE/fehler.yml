@@ -1,0 +1,36 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bitte keine persönlichen Daten:** keine Namen, E-Mail-Adressen, Seriennummern oder Pfade mit deinem Benutzernamen. Screenshots nur vom App-Fenster.
+  - type: input
+    id: version
+    attributes:
+      label: Version der App
+      description: Steht unter Windows-Einstellungen → Apps → Installierte Apps
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: Was hast du gemacht, und was ist passiert?
+      description: Welcher Knopf oder welches Kürzel? Was stand unten im Fenster?
+    validations:
+      required: true
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Passende Zeilen aus Protokoll.txt
+      description: Liegt in %LOCALAPPDATA%\Programs\MotorizedDisplayControl. Nur die Zeilen zum Fehler, sie enthalten Uhrzeiten.
+      render: text
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe geprüft, dass keine persönlichen Daten enthalten sind.
+          required: true

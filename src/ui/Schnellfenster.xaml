@@ -1,0 +1,56 @@
+<!-- Schnellfenster am Infosymbol, aufgebaut wie die Schnelleinstellungen von Windows 11. -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Display Schnellzugriff" Width="360" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" Foreground="{DynamicResource Text}">
+  <Border x:Name="Wurzel">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Margin="24,24,24,18">
+
+        <Border x:Name="Leiste" CornerRadius="5" Padding="12,9,12,10" Margin="0,0,0,18" BorderThickness="1" BorderBrush="{DynamicResource KartenKante}" Visibility="Collapsed">
+          <DockPanel>
+            <TextBlock x:Name="LeisteZeichen" Style="{StaticResource Zeichen}" Margin="0,0,10,0"/>
+            <TextBlock x:Name="Meldung" TextWrapping="Wrap" FontSize="12" LineHeight="17" VerticalAlignment="Center" AutomationProperties.AutomationId="k_meldung" AutomationProperties.LiveSetting="Polite"/>
+          </DockPanel>
+        </Border>
+
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="16"/><RowDefinition/></Grid.RowDefinitions>
+          <Button x:Name="laptop" Style="{StaticResource Kachel}" Tag="Laptop"><Path Style="{StaticResource Zeichnung}" Data="{StaticResource BildLaptop}"/></Button>
+          <Button x:Name="tablet" Grid.Column="2" Style="{StaticResource Kachel}" Tag="Tablet"><Path Style="{StaticResource Zeichnung}" Data="{StaticResource BildTablet}"/></Button>
+          <Button x:Name="share" Grid.Column="4" Style="{StaticResource Kachel}" Tag="Share"><Path Style="{StaticResource Zeichnung}" Data="{StaticResource BildShare}"/></Button>
+          <Button x:Name="auf" Grid.Row="2" Style="{StaticResource Kachel}" Tag="Aufklappen"><Path Style="{StaticResource Zeichnung}" Data="{StaticResource BildAuf}"/></Button>
+          <Button x:Name="zu" Grid.Row="2" Grid.Column="2" Style="{StaticResource Kachel}" Tag="Zuklappen"><Path Style="{StaticResource Zeichnung}" Data="{StaticResource BildZu}"/></Button>
+          <ToggleButton x:Name="Schloss" Grid.Row="2" Grid.Column="4" Style="{StaticResource Kachel}" Tag="Motorsperre" AutomationProperties.AutomationId="k_schloss" AutomationProperties.Name="Motorsperre"><TextBlock x:Name="SchlossZeichen" Text="&#xE785;" Style="{StaticResource Zeichen}" FontSize="18"/></ToggleButton>
+        </Grid>
+
+        <!-- Drehwinkel: links am Regler heisst links am Geraet -->
+        <Grid Margin="0,22,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+          <Button x:Name="links" Style="{StaticResource Symbolknopf}" Content="&#xE76B;" FontSize="13" Margin="-8,0,0,0"/>
+          <Slider x:Name="Regler" Grid.Column="1" Style="{StaticResource Regler}" Margin="4,0" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.AutomationId="k_regler" AutomationProperties.Name="Drehwinkel"/>
+          <Button x:Name="rechts" Grid.Column="2" Style="{StaticResource Symbolknopf}" Content="&#xE76C;" FontSize="13" Margin="0,0,-8,0"/>
+        </Grid>
+        <DockPanel Margin="0,2,0,0">
+          <Button x:Name="mitte" DockPanel.Dock="Right" Style="{StaticResource Knopf}" Content="Zur Mitte" FontSize="12" MinHeight="28" Padding="10,2,10,4"/>
+          <TextBlock x:Name="Winkel" Text="–" VerticalAlignment="Center" FontWeight="SemiBold" AutomationProperties.AutomationId="k_winkel"/>
+        </DockPanel>
+
+        <StackPanel x:Name="FavBereich" Margin="0,18,0,0">
+          <TextBlock Text="Favoriten" FontSize="12" Foreground="{DynamicResource Leise}" Margin="0,0,0,8"/>
+          <UniformGrid x:Name="Favoriten" Columns="2" Margin="-4"/>
+        </StackPanel>
+      </StackPanel>
+
+      <Border Grid.Row="1" Height="48" Background="{DynamicResource Fuss}" BorderBrush="{DynamicResource Trenner}" BorderThickness="0,1,0,0">
+        <DockPanel Margin="24,0,12,0">
+          <Button x:Name="Einstellungen" DockPanel.Dock="Right" Style="{StaticResource Symbolknopf}" Content="&#xE713;" ToolTip="Einstellungen" AutomationProperties.Name="Einstellungen" AutomationProperties.AutomationId="k_einst"/>
+          <Button x:Name="App" DockPanel.Dock="Right" Style="{StaticResource Symbolknopf}" Content="&#xE8A7;" ToolTip="App öffnen" AutomationProperties.Name="App öffnen" AutomationProperties.AutomationId="k_app"/>
+          <TextBlock x:Name="Deckel" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Leise}" AutomationProperties.AutomationId="k_deckel"/>
+        </DockPanel>
+      </Border>
+      <ProgressBar x:Name="Lauf" Grid.Row="0" Style="{StaticResource Lauf}" VerticalAlignment="Top" Visibility="Collapsed" AutomationProperties.Name="Das Display bewegt sich"/>
+    </Grid>
+  </Border>
+</Window>

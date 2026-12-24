@@ -1,0 +1,9 @@
+Inoffizielles Projekt. Es stammt nicht von Lenovo, ist nicht mit Lenovo verbunden und wird von Lenovo nicht unterstützt oder geprüft.
+
+Lenovo und ThinkBook sind Marken ihrer Inhaber. Windows ist eine Marke der Microsoft-Unternehmensgruppe. Die Namen stehen hier nur, um das unterstützte Gerät und System zu benennen.
+
+Das App-Symbol und die Zeichnungen für Laptop, Tablet, Share, Aufklappen und Zuklappen sind eigene Arbeiten dieses Projekts. Alle übrigen Symbole zeigt die App mit der Schrift „Segoe Fluent Icons“, die zu Windows 11 gehört. Die Schrift wird nicht mitgeliefert.
+
+Die App enthält keine Dateien und keinen Code des Geräteherstellers und keine fremden Bibliotheken. Sie nutzt nur das .NET Framework, das zu Windows gehört.
+
+Die App bewegt ein mechanisches Bauteil. Halte den Weg des Displays frei, einen Not-Halt gibt es nicht. Die Benutzung geschieht auf eigene Verantwortung.
