@@ -40,7 +40,6 @@ Bewegungen mit angepasster Mitte sind bisher nur im Demo-Modus getestet.
 - Neu: Installation per Doppelklick, Deinstallation über Windows
 - Neu: Anleitung, Hilfe und Datenschutzhinweise
 
-
 ## 1.0.0
 
 - Drehen, Modi und Deckel per App, Tastenkürzel und Infosymbol

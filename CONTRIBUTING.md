@@ -7,7 +7,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 ```
 
-`Bauen.ps1` erzeugt `Display.exe`. `Testen.ps1` prüft Schutzregeln, Abläufe, Einstellungen, Oberfläche und die Installation in einem Testordner, **ohne den Motor anzusprechen**. Aus dem Quellordner läuft die App ohne Installation.
+`Bauen.ps1` erzeugt `Display.exe`. `Testen.ps1` prüft Schutzregeln, Abläufe, Einstellungen, Oberfläche, die Installation in einem Testordner und die Links der Doku, **ohne den Motor anzusprechen**. Aus dem Quellordner läuft die App ohne Installation.
 
 ## Aufbau
 
@@ -43,6 +43,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 
 ## Neue Version veröffentlichen
 
-1. Nummer in `src/Version.cs` und `CHANGELOG.md` anpassen und per Pull-Request auf `main` bringen.
+1. Nummer in `src/Version.cs`, `CHANGELOG.md` und `.github/ISSUE_TEMPLATE/fehler.yml` anpassen und per Pull-Request auf `main` bringen.
 2. Tag setzen, zum Beispiel `git tag v2.1.0`, und hochladen: `git push origin v2.1.0`. Mit Zusatz, etwa `v2.1.0-beta.1`, wird es eine Vorabversion.
 3. GitHub baut, testet und veröffentlicht `Display.zip` mit Prüfsumme automatisch.

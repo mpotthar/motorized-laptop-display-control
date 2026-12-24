@@ -17,16 +17,32 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 
 ## Funktionen
 
-<img src="docs/bilder/drehung.svg" align="right" width="250" alt="Animation: Das Display dreht sich, von oben gesehen">
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/drehen.svg" width="44" alt=""><br><b>Drehen und Klappen</b><br>mit Live-Anzeige der Winkel</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schnellfenster.svg" width="44" alt=""><br><b>Schnellfenster</b><br>direkt an der Taskleiste</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/favoriten.svg" width="44" alt=""><br><b>Favoriten</b><br>für bis zu sechs Stellungen</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/tasten.svg" width="44" alt=""><br><b>Tastenkürzel</b><br>frei belegbar, überall in Windows</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/modi.svg" width="44" alt=""><br><b>Modi</b><br>Laptop, Tablet und Share</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schutz.svg" width="44" alt=""><br><b>Schutz</b><br>Winkelgrenzen und Motorsperre nach einer Blockade</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/anpassen.svg" width="44" alt=""><br><b>Anpassbar</b><br>Mitte, Drehschritt und Aufklappwinkel</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/design.svg" width="44" alt=""><br><b>Design</b><br>hell, dunkel oder hoher Kontrast</td>
+</tr>
+</table>
 
-- **Drehen und Klappen** mit Live-Anzeige der Winkel
-- **Schnellfenster** direkt an der Taskleiste
-- **Favoriten** für bis zu sechs Stellungen
-- **Tastenkürzel**, frei belegbar und überall in Windows
-- **Modi** Laptop, Tablet und Share
-- **Schutz** durch Winkelgrenzen und Motorsperre, die nach einer Blockade automatisch greift
-- **Anpassbar**: Mitte, Drehschritt und Aufklappwinkel
-- **Design** hell, dunkel oder mit hohem Kontrast, in deiner Akzentfarbe
+## Bewegung
+
+<img src="docs/bilder/drehung.svg" align="right" width="230" alt="Animation: Das Display dreht sich, von oben gesehen">
+
+Das Display dreht bis zu 180° nach links und 90° nach rechts. Beide Grenzen lassen sich enger stellen.
+
+- **Laptop** richtet das Display zu dir aus.
+- **Share** dreht es zum Gegenüber.
+- **Tablet** dreht es um und legt es flach auf das Gerät. Zurück geht es nur über **Laptop**, Drehen ist so lange gesperrt.
+
+Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder freigibst.
 
 <br clear="right">
 
@@ -61,6 +77,13 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 | <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Drehen |
 | <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>Pos1</kbd> | Zur Mitte |
 | <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / Tablet / Share |
+
+## Fragen und Probleme
+
+- [Windows warnt vor der Datei](docs/hilfe.md#windows-warnt-vor-der-datei)
+- [Was eine Meldung bedeutet](docs/hilfe.md#meldungen)
+- [Tablet oder Share geht nicht](docs/anleitung.md#tablet-und-share)
+- [Fehler melden oder Idee vorschlagen](../../issues/new/choose)
 
 ## Entwicklung
 
