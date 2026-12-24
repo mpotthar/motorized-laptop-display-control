@@ -4,6 +4,9 @@ using System;
 // Gilt fuer App, Tastenkuerzel und Verknuepfungen. Sprachbefehle und Plus Center von Lenovo laufen daran vorbei.
 static class Schutz
 {
+    // Weiter offen liegt das Display flach auf dem Gerät, etwa im Tablet-Modus, und stößt beim Drehen an. Nur "laptop" richtet es vorher auf.
+    const int FlachAb = 145;
+
     // Gerätewinkel, der für den Nutzer die Mitte ist
     public static int Mitte
     {
@@ -117,6 +120,8 @@ static class Schutz
 
         if (drehen && !deckel && y < Einst.Zahl("mindeckel"))
             throw new Exception("Deckel nur " + y + "° offen, Drehen ab " + Einst.Zahl("mindeckel") + "°");
+        if (drehen && !deckel && y >= FlachAb && Math.Abs(ziel - x) > 1)
+            throw new Exception("Deckel zu weit offen (" + y + "°). Erst „Laptop“ wählen");
         if ((aktion == "share" || aktion == "tablet") && Einst.Zahl("maxlinks") < 180)
             throw new Exception("Grenze links steht unter 180°");
         if (aktion == "zu" && Einst.An("zumitte") && Math.Abs(x) > 5)

@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 2.0.3
+
+- Behoben: Aus dem Tablet-Modus drehte die App direkt zu einem Favoriten oder Winkel, dabei stieß das Display an. Drehen geht jetzt erst, wenn „Laptop“ das Display aufgerichtet hat
+
 ## 2.0.2
 
 - Behoben: Meldete das Gerät selbst eine Blockade, wurde der Motor nicht gesperrt und der Drehbefehl einmal wiederholt. Jetzt stoppt die App sofort und sperrt den Motor

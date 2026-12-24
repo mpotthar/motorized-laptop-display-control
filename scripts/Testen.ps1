@@ -115,6 +115,19 @@ foreach ($fall in @(
     )) { Test-Regeln @('') @(, $fall) }
 Test-Regeln @('blockadesperre=0') @(, ('fehler 1 0 -1 90 28 90 180', '(Ziel 180° links) | gesperrt=0'))
 
+# Tablet-Modus: Flach aufliegend stößt das Display beim Drehen an. Erlaubt sind nur Laptop und das Aufrichten auf der Stelle.
+Test-Regeln @('fav.1=-2;133;Test') @(
+    ('178 184 fav:1', 'BLOCKIERT Deckel zu weit offen'),
+    ('178 184 mitte', 'BLOCKIERT Deckel zu weit offen'),
+    ('178 184 rechts', 'BLOCKIERT Deckel zu weit offen'),
+    ('178 184 winkel:45', 'BLOCKIERT Deckel zu weit offen'),
+    ('0 184 hinten', 'BLOCKIERT Deckel zu weit offen'),
+    ('0 145 links', 'BLOCKIERT Deckel zu weit offen'),
+    ('0 144 links', 'Ziel 15'),
+    ('178 184 laptop', '56-04-54-00'),
+    ('178 184 deckel:120', 'Ziel 178/Deckel 120')
+)
+
 # --- Einstellungen
 Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;', '=', 'ohne Gleichheitszeichen') @(
     ('einst sperre', 'gesperrt=1 schritt=30 favoriten=1, nach Neustart gesperrt=1 schritt=30 favoriten=1'),

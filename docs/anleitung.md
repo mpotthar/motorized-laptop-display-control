@@ -41,6 +41,8 @@ Unter **Tastenkürzel** änderbar. Sie wirken, solange die App läuft.
 
 Lehnt das Gerät einen dieser Modi ab, hilft **Ersatzweg für Tablet und Share** in den Einstellungen: Die App dreht dann selbst auf 180°. Beim Tablet-Modus muss das Display danach eventuell von Hand heruntergeklappt werden.
 
+Aus dem Tablet-Modus geht es nur über **Laptop** zurück. Drehen und Favoriten sind so lange gesperrt, weil das flach liegende Display sonst anstößt.
+
 ## Schutz
 
 | Einstellung | Wirkung |
