@@ -434,7 +434,8 @@ partial class Hauptfenster
         var b = new Button
         {
             Style = (Style)ziel.FindResource("Knopf"),
-            Margin = new Thickness(vor == "k_" ? 4 : 3),
+            Margin = vor == "k_" ? new Thickness(6, 4, 6, 4) : new Thickness(3),
+            FontSize = vor == "k_" ? 12 : 14,
             Tag = a,
             ToolTip = f.Name + ": " + f.Lage,
             Content = new TextBlock { Text = f.Name, TextTrimming = TextTrimming.CharacterEllipsis }

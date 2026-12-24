@@ -124,19 +124,19 @@ static class Stil
     {
         "Grund", "Fluegrund", "Ebene", "Text", "Leise", "Aus", "Flaeche", "FlaecheHover", "FlaecheDruck", "Kante", "Karte", "KartenKante",
         "Hauch", "HauchDruck", "Trenner", "Stark", "Spur", "SchalterAus", "Griff", "Panel", "Geraet", "GeraetInnen", "Menue", "MenueKante", "Fuss",
-        "Schleier", "Fehler", "FehlerGrund", "Achtung", "AchtungGrund", "Hinweis"
+        "Schleier", "Fehler", "FehlerGrund", "Achtung", "AchtungGrund", "Hinweis", "Toenung", "FussKante"
     };
     static readonly string[] Dunkle =
     {
-        "#202020", "#2A2A2A", "#4C3A3A3A", "#FFFFFF", "#C5FFFFFF", "#5DFFFFFF", "#0FFFFFFF", "#17FFFFFF", "#08FFFFFF", "#15FFFFFF", "#0DFFFFFF", "#22000000",
-        "#0FFFFFFF", "#0AFFFFFF", "#15FFFFFF", "#8BFFFFFF", "#33FFFFFF", "#19000000", "#454545", "#F3F3F3", "#26FFFFFF", "#40000000", "#2C2C2C", "#33FFFFFF", "#26000000",
-        "#80000000", "#FF99A4", "#442726", "#FCE100", "#433519", "#14FFFFFF"
+        "#202020", "#282A2D", "#4C3A3A3A", "#FFFFFF", "#C5FFFFFF", "#5DFFFFFF", "#0FFFFFFF", "#17FFFFFF", "#08FFFFFF", "#15FFFFFF", "#0DFFFFFF", "#22000000",
+        "#0FFFFFFF", "#0AFFFFFF", "#15FFFFFF", "#8BFFFFFF", "#33FFFFFF", "#19000000", "#454545", "#F3F3F3", "#26FFFFFF", "#40000000", "#2C2C2C", "#33FFFFFF", "#2D000000",
+        "#80000000", "#FF99A4", "#442726", "#FCE100", "#433519", "#14FFFFFF", "#E6242629", "#40000000"
     };
     static readonly string[] Helle =
     {
         "#F3F3F3", "#EEF1F5", "#80FFFFFF", "#E4000000", "#9E000000", "#5C000000", "#B3FFFFFF", "#80F9F9F9", "#4DF9F9F9", "#1A000000", "#B3FFFFFF", "#12000000",
         "#0A000000", "#06000000", "#14000000", "#72000000", "#2B000000", "#06000000", "#FFFFFF", "#3A3A3A", "#22000000", "#B3FFFFFF", "#F9F9F9", "#22000000", "#0A000000",
-        "#4D000000", "#C42B1C", "#FDE7E9", "#9D5D00", "#FFF4CE", "#B3FFFFFF"
+        "#4D000000", "#C42B1C", "#FDE7E9", "#9D5D00", "#FFF4CE", "#B3FFFFFF", "#D9EEF1F5", "#14000000"
     };
 
     public static void Farben(ResourceDictionary r, bool dunkel)
@@ -165,7 +165,7 @@ static class Stil
         Color fenster = SystemColors.WindowColor, text = SystemColors.WindowTextColor, wahl = SystemColors.HighlightColor;
         foreach (var n in Namen)
             Setze(r, n, fenster);
-        foreach (var n in new[] { "Text", "Leise", "Kante", "KartenKante", "Trenner", "Stark", "Spur", "Panel", "Geraet", "MenueKante", "Fehler", "Achtung" })
+        foreach (var n in new[] { "Text", "Leise", "Kante", "KartenKante", "Trenner", "Stark", "Spur", "Panel", "Geraet", "MenueKante", "Fehler", "Achtung", "FussKante" })
             Setze(r, n, text);
         Setze(r, "Aus", SystemColors.GrayTextColor);
         foreach (var n in new[] { "Akzent", "AkzentHover", "AkzentDruck" })

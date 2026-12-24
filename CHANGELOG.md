@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 2.0.2
+
+- Behoben: Meldete das Gerät selbst eine Blockade, wurde der Motor nicht gesperrt und der Drehbefehl einmal wiederholt. Jetzt stoppt die App sofort und sperrt den Motor
+- Meldung bei einer Blockade: „Blockiert bei …“ statt „Bewegung vom Gerät abgelehnt“
+- Schnellfenster in Farbe, Abständen und Aufteilung an die Schnelleinstellungen von Windows 11 angeglichen
+
 ## 2.0.1
 
 - Behoben: Ein Klick auf den Regler im Schnellfenster bewegte das Display nicht

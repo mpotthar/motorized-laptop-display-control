@@ -172,6 +172,20 @@ static class Schutz
             throw new Exception("Gedreht. Jetzt von Hand herunterklappen");
     }
 
+    // Das Gerät meldet je Achse einen Fehler: 1 heißt unterwegs stehen geblieben, 2 gar nicht erst angenommen.
+    // Hat sich das Display vor dem Fehler bewegt, war in jedem Fall etwas im Weg.
+    public static bool IstBlockade(int fx, int fy, int x0, int y0, int x, int y)
+    {
+        return fx == 1 || fy == 1 || Math.Abs(x - x0) > 2 || Math.Abs(y - y0) > 2;
+    }
+
+    public static Exception Geraetefehler(int fx, int fy, int x0, int y0, int x, int y, int ziel, int zielY)
+    {
+        if (IstBlockade(fx, fy, x0, y0, x, y))
+            return Blockade(x, ziel, y, zielY);
+        return new Exception("Bewegung vom Gerät abgelehnt (Fehler " + fx + "/" + fy + ")");
+    }
+
     public static Exception Blockade(int x, int ziel, int y, int zielY)
     {
         string t = "Blockiert bei " + Steuerung.WinkelText(x) + ", Deckel " + y + "° (Ziel " + Steuerung.WinkelText(ziel) + (zielY < 0 ? "" : ", Deckel " + zielY + "°") + ")";

@@ -202,7 +202,6 @@
         <ControlTemplate TargetType="Slider">
           <Grid Background="Transparent">
             <Border Height="4" CornerRadius="2" Background="{DynamicResource Stark}" VerticalAlignment="Center"/>
-            <Border Width="2" Height="10" CornerRadius="1" Background="{DynamicResource Stark}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             <Canvas x:Name="Fuellung" Height="4" VerticalAlignment="Center"/>
             <Track x:Name="PART_Track">
               <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource ReglerTeil}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
