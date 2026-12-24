@@ -21,6 +21,7 @@ Stimmt sie mit `SHA256.txt` aus dem Release überein: **Weitere Informationen** 
 | … gerade nicht möglich (Code 5) | [Tablet und Share](anleitung.md#tablet-und-share) |
 | Bewegung vom Gerät abgelehnt (Fehler 2/2) | Deckel auf etwa 110° stellen, erneut versuchen |
 | Deckel nur … offen | Deckel weiter öffnen |
+| Deckel zu weit offen | **Laptop** wählen, danach drehen |
 | Motorsteuerung nicht gefunden | Notebook neu starten. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist |
 
 ## Tastenkürzel reagieren nicht
