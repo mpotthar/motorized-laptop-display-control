@@ -21,7 +21,8 @@ $png = [byte[]]::new([BitConverter]::ToInt32($ico, $e + 8))
 
 function Farbe($hex) { [Drawing.ColorTranslator]::FromHtml($hex) }
 
-function Titelbild($datei, $breite, $hoehe, $thema, $rund) {
+# $rand: So viel bleibt am Bildrand frei. GitHub schneidet das Vorschaubild je nach Ort zu und empfiehlt 80 Pixel.
+function Titelbild($datei, $breite, $hoehe, $thema, $rund, $rand) {
     $f = if ($thema -eq 'dunkel') { @('#0B1220', '#1D3B8F', '#FFFFFF', '#B9C8EA') } else { @('#F4F7FF', '#BFD2FF', '#0F1B33', '#44557A') }
     $b = [Drawing.Bitmap]::new($breite, $hoehe)
     $g = [Drawing.Graphics]::FromImage($b)
@@ -42,14 +43,14 @@ function Titelbild($datei, $breite, $hoehe, $thema, $rund) {
     $s = $hoehe / 640
     $haupt = [Drawing.Image]::FromFile("$roh\steuerung-$thema.png")
     $schnell = [Drawing.Image]::FromFile("$roh\schnellfenster-$thema.png")
-    $hb = 690 * $s; $hh = $hb * $haupt.Height / $haupt.Width
-    $sb = 268 * $s; $sh = $sb * $schnell.Height / $schnell.Width
-    $x = $breite - $hb - 34 * $s
+    $hb = $(if ($rand) { 600 } else { 690 }) * $s; $hh = $hb * $haupt.Height / $haupt.Width
+    $sb = $(if ($rand) { 230 } else { 268 }) * $s; $sh = $sb * $schnell.Height / $schnell.Width
+    $x = $breite - $hb - $(if ($rand) { $rand + 12 } else { 34 }) * $s
     $g.DrawImage($haupt, [Drawing.RectangleF]::new($x, ($hoehe - $hh) / 2 - 14 * $s, $hb, $hh))
-    $g.DrawImage($schnell, [Drawing.RectangleF]::new($breite - $sb - 16 * $s, $hoehe - $sh - 18 * $s, $sb, $sh))
+    $g.DrawImage($schnell, [Drawing.RectangleF]::new($breite - $sb - $(if ($rand) { $rand } else { 16 }) * $s, $hoehe - $sh - $(if ($rand) { $rand } else { 18 }) * $s, $sb, $sh))
 
     $symbol = [Drawing.Image]::FromFile("$ziel\symbol.png")
-    $l = 64 * $s
+    $l = $(if ($rand) { $rand } else { 64 }) * $s
     $g.DrawImage($symbol, [Drawing.RectangleF]::new($l, 118 * $s, 104 * $s, 104 * $s))
     $gross = [Drawing.Font]::new('Segoe UI Semibold', 58 * $s, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
     $klein = [Drawing.Font]::new('Segoe UI', 25 * $s, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
@@ -63,8 +64,8 @@ function Titelbild($datei, $breite, $hoehe, $thema, $rund) {
     $b.Dispose()
 }
 
-Titelbild 'titel-dunkel.png' 1280 640 'dunkel' $true
-Titelbild 'titel-hell.png' 1280 640 'hell' $true
-Titelbild 'vorschau.png' 1280 640 'dunkel' $false
+Titelbild 'titel-dunkel.png' 1280 640 'dunkel' $true 0
+Titelbild 'titel-hell.png' 1280 640 'hell' $true 0
+Titelbild 'vorschau.png' 1280 640 'dunkel' $false 80
 Remove-Item $roh -Recurse -Force
 'Bilder erneuert'

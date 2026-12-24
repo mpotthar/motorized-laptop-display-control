@@ -1,6 +1,7 @@
 // Rechnet Schutzregeln und Abläufe ohne Gerät durch. Genutzt von scripts/Testen.ps1.
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -97,7 +98,7 @@ static class Pruefung
             foreach (var z in File.ReadAllLines(faelle))
             {
                 var p = z.Split(' ');
-                aus.WriteLine(z + " => " + (p[0] == "anonym" ? Hauptfenster.Anonym(z.Substring(7)) : p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : Regel(p)));
+                aus.WriteLine(z + " => " + (p[0] == "anonym" ? Hauptfenster.Anonym(z.Substring(7)) : p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : p[0] == "fehler" ? Fehler(p) : Regel(p)));
             }
     }
 
@@ -116,6 +117,14 @@ static class Pruefung
         Einst.Datei = datei;
         Einst.Laden();
         return jetzt + ", nach Neustart " + Stand();
+    }
+
+    // "fehler fx fy x0 y0 x y Ziel": Fehlercodes des Geräts, Stellung vorher und nachher
+    static string Fehler(string[] p)
+    {
+        Einst.Laden();
+        var z = Array.ConvertAll(p.Skip(1).ToArray(), int.Parse);
+        return Schutz.Geraetefehler(z[0], z[1], z[2], z[3], z[4], z[5], z[6], -1).Message + " | " + Stand();
     }
 
     static string Stand()

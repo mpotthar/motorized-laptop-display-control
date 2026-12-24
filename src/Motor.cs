@@ -232,8 +232,20 @@ class Motor : IDisposable
             if (b != null && b[0] == 0x56 && b[1] == cmd[1])
             {
                 Notiz("<- " + BitConverter.ToString(b, 0, 10));
-                uint fx = (BitConverter.ToUInt32(b, 2) >> 26) & 3, fy = (BitConverter.ToUInt32(b, 6) >> 22) & 3;
-                if ((fx != 0 || fy != 0) && cmd[1] == 0x02 && !zweiter && !fahrt)
+                int fx = (int)(BitConverter.ToUInt32(b, 2) >> 26) & 3, fy = (int)(BitConverter.ToUInt32(b, 6) >> 22) & 3;
+                bool fehler = fx != 0 || fy != 0;
+                if (fehler)
+                    try
+                    {
+                        Status(); // wo steht das Display jetzt?
+                    }
+                    catch (Exception)
+                    {
+                        // Ohne Antwort zählt der zuletzt gemeldete Winkel. Die Sperre darf daran nicht scheitern.
+                    }
+
+                // Nur ein Befehl, den das Gerät gar nicht angenommen hat, wird wiederholt. Gegen ein Hindernis fährt der Motor nicht noch einmal.
+                if (fehler && cmd[1] == 0x02 && !zweiter && !fahrt && !bewegt && !Schutz.IstBlockade(fx, fy, x0, y0, X, Y))
                 {
                     zweiter = true;
                     cmd = Schutz.Drehbefehl(ziel, -1);
@@ -243,8 +255,10 @@ class Motor : IDisposable
                     continue;
                 }
 
-                if (fx != 0 || fy != 0)
-                    throw new Exception("Bewegung vom Gerät abgelehnt (Fehler " + fx + "/" + fy + ")");
+                if (fehler && bewegt)
+                    throw Schutz.Blockade(X, ziel, Y, fahrt ? zielY : -1);
+                if (fehler)
+                    throw Schutz.Geraetefehler(fx, fy, x0, y0, X, Y, ziel, fahrt ? zielY : -1);
                 Angekommen(cmd[1] == 0x02, ziel, fahrt ? zielY : -1);
                 return cmd[1] == 0x04 ? b[2] & 15 : 0;
             }

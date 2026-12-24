@@ -105,6 +105,16 @@ Test-Regeln @('mittelage=3', 'fav.1=-90;110;Rand') @(
 Test-Regeln @('mittelage=-2', 'maxlinks=0', 'maxrechts=0') @(, ('10 111 mitte', 'Ziel 0'))
 Test-Regeln @('mittelage=90') @(, ('50 111 winkel:-999', 'Ziel -8'))
 
+# Fehler vom Gerät: Blockade sperrt den Motor, eine reine Ablehnung nicht. Der erste Fall ist eine echte Blockade beim Drehen auf 180°.
+foreach ($fall in @(
+        @('fehler 1 0 -1 90 28 90 180', 'Blockiert bei 28° links, Deckel 90° (Ziel 180° links). Motor gesperrt | gesperrt=1'),
+        @('fehler 1 0 0 110 0 110 45', 'Motor gesperrt | gesperrt=1'),
+        @('fehler 0 1 0 110 0 100 0', 'Motor gesperrt | gesperrt=1'),
+        @('fehler 2 2 0 110 12 110 45', 'Motor gesperrt | gesperrt=1'),
+        @('fehler 2 2 0 130 1 130 15', 'abgelehnt (Fehler 2/2) | gesperrt=0')
+    )) { Test-Regeln @('') @(, $fall) }
+Test-Regeln @('blockadesperre=0') @(, ('fehler 1 0 -1 90 28 90 180', '(Ziel 180° links) | gesperrt=0'))
+
 # --- Einstellungen
 Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;', '=', 'ohne Gleichheitszeichen') @(
     ('einst sperre', 'gesperrt=1 schritt=30 favoriten=1, nach Neustart gesperrt=1 schritt=30 favoriten=1'),

@@ -130,6 +130,12 @@ class Schnellfenster
     {
         Stil.Farben(W.Resources, Stil.SystemDunkel);
         Stil.Rahmen(W, Stil.SystemDunkel, Stil.Acryl, "Fluegrund");
+        // Das Acryl von Windows ist für eigene Fenster deutlich heller als das der Schnelleinstellungen.
+        var wurzel = F<Border>("Wurzel");
+        if (W.Background == Brushes.Transparent)
+            wurzel.SetResourceReference(Border.BackgroundProperty, "Toenung");
+        else
+            wurzel.Background = null;
     }
 
     void Oeffne(string seite)
@@ -237,6 +243,7 @@ class Schnellfenster
         // Nur zeigen, was sonst nirgends zu sehen ist: Die Sperre steht schon auf ihrer Kachel.
         leiste.Zeige(st.Art == Ton.Info || st.Meldung == Steuerung.SperrText ? null : st.Meldung, st.Art);
         deckel.Text = st.Bekannt ? "Deckel " + st.Y + "° offen" : st.Meldung == null ? "Verbinde …" : "Nicht verbunden";
+        winkel.Visibility = st.Bekannt ? Visibility.Visible : Visibility.Collapsed;
         if (!st.Arbeitet)
             halt = null;
         if (!st.Bekannt)
@@ -261,11 +268,10 @@ class Schnellfenster
         }
 
         var u = F<UniformGrid>("Favoriten");
-        u.Children.Clear();
+        u.Children.RemoveRange(1, u.Children.Count - 1); // der erste Knopf ist „Zur Mitte“
         favoriten.Clear();
         foreach (var f in Favorit.Alle())
             favoriten.Add(Hauptfenster.FavoritKnopf(f, "k_", st, u));
-        F<StackPanel>("FavBereich").Visibility = favoriten.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void FavoritenGeaendert()
