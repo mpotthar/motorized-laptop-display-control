@@ -48,7 +48,7 @@ static class Vorschau
             Abseits(schnell.W);
             schnell.Zeige();
             Aufnehmen((FrameworkElement)schnell.W.Content, null, "Fluegrund", Path.Combine(ordner, "schnellfenster-" + thema + ".png"));
-            app.Steuerung.Melde("Zum Zuklappen innerhalb von 5 Sekunden noch einmal auslösen.", Ton.Achtung);
+            app.Steuerung.Melde("Zum Zuklappen noch einmal auslösen", Ton.Achtung);
             Aufnehmen((FrameworkElement)schnell.W.Content, null, "Fluegrund", Path.Combine(ordner, "schnellfenster-meldung-" + thema + ".png"));
 
             var setup = Einrichtung.Fenster(true, null, null, null);

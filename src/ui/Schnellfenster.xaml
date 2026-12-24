@@ -29,7 +29,7 @@
         <Grid Margin="0,22,0,0">
           <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
           <Button x:Name="links" Style="{StaticResource Symbolknopf}" Content="&#xE76B;" FontSize="13" Margin="-8,0,0,0"/>
-          <Slider x:Name="Regler" Grid.Column="1" Style="{StaticResource Regler}" Margin="4,0" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.AutomationId="k_regler" AutomationProperties.Name="Drehwinkel"/>
+          <Slider x:Name="Regler" Grid.Column="1" Style="{StaticResource Regler}" Margin="4,0" Minimum="-1" Maximum="1" AutomationProperties.AutomationId="k_regler" AutomationProperties.Name="Drehwinkel"/>
           <Button x:Name="rechts" Grid.Column="2" Style="{StaticResource Symbolknopf}" Content="&#xE76C;" FontSize="13" Margin="0,0,-8,0"/>
         </Grid>
         <DockPanel Margin="0,2,0,0">

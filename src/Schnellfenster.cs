@@ -56,6 +56,7 @@ class Schnellfenster
     readonly Stopwatch gleiten = new Stopwatch();
     DateTime zuSeit = DateTime.MinValue;
     bool zieht, setzt, gleitet;
+    double? halt; // Reglerstellung, die bis zum Ende der Bewegung stehen bleibt
     int endX, endY, wegY;
 
     T F<T>(string n) where T : class
@@ -109,8 +110,15 @@ class Schnellfenster
         };
         W.SizeChanged += delegate
         {
-            if (W.IsVisible && !gleitet)
-                Platzieren(0);
+            if (!W.IsVisible)
+                return;
+            // Die neue Höhe gilt hier schon, das Fenster selbst wächst aber erst danach.
+            Platzieren(gleitet ? (double?)null : 0);
+            W.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (W.IsVisible && !gleitet)
+                    Platzieren(0);
+            }));
         };
         Farben();
         var h = new WindowInteropHelper(W).Handle;
@@ -130,7 +138,36 @@ class Schnellfenster
         app.Oeffnen(seite);
     }
 
-    // --- Regler. Links am Regler heißt links am Gerät, deshalb ist der Wert gespiegelt.
+    // --- Regler von -1 (ganz links) bis 1 (ganz rechts). Beide Hälften sind gleich breit, damit die Mitte in der Mitte liegt.
+
+    static double Stelle1(int x)
+    {
+        double ab = x - Schutz.Mitte, links = Schutz.Links - Schutz.Mitte, rechts = Schutz.Mitte - Schutz.Rechts;
+        if (Math.Abs(ab) <= 1)
+            return 0;
+        return ab > 0 ? -Math.Min(1, ab / Math.Max(1, links)) : Math.Min(1, -ab / Math.Max(1, rechts));
+    }
+
+    static int WinkelVon(double r)
+    {
+        double ab = r < 0 ? -r * (Schutz.Links - Schutz.Mitte) : -r * (Schutz.Mitte - Schutz.Rechts);
+        return Math.Max(Schutz.Rechts, Math.Min(Schutz.Links, (int)Math.Round(ab / 5) * 5 + Schutz.Mitte));
+    }
+
+    void Loslassen()
+    {
+        if (!zieht)
+            return;
+        zieht = false;
+        int ziel = WinkelVon(regler.Value);
+        if (Math.Abs(ziel - st.X) > 1)
+        {
+            halt = Stelle1(ziel);
+            st.Los("winkel:" + ziel);
+        }
+
+        Zeigen();
+    }
 
     void ReglerEinrichten()
     {
@@ -147,19 +184,18 @@ class Schnellfenster
         {
             Fuellen();
             if (zieht && !setzt)
-                winkel.Text = Steuerung.WinkelText(-(int)regler.Value);
+                winkel.Text = Steuerung.WinkelText(WinkelVon(regler.Value));
         };
-        regler.PreviewMouseLeftButtonDown += delegate { zieht = true; };
-        regler.PreviewMouseLeftButtonUp += delegate
+        // Beim Klick auf die Leiste meldet WPF das Ereignis schon als erledigt, deshalb ausdrücklich auch dann zuhören.
+        regler.AddHandler(UIElement.PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler((s, e) => zieht = regler.IsEnabled), true);
+        regler.MouseLeave += delegate
         {
-            if (!zieht)
-                return;
-            zieht = false;
-            int ziel = -(int)regler.Value;
-            if (ziel != st.X)
-                st.Los("winkel:" + ziel);
-            Zeigen();
+            if (Mouse.Captured == null)
+                Loslassen();
         };
+        // Erst auswerten, wenn der Regler selbst mit dem Loslassen fertig ist. Sonst schiebt er den Knopf danach noch einmal weg.
+        regler.AddHandler(UIElement.PreviewMouseLeftButtonUpEvent, new MouseButtonEventHandler((s, e) => W.Dispatcher.BeginInvoke(new Action(Loslassen))), true);
+        regler.AddHandler(Mouse.LostMouseCaptureEvent, new MouseEventHandler((s, e) => W.Dispatcher.BeginInvoke(new Action(Loslassen))), true);
         regler.PreviewKeyDown += (s, e) =>
         {
             // Pfeiltasten drehen in Schritten, statt den Regler nur optisch zu verschieben.
@@ -175,10 +211,10 @@ class Schnellfenster
     // Gefüllt ist die Strecke zwischen Mitte und Knopf, denn die Mitte ist hier null.
     void Fuellen()
     {
-        double spanne = regler.Maximum - regler.Minimum, breite = regler.ActualWidth - 20;
-        if (spanne <= 0 || breite <= 0)
+        double breite = regler.ActualWidth - 20;
+        if (breite <= 0)
             return;
-        double mitte = 10 + breite * -regler.Minimum / spanne, ort = 10 + breite * (regler.Value - regler.Minimum) / spanne;
+        double mitte = 10 + breite / 2, ort = mitte + breite / 2 * regler.Value;
         Canvas.SetLeft(fuellung, Math.Min(mitte, ort));
         fuellung.Width = Math.Abs(ort - mitte);
     }
@@ -198,21 +234,25 @@ class Schnellfenster
         schloss.IsChecked = st.Gesperrt;
         F<TextBlock>("SchlossZeichen").Text = st.Gesperrt ? "\uE72E" : "\uE785";
         F<ProgressBar>("Lauf").Visibility = st.Arbeitet ? Visibility.Visible : Visibility.Collapsed;
-        leiste.Zeige(st.Meldung, st.Art);
-        deckel.Text = st.Bekannt ? "Deckel " + st.Y + "° offen" : "Nicht verbunden";
-        if (zieht || !st.Bekannt)
+        // Nur zeigen, was sonst nirgends zu sehen ist: Die Sperre steht schon auf ihrer Kachel.
+        leiste.Zeige(st.Art == Ton.Info || st.Meldung == Steuerung.SperrText ? null : st.Meldung, st.Art);
+        deckel.Text = st.Bekannt ? "Deckel " + st.Y + "° offen" : st.Meldung == null ? "Verbinde …" : "Nicht verbunden";
+        if (!st.Arbeitet)
+            halt = null;
+        if (!st.Bekannt)
+            return;
+        F<Button>("mitte").IsEnabled = frei && Math.Abs(st.X - Schutz.Mitte) > 1;
+        if (zieht)
             return;
         setzt = true;
-        regler.Value = -st.X;
+        regler.Value = halt ?? Stelle1(st.X);
         setzt = false;
         winkel.Text = Steuerung.WinkelText(st.X);
     }
 
     void Auffrischen()
     {
-        int links = Einst.Zahl("maxlinks"), rechts = Einst.Zahl("maxrechts"), schritt = Einst.Zahl("schritt");
-        regler.Minimum = -links;
-        regler.Maximum = rechts;
+        int schritt = Einst.Zahl("schritt");
         foreach (var n in new[] { "links", "rechts" })
         {
             var b = F<Button>(n);
@@ -273,8 +313,12 @@ class Schnellfenster
         bool weich = Stil.Bewegung;
         Platzieren(weich ? 1 : 0);
         Stil.Verhuellen(W, false);
-        SetForegroundWindow(h);
-        W.Activate();
+        if (Stil.Fest == null)
+        {
+            SetForegroundWindow(h);
+            W.Activate();
+        }
+
         if (!weich)
             return;
         gleitet = true;
@@ -321,17 +365,24 @@ class Schnellfenster
     }
 
     // In die Ecke bei der Taskleiste, egal an welcher Bildschirmseite sie liegt.
-    void Platzieren(double rest)
+    // Ohne rest ändert sich nur das Ziel, die laufende Bewegung holt es ein.
+    void Platzieren(double? rest)
     {
-        Rechteck r;
-        GetWindowRect(new WindowInteropHelper(W).Handle, out r);
         var s = Bildschirm();
         double skala = VisualTreeHelper.GetDpi(W).DpiScaleX;
-        int rand = (int)(12 * skala), breite = r.Rechts - r.Links, hoehe = r.Unten - r.Oben;
+        int rand = (int)(12 * skala), breite = (int)Math.Round(W.ActualWidth * skala), hoehe = (int)Math.Round(W.ActualHeight * skala);
         bool oben = s.Arbeit.Oben > s.Ganz.Oben, links = s.Arbeit.Links > s.Ganz.Links;
         endX = links ? s.Arbeit.Links + rand : s.Arbeit.Rechts - breite - rand;
         endY = oben ? s.Arbeit.Oben + rand : Math.Max(s.Arbeit.Oben, s.Arbeit.Unten - hoehe - rand);
         wegY = (int)((oben ? -40 : 40) * skala);
-        Setze(rest);
+        if (rest.HasValue)
+            Setze(rest.Value);
+    }
+
+    public Rechteck Ort()
+    {
+        Rechteck r;
+        GetWindowRect(new WindowInteropHelper(W).Handle, out r);
+        return r;
     }
 }

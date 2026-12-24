@@ -31,6 +31,7 @@ static class Einst
         { "mindeckel", "90" },
         { "pause", "1" },
         { "aufwinkel", "110" },
+        { "mittelage", "0" },
         // Tasten: Zusatztasten (1 Alt, 2 Strg, 4 Umschalt, 8 Win) : virtueller Tastencode
         { "taste.links", "3:37" },
         { "taste.rechts", "3:39" },
@@ -48,7 +49,8 @@ static class Einst
         { "maxrechts", new[] { 0, 90, 15 } },
         { "mindeckel", new[] { 70, 120, 5 } },
         { "pause", new[] { 0, 10, 1 } },
-        { "aufwinkel", new[] { 90, 135, 5 } }
+        { "aufwinkel", new[] { 90, 135, 5 } },
+        { "mittelage", new[] { -4, 4, 1 } }
     };
 
     public static void Laden()
@@ -96,7 +98,7 @@ static class Einst
         if (Datei == null)
             return;
         if (unlesbar) // nicht mit Standardwerten überschreiben
-            throw new IOException("Die Einstellungen lassen sich gerade nicht lesen. Versuch es gleich noch einmal.");
+            throw new IOException("Einstellungen gerade nicht lesbar");
         string neu = Datei + ".neu";
         var zeilen = werte.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value);
         for (int i = 0;; i++)

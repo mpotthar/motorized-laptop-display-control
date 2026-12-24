@@ -1,5 +1,16 @@
 # Änderungsverlauf
 
+## 2.0.1
+
+- Behoben: Ein Klick auf den Regler im Schnellfenster bewegte das Display nicht
+- Behoben: Das Schnellfenster wanderte über die Taskleiste, wenn eine Meldung erschien
+- Behoben: Befehle direkt nach einer Bewegung gingen verloren, jetzt warten sie die Pause ab
+- Neu: Mitte um bis zu 4° anpassbar, die Höchstwinkel bleiben eingehalten
+- Die Mitte liegt auf dem Regler in der Mitte, „Zur Mitte“ ist dort deaktiviert
+- Texte in App, Installation und Anleitung gekürzt
+
+Bewegungen mit angepasster Mitte sind bisher nur im Demo-Modus getestet.
+
 ## 2.0.0
 
 - Neu gestaltet im Stil von Windows 11: Hauptfenster mit Seitenleiste, Schnellfenster wie die Schnelleinstellungen
@@ -10,8 +21,6 @@
 - Sparsamer: Ist kein Fenster offen, ruht die App vollständig
 - Verbindet sich nach dem Ruhezustand von selbst neu
 - Lizenz: MIT
-
-Die neue Oberfläche ist bisher nur im Demo-Modus getestet, nicht am Gerät.
 
 ## 1.1.0
 

@@ -5,27 +5,27 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Bitte keine persönlichen Daten:** keine Namen, E-Mail-Adressen, Seriennummern oder Pfade mit deinem Benutzernamen. Screenshots nur vom App-Fenster.
+        Bitte ohne persönliche Daten wie Namen, Seriennummern oder Benutzerpfade.
   - type: input
     id: version
     attributes:
       label: Version der App
-      description: Steht unter Windows-Einstellungen → Apps → Installierte Apps
-      placeholder: 1.1.0
+      description: Steht unter „Info und Lizenz“
+      placeholder: 2.0.1
     validations:
       required: true
   - type: textarea
     id: was
     attributes:
       label: Was hast du gemacht, und was ist passiert?
-      description: Welcher Knopf oder welches Kürzel? Was stand unten im Fenster?
+      description: Welcher Knopf oder welches Kürzel? Welche Meldung stand da?
     validations:
       required: true
   - type: textarea
     id: protokoll
     attributes:
       label: Passende Zeilen aus Protokoll.txt
-      description: Liegt in %LOCALAPPDATA%\Programs\MotorizedDisplayControl. Nur die Zeilen zum Fehler, sie enthalten Uhrzeiten.
+      description: Liegt in %LOCALAPPDATA%\Programs\MotorizedDisplayControl. Nur die Zeilen zum Fehler.
       render: text
   - type: checkboxes
     id: check

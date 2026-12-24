@@ -34,6 +34,9 @@ static class Programm
                     Probe(a[1]);
                     Pruefung.Rechne(a[2], a[3]);
                     return 0;
+                case "--pruefe-fenster": // <Ausgabe>
+                    Probe(null);
+                    return Oberflaeche(app => Pruefung.Fenster(app, a[1]));
                 case "--deinstallieren":
                     return Oberflaeche(app => Einrichtung.Deinstallieren());
                 case "--einrichten-test": // <Ordner>

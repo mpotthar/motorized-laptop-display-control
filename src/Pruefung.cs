@@ -1,9 +1,95 @@
 // Rechnet Schutzregeln und Abläufe ohne Gerät durch. Genutzt von scripts/Testen.ps1.
 using System;
 using System.IO;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
 
 static class Pruefung
 {
+    static bool Warte(Func<bool> fertig, int ms)
+    {
+        var ende = DateTime.UtcNow.AddMilliseconds(ms);
+        while (!fertig())
+        {
+            if (DateTime.UtcNow > ende)
+                return false;
+            Application.Current.Dispatcher.Invoke(new Action(() => { }), DispatcherPriority.ApplicationIdle);
+            Thread.Sleep(10);
+        }
+
+        return true;
+    }
+
+    static void Maus(UIElement e, RoutedEvent art)
+    {
+        e.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, Environment.TickCount, MouseButton.Left) { RoutedEvent = art });
+    }
+
+    // Bedient das Schnellfenster im Demo-Modus so, wie es ungeduldige Nutzer tun: schnell hintereinander.
+    public static void Fenster(Application wpf, string ausgabe)
+    {
+        Stil.Fest = "dunkel";
+        Stil.Farben(wpf.Resources, true);
+        Einst.Setze("mittelage", "-2");
+        var app = new Anwendung(wpf);
+        var st = app.Steuerung;
+        st.Starten();
+        var f = app.Schnell = new Schnellfenster(app);
+        f.Zeige();
+        var regler = (Slider)f.W.FindName("Regler");
+        var mitte = (Button)f.W.FindName("mitte");
+        Func<bool> steht = () => st.Bekannt && !st.Arbeitet;
+        using (var aus = new StreamWriter(ausgabe))
+        {
+            Action<string, bool> sage = (name, ok) => aus.WriteLine((ok ? "ok " : "FEHLER ") + name);
+            Warte(steht, 3000);
+            Warte(() => false, 300);
+
+            var vorher = f.Ort();
+            st.Melde("Eine lange Meldung, die über mehrere Zeilen läuft und das Fenster deutlich höher macht als vorher", Ton.Fehler);
+            Warte(() => false, 300);
+            var hoch = f.Ort();
+            st.Ruhe();
+            Warte(() => false, 300);
+            var nachher = f.Ort();
+            sage("Fenster wächst nach oben", hoch.Oben < vorher.Oben && hoch.Unten == vorher.Unten);
+            sage("Fenster kommt zurück", nachher.Oben == vorher.Oben && nachher.Unten == vorher.Unten);
+
+            st.Los("winkel:28");
+            Warte(steht, 4000);
+            st.Los("links");
+            sage("Befehl in der Pause angenommen", st.Arbeitet);
+            sage("Befehl in der Pause ausgeführt (" + (Warte(steht, 5000) ? "" + st.X : "hängt") + ")", st.X == 43);
+
+            Maus(regler, UIElement.PreviewMouseLeftButtonDownEvent);
+            regler.Value = 0.5;
+            Maus(regler, UIElement.PreviewMouseLeftButtonUpEvent);
+            Warte(() => st.Arbeitet, 1000);
+            bool bleibt = Math.Abs(regler.Value - 0.5) < 0.03;
+            Warte(steht, 6000);
+            sage("Regler dreht (" + st.X + ")", st.X == -47);
+            sage("Regler bleibt am Ziel", bleibt && Math.Abs(regler.Value - 0.5) < 0.03);
+
+            Einst.Setze("gesperrt", true);
+            st.Ruhe();
+            sage("Sperre ohne Meldungskasten", ((Border)f.W.FindName("Leiste")).Visibility == Visibility.Collapsed && !regler.IsEnabled);
+            Einst.Setze("gesperrt", false);
+            st.Ruhe();
+
+            st.Los("mitte");
+            Warte(steht, 6000);
+            sage("Eigene Mitte (" + st.X + ")", st.X == -2 && regler.Value == 0 && !mitte.IsEnabled && ((TextBlock)f.W.FindName("Winkel")).Text == "Mitte");
+            var ende = f.Ort();
+            sage("Fenster ist nicht gewandert", ende.Oben == vorher.Oben && ende.Links == vorher.Links);
+        }
+
+        app.Beendet = true;
+        f.W.Close();
+    }
+
     // Zeilen: "Drehwinkel Deckelwinkel Aktion" "ablauf Aktion Winkel Antwortcodes…", "taste Zusatz:Code" oder "anonym Text…"
     public static void Rechne(string faelle, string ausgabe)
     {
@@ -63,6 +149,12 @@ static class Pruefung
                 schritte += q + "; ";
                 if (q.StartsWith("deckel:"))
                     return 0;
+                if (q == "hinten" || q == "mitte")
+                {
+                    winkel = q == "mitte" ? Schutz.Mitte : 180;
+                    return 0;
+                }
+
                 if (!q.StartsWith("winkel:"))
                     return int.Parse(p[naechster++]);
                 winkel = int.Parse(q.Substring(7));

@@ -97,14 +97,15 @@ static class Einrichtung
         var p = new StackPanel { Margin = new Thickness(28, 20, 28, 24) };
         alles.Children.Add(p);
         Text(p, vorhanden != null ? "Display aktualisieren" : "Display installieren", "Text", 24, 0).FontWeight = FontWeights.SemiBold;
-        Text(p, vorhanden != null ? "Installiert ist Version " + vorhanden + ", neu ist " + Programm.Version + ". Deine Einstellungen und Favoriten bleiben." : "Dreht und klappt das motorisierte Display per Klick, Tastenkürzel oder über das Symbol neben der Uhr.", "Leise", 14, 8);
+        Text(p, vorhanden != null ? "Version " + vorhanden + " → " + Programm.Version : "Version " + Programm.Version, "Leise", 14, 8);
 
         var z = new DockPanel();
-        var zeichen = new TextBlock { Text = geraet ? "\uE73E" : "\uE7BA", Style = (Style)Application.Current.FindResource("Zeichen"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 12, 0) };
-        zeichen.SetResourceReference(TextBlock.ForegroundProperty, geraet ? "Akzent" : "Achtung");
+        var zeichen = new TextBlock { Text = "\uE7BA", Style = (Style)Application.Current.FindResource("Zeichen"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 12, 0) };
+        zeichen.SetResourceReference(TextBlock.ForegroundProperty, "Achtung");
         z.Children.Add(zeichen);
-        z.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen(geraet ? "Dein Notebook wird unterstützt." : "Die Motorsteuerung wurde nicht gefunden. Die App bewegt nur das Display des ThinkBook Plus G7 Auto Twist. Ausprobieren kannst du sie trotzdem."));
-        p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Margin = new Thickness(0, 18, 0, 4), Child = z });
+        z.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen("Motorsteuerung nicht gefunden. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist."));
+        if (!geraet)
+            p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Margin = new Thickness(0, 18, 0, 0), Child = z });
 
         var auto = new CheckBox { Style = (Style)Application.Current.FindResource("Schalter"), VerticalAlignment = VerticalAlignment.Center, IsChecked = vorhanden != null && Einst.AutostartVon(ZielExe) };
         Hauptfenster.Benennen(auto, "i_auto", "Mit Windows starten");
@@ -112,10 +113,7 @@ static class Einrichtung
         DockPanel.SetDock(auto, Dock.Right);
         a.Children.Add(auto);
         a.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen("Mit Windows starten"));
-        p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Child = a });
-
-        Text(p, "Halte rund ums Display Platz frei, wenn du es bewegst. Beim Installieren bewegt sich nichts, und Administratorrechte sind nicht nötig.", "Leise", 12, 16);
-        Text(p, "Freie Software unter der MIT-Lizenz, ohne Gewähr und nicht von Lenovo. Die Texte stehen in der App unter „Info und Lizenz“.", "Leise", 12, 8);
+        p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Margin = new Thickness(0, geraet ? 18 : 4, 0, 0), Child = a });
 
         var k = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2 };
         var fuss = new Border { Padding = new Thickness(24, 20, 24, 20), BorderThickness = new Thickness(0, 1, 0, 0), Child = k };
@@ -129,7 +127,7 @@ static class Einrichtung
         });
         los.IsEnabled = geraet;
         los.IsDefault = true;
-        Knopf(k, "Knopf", "Ohne Motor testen", "i_demo", () =>
+        Knopf(k, "Knopf", "Demo", "i_demo", () =>
         {
             f.Close();
             demo();
@@ -185,7 +183,7 @@ static class Einrichtung
             catch (IOException)
             {
                 if (i >= 8)
-                    throw new Exception("Die alte Version läuft noch. Beende sie über das Symbol neben der Uhr und versuch es noch einmal.");
+                    throw new Exception("Display läuft noch. Bitte beenden und erneut versuchen.");
                 Thread.Sleep(500);
             }
 
@@ -215,7 +213,7 @@ static class Einrichtung
 
     public static void Deinstallieren()
     {
-        if (MessageBox.Show("Display von diesem Notebook entfernen?\n\nEinstellungen und Favoriten werden mit gelöscht.", "Display", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
+        if (MessageBox.Show("Display deinstallieren?\n\nEinstellungen und Favoriten werden gelöscht.", "Display", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
             return;
         Entfernen();
         MessageBox.Show("Display wurde entfernt.", "Display", MessageBoxButton.OK, MessageBoxImage.Information);

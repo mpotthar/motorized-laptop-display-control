@@ -1,5 +1,5 @@
-**So geht's:** `Display.zip` herunterladen, öffnen, im Ordner **Display** die `Display.exe` doppelklicken und **Installieren** klicken. Eine ältere installierte Version wird dabei ersetzt, deine Einstellungen bleiben.
+`Display.zip` öffnen, im Ordner **Display** die `Display.exe` starten und **Installieren** oder **Aktualisieren** klicken. Einstellungen und Favoriten bleiben erhalten.
 
-Nur für das ThinkBook Plus G7 Auto Twist. Halte rund ums Display Platz frei, bevor du es bewegst.
+Für das ThinkBook Plus G7 Auto Twist mit Windows 11.
 
 ## Änderungen

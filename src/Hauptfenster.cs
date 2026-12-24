@@ -277,21 +277,35 @@ partial class Hauptfenster
         if (sperrschalter != null)
             sperrschalter.IsChecked = st.Gesperrt;
         if (!st.Bekannt)
+        {
+            deckel.Text = st.Meldung == null ? "Verbinde …" : "Nicht verbunden";
             return;
+        }
+
+        F<Button>("mitte").IsEnabled = frei && Math.Abs(st.X - Schutz.Mitte) > 1;
         deckel.Text = "Deckel " + st.Y + "° offen";
         if (zieht)
             return;
         winkel.Text = Steuerung.WinkelText(st.X);
-        if (Math.Abs(gezeigt - st.X) > 0.1)
+        // Nach dem Ziehen bleibt der Punkt am Ziel, bis das Display dort ist.
+        haelt &= st.Arbeitet;
+        if (!haelt && Math.Abs(gezeigt - Lage) > 0.1)
         {
             if (Stil.Bewegung && W.IsVisible)
                 uhr.Start();
             else
-                Zeichne(gezeigt = st.X);
+                Zeichne(gezeigt = Lage);
         }
     }
 
     // --- Ring
+
+    bool haelt;
+
+    double Lage
+    {
+        get { return st.X - Schutz.Mitte; }
+    }
 
     void RingEinrichten()
     {
@@ -317,8 +331,9 @@ partial class Hauptfenster
             if (!zieht)
                 return;
             zieht = false;
+            haelt = true;
             rad.ReleaseMouseCapture();
-            st.Los("winkel:" + wunsch);
+            st.Los("winkel:" + (wunsch + Schutz.Mitte));
         };
         rad.LostMouseCapture += (s, e) =>
         {
@@ -329,12 +344,12 @@ partial class Hauptfenster
         };
         uhr.Tick += delegate
         {
-            if (zieht)
+            if (zieht || haelt)
                 return;
-            double d = st.X - gezeigt;
+            double d = Lage - gezeigt;
             if (Math.Abs(d) < 0.3)
             {
-                gezeigt = st.X;
+                gezeigt = Lage;
                 uhr.Stop();
             }
             else
@@ -346,8 +361,7 @@ partial class Hauptfenster
     // Der hellere Teil des Rings zeigt, wie weit die eigenen Schutzgrenzen reichen.
     void Grenzen()
     {
-        ringFrei.Data = Bogen(-Einst.Zahl("maxrechts"), Einst.Zahl("maxlinks"));
-        rad.ToolTip = "Punkt ziehen oder auf den Ring klicken, um das Display dorthin zu drehen";
+        ringFrei.Data = Bogen(Schutz.Rechts - Schutz.Mitte, Schutz.Links - Schutz.Mitte);
     }
 
     void Ziehe(Point p)
@@ -355,11 +369,11 @@ partial class Hauptfenster
         double a = Math.Atan2(-(p.X - MX), p.Y - MY) * 180 / Math.PI;
         if (a < Motor.MaxRechts)
             a = a < -135 ? Motor.MaxLinks : Motor.MaxRechts;
-        a = Math.Max(-Einst.Zahl("maxrechts"), Math.Min(Einst.Zahl("maxlinks"), a));
-        wunsch = (int)Math.Round(a / 5) * 5;
+        int kleinster = Schutz.Rechts - Schutz.Mitte, groesster = Schutz.Links - Schutz.Mitte;
+        wunsch = Math.Max(kleinster, Math.Min(groesster, (int)Math.Round(a / 5) * 5));
         gezeigt = wunsch;
         Zeichne(wunsch);
-        winkel.Text = Steuerung.WinkelText(wunsch);
+        winkel.Text = Steuerung.WinkelText(wunsch + Schutz.Mitte);
     }
 
     // Draufsicht: 0 Grad = zum Benutzer (unten), positiv = links

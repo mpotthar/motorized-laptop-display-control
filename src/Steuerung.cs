@@ -14,6 +14,7 @@ enum Ton
 
 class Steuerung
 {
+    public const string SperrText = "Motor gesperrt";
     const string Wecken = "";
     readonly BlockingCollection<string> auftrag = new BlockingCollection<string>();
     readonly Dispatcher ui;
@@ -39,7 +40,6 @@ class Steuerung
 
     public void Starten()
     {
-        Melde("Verbindung zur Motorsteuerung wird aufgebaut …", Ton.Info);
         new Thread(Einst.Demo ? (ThreadStart)Demo : Arbeit) { IsBackground = true, Name = "Motor" }.Start();
     }
 
@@ -67,9 +67,11 @@ class Steuerung
         }
     }
 
+    // x ist der Gerätewinkel, angezeigt wird der Winkel ab der eigenen Mitte. 1 Grad ist Messrauschen.
     public static string WinkelText(int x)
     {
-        return x == 0 ? "Mitte" : Math.Abs(x) + "° " + (x > 0 ? "links" : "rechts");
+        x -= Schutz.Mitte;
+        return Math.Abs(x) <= 1 ? "Mitte" : Math.Abs(x) + "° " + (x > 0 ? "links" : "rechts");
     }
 
     // --- Meldungen
@@ -108,7 +110,7 @@ class Steuerung
         }
         else if (Gesperrt)
         {
-            Meldung = "Der Motor ist gesperrt.";
+            Meldung = SperrText;
             Art = Ton.Achtung;
         }
         else
@@ -130,7 +132,7 @@ class Steuerung
         else
             Einst.SperreErzwingen();
         if (!sichtbar && Hinweis != null)
-            Hinweis(Gesperrt ? "Motor gesperrt" : "Motor entsperrt");
+            Hinweis(Gesperrt ? SperrText : "Motor entsperrt");
         if (!Arbeitet)
             Ruhe();
         else
@@ -145,28 +147,22 @@ class Steuerung
         {
             // Nicht vormerken: Das Display soll sich nie überraschend später bewegen.
             auftrag.Add(Wecken);
-            Wichtig(stoerung ?? "Die Motorsteuerung ist noch nicht bereit. Versuch es gleich noch einmal.", Ton.Fehler);
+            Wichtig(stoerung ?? "Motorsteuerung noch nicht bereit", Ton.Fehler);
             return;
         }
 
         Einst.Laden();
         if (Gesperrt)
         {
-            Wichtig("Der Motor ist gesperrt.", Ton.Achtung);
+            Wichtig(SperrText, Ton.Achtung);
             ausblenden.Stop();
-            return;
-        }
-
-        if ((DateTime.UtcNow - letzte).TotalSeconds < Einst.Zahl("pause"))
-        {
-            Melde("Kurze Pause zum Schutz des Motors. Gleich geht es weiter.", Ton.Info);
             return;
         }
 
         if (aktion == "zu" && Einst.An("zubestaetigen") && (DateTime.UtcNow - zuFrage).TotalSeconds > 5)
         {
             zuFrage = DateTime.UtcNow;
-            Wichtig("Zum Zuklappen innerhalb von 5 Sekunden noch einmal auslösen.", Ton.Achtung);
+            Wichtig("Zum Zuklappen noch einmal auslösen", Ton.Achtung);
             return;
         }
 
@@ -176,7 +172,21 @@ class Steuerung
         Meldung = null;
         Art = Ton.Still;
         Sage();
-        auftrag.Add(aktion);
+        // Während der Schonpause wartet der Befehl, statt verloren zu gehen. Sperre und Grenzen prüft Schutz danach noch einmal.
+        double rest = Einst.Zahl("pause") - (DateTime.UtcNow - letzte).TotalSeconds;
+        if (rest <= 0)
+        {
+            auftrag.Add(aktion);
+            return;
+        }
+
+        var warte = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Math.Min(rest, Einst.Zahl("pause"))) };
+        warte.Tick += delegate
+        {
+            warte.Stop();
+            auftrag.Add(aktion);
+        };
+        warte.Start();
     }
 
     void Fertig(string fehler)
@@ -191,8 +201,6 @@ class Steuerung
 
     void Stand(int x, int y)
     {
-        if (Math.Abs(x) <= 1) // 1 Grad Messrauschen nicht anzeigen
-            x = 0;
         bool neu = !Bekannt;
         if (!neu && x == X && y == Y)
             return;

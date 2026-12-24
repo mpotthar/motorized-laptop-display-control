@@ -39,6 +39,7 @@ function Test-Regeln([string[]]$ini, $faelle, [string]$datei) {
 
 # Langsame Teile laufen nebenher
 $vorschau = Start-App '--vorschau', "`"$ordner\bilder`""
+$bedienung = Start-App '--pruefe-fenster', "`"$ordner\bedienung.txt`""
 $installation = Start-App '--einrichten-test', "`"$ordner\inst`""
 
 # --- Schutzregeln und Abläufe
@@ -48,6 +49,8 @@ Test-Regeln @('') @(
     ('180 111 links', 'BLOCKIERT'),
     ('-90 111 rechts', 'BLOCKIERT'),
     ('0 111 mitte', 'nichts zu tun'),
+    ('1 111 mitte', 'nichts zu tun'),
+    ('0 111 hinten', 'Ziel 180'),
     ('0 80 links', 'BLOCKIERT'),
     ('30 111 zu', 'BLOCKIERT'),
     ('0 111 zu', '56-04-53-00'),
@@ -66,17 +69,41 @@ Test-Regeln @('maxlinks=45', 'maxrechts=30', 'mindeckel=999', 'schritt=abc') @(
     ('40 125 links', 'Ziel 45'),
     ('0 125 winkel:-90', 'Ziel -30'),
     ('0 125 share', 'BLOCKIERT'),
+    ('0 125 hinten', 'BLOCKIERT'),
     ('0 111 links', 'BLOCKIERT')
 )
 Test-Regeln @('ersatzweg=1', 'aufwinkel=125', 'fav.1=45;120;Test') @(
-    ('ablauf tablet 0 5 5', 'tablet; winkel:180; tablet; MELDUNG'),
-    ('ablauf share 0 5', 'share; winkel:180; fertig'),
-    ('ablauf laptop 180 4', 'laptop; winkel:0; fertig'),
+    ('ablauf tablet 0 5 5', 'tablet; hinten; tablet; MELDUNG'),
+    ('ablauf share 0 5', 'share; hinten; fertig'),
+    ('ablauf laptop 180 4', 'laptop; mitte; fertig'),
     ('ablauf auf 111 0', 'deckel:125; fertig'),
     ('0 111 fav:1', 'Ziel 45/Deckel 120'),
     ('0 111 deckel:170', 'Deckel 135'),
     ('0 60 deckel:120', 'BLOCKIERT')
 )
+
+# Eigene Mitte: Der Höchstwinkel gilt am Gerät und ab der eigenen Mitte, es zählt immer der engere.
+Test-Regeln @('mittelage=-2') @(
+    ('10 111 mitte', 'Ziel -2'),
+    ('-1 111 mitte', 'nichts zu tun'),
+    ('170 111 links', 'Ziel 178'),
+    ('178 111 links', 'BLOCKIERT'),
+    ('-80 111 rechts', 'Ziel -90'),
+    ('-90 111 rechts', 'BLOCKIERT'),
+    ('0 111 winkel:999', 'Ziel 178'),
+    ('0 111 winkel:-999', 'Ziel -90'),
+    ('0 111 hinten', 'Ziel 180'),
+    ('ablauf laptop 0 0', 'laptop; mitte; fertig')
+)
+Test-Regeln @('mittelage=3', 'fav.1=-90;110;Rand') @(
+    ('170 111 links', 'Ziel 180'),
+    ('-80 111 rechts', 'Ziel -87'),
+    ('0 111 winkel:999', 'Ziel 180'),
+    ('0 111 winkel:-999', 'Ziel -87'),
+    ('0 111 fav:1', 'BLOCKIERT')
+)
+Test-Regeln @('mittelage=-2', 'maxlinks=0', 'maxrechts=0') @(, ('10 111 mitte', 'Ziel 0'))
+Test-Regeln @('mittelage=90') @(, ('50 111 winkel:-999', 'Ziel -8'))
 
 # --- Einstellungen
 Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;', '=', 'ohne Gleichheitszeichen') @(
@@ -103,7 +130,7 @@ Test-Regeln @() @(, ('einst sperre', 'gesperrt=1 schritt=15')) "$ordner\gibt\es\
 $belegt = "$ordner\belegt.ini"
 [IO.File]::WriteAllLines($belegt, [string[]]@('gesperrt=1', 'schritt=30'))
 $griff = [IO.File]::Open($belegt, 'Open', 'Read', 'None')
-Test-Regeln @() @(('0 111 links', 'BLOCKIERT Der Motor ist gesperrt'), ('0 111 laptop', 'BLOCKIERT Der Motor ist gesperrt')) $belegt
+Test-Regeln @() @(('0 111 links', 'BLOCKIERT Motor gesperrt'), ('0 111 laptop', 'BLOCKIERT Motor gesperrt')) $belegt
 $griff.Close()
 Test-Fall 'belegte Datei unverändert' ((Get-Content $belegt) -contains 'schritt=30')
 
@@ -123,6 +150,12 @@ if (Test-Path "$app\Display.exe") {
     Test-Fall 'Einstellungen entfernt' (-not (Test-Path "$app\Einstellungen.ini"))
     Test-Fall 'fremde Datei bleibt' (Test-Path "$app\Fremd.txt")
 }
+
+# --- Schnellfenster bedienen: schnelle Klicks, Ziehen, feste Position
+Wait-App $bedienung 40
+$zeilen = @(Get-Content "$ordner\bedienung.txt" -Encoding UTF8 -ErrorAction SilentlyContinue)
+foreach ($z in $zeilen) { Test-Fall $z ($z -like 'ok *') }
+Test-Fall "Schnellfenster vollständig geprüft ($($zeilen.Count))" ($zeilen.Count -eq 9)
 
 # --- Oberfläche: alle Seiten in beiden Designs zeichnen
 Wait-App $vorschau 40

@@ -1,33 +1,33 @@
-# Hilfe bei Problemen
+# Hilfe
 
-[← Zur Startseite](../README.md)
+[← Startseite](../README.md)
 
 ## Windows warnt vor der Datei
 
-Die App hat keine gekaufte digitale Signatur, deshalb kennt Windows sie nicht. Lade sie nur von der Release-Seite dieses Repos. Dort steht auch die Prüfsumme, mit der du die Datei vergleichen kannst:
+Die App ist nicht digital signiert. Prüfsumme vergleichen:
 
 ```powershell
 Get-FileHash .\Display.zip
 ```
 
-Stimmt der Wert mit `SHA256.txt` überein, ist es die unveränderte Datei. Starten kannst du sie dann über **Weitere Informationen** → **Trotzdem ausführen**. Bist du unsicher, starte sie nicht.
+Stimmt sie mit `SHA256.txt` aus dem Release überein: **Weitere Informationen** → **Trotzdem ausführen**.
 
-## Meldungen der App
+## Meldungen
 
-| Meldung | Was tun |
+| Meldung | Lösung |
 |---|---|
-| Der Motor ist gesperrt | **Entsperren** klicken, wenn ums Display Platz ist |
-| … ist stehen geblieben | Nachsehen, ob etwas im Weg ist, danach entsperren |
-| Code 5 | Das Gerät führt den Modus gerade nicht aus. Siehe [Tablet und Share](anleitung.md#tablet-und-share) |
-| Fehler 2/2 | Das Gerät lehnt die Bewegung ab. Deckel auf etwa 110° stellen und noch einmal versuchen |
-| Der Deckel ist nur … offen | Deckel weiter öffnen |
-| Motorsteuerung nicht gefunden | Das Notebook wird nicht unterstützt, oder das Gerät ist gerade nicht erreichbar. Notebook neu starten |
+| Motor gesperrt | **Entsperren** |
+| Blockiert bei … | Hindernis entfernen, dann entsperren |
+| … gerade nicht möglich (Code 5) | [Tablet und Share](anleitung.md#tablet-und-share) |
+| Bewegung vom Gerät abgelehnt (Fehler 2/2) | Deckel auf etwa 110° stellen, erneut versuchen |
+| Deckel nur … offen | Deckel weiter öffnen |
+| Motorsteuerung nicht gefunden | Notebook neu starten. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist |
 
 ## Tastenkürzel reagieren nicht
 
-- Läuft die App? Ihr Symbol muss neben der Uhr oder hinter dem Pfeil **^** zu sehen sein.
-- Steht auf der Seite **Tastenkürzel** ein **(belegt)** neben dem Kürzel? Dann nutzt es ein anderes Programm. Nimm eine andere Kombination.
+- Die App muss laufen (Symbol neben der Uhr).
+- **(belegt)** heißt: Ein anderes Programm nutzt die Kombination.
 
-## Es hilft alles nichts
+## Fehler melden
 
-Erstelle unter [Issues](../../../issues/new/choose) eine Fehlermeldung. **Info und Lizenz** → **Diagnose kopieren** liefert die passenden Angaben. Lies vorher, [was du nicht hochladen solltest](datenschutz.md#wenn-du-einen-fehler-meldest).
+[Issue erstellen](../../../issues/new/choose) und die Angaben aus **Info und Lizenz** → **Diagnose kopieren** einfügen.

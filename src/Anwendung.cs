@@ -148,13 +148,13 @@ class Anwendung
         int min = Einst.Zahl("mindeckel");
         if (!st.Bekannt || st.Arbeitet)
         {
-            st.Melde("Merken geht erst, wenn das Display verbunden ist und steht.", Ton.Achtung);
+            st.Melde("Display nicht bereit", Ton.Achtung);
             return;
         }
 
         if (st.Y < min || st.Y > Favorit.MaxDeckel)
         {
-            st.Melde("Merken geht nur bei einem Deckelwinkel von " + min + "° bis " + Favorit.MaxDeckel + "°.", Ton.Achtung);
+            st.Melde("Merken nur bei Deckelwinkel " + min + "° bis " + Favorit.MaxDeckel + "°", Ton.Achtung);
             return;
         }
 
@@ -170,7 +170,7 @@ class Anwendung
         f.Y = st.Y;
         f.Schreibe();
         FavoritenGeaendert();
-        st.Melde("„" + f.Name + "“ gemerkt: " + f.Lage + ".", Ton.Info);
+        st.Melde("„" + f.Name + "“ gemerkt", Ton.Info);
     }
 
     public void FavoritenGeaendert(bool seiteNeu = true)
@@ -219,7 +219,7 @@ class Anwendung
         Eintrag(menue, "App öffnen", "\uE8A7", "fenster", () => Oeffnen(null)).FontWeight = FontWeights.SemiBold;
         menue.Items.Add(new Separator());
         bool frei = Steuerung.Frei || !Steuerung.Bekannt;
-        Eintrag(menue, "Zur Mitte", "\uE81E", "mitte", () => Steuerung.Los("mitte")).IsEnabled = frei;
+        Eintrag(menue, "Zur Mitte", "\uE81D", "mitte", () => Steuerung.Los("mitte")).IsEnabled = frei;
         foreach (var f in Favorit.Alle())
         {
             string a = "fav:" + f.Nr;

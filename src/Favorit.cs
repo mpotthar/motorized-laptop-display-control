@@ -52,7 +52,7 @@ class Favorit
     {
         get
         {
-            return (X == 0 ? "Mitte" : Math.Abs(X) + "° " + (X > 0 ? "links" : "rechts")) + ", Deckel " + Y + "°";
+            return Steuerung.WinkelText(X) + ", Deckel " + Y + "°";
         }
     }
 }

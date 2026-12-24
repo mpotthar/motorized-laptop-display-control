@@ -4,6 +4,23 @@ using System;
 // Gilt fuer App, Tastenkuerzel und Verknuepfungen. Sprachbefehle und Plus Center von Lenovo laufen daran vorbei.
 static class Schutz
 {
+    // Gerätewinkel, der für den Nutzer die Mitte ist
+    public static int Mitte
+    {
+        get { return Einst.Zahl("mittelage"); }
+    }
+
+    // Grenzen als Gerätewinkel. Weder der Gerätewinkel noch der Winkel ab der eigenen Mitte darf den Höchstwert überschreiten.
+    public static int Links
+    {
+        get { return Einst.Zahl("maxlinks") + Math.Min(0, Mitte); }
+    }
+
+    public static int Rechts
+    {
+        get { return -Einst.Zahl("maxrechts") + Math.Max(0, Mitte); }
+    }
+
     // Mit Deckelwinkel: haelt den Deckel ausdruecklich auf y. Ohne (y < 0) ist es Lenovos Format "Deckel so lassen"; das lehnt die Steuerung zeitweise mit Fehler 2/2 ab.
     public static byte[] Drehbefehl(int ziel, int y)
     {
@@ -23,8 +40,8 @@ static class Schutz
     {
         Einst.Laden();
         if (Einst.An("gesperrt"))
-            throw new Exception("Der Motor ist gesperrt. Entsperren kannst du ihn in der App.");
-        int links = Einst.Zahl("maxlinks"), rechts = -Einst.Zahl("maxrechts"), schritt = Einst.Zahl("schritt"), wert;
+            throw new Exception(Steuerung.SperrText);
+        int links = Links, rechts = Rechts, schritt = Einst.Zahl("schritt"), wert;
         bool drehen = false, deckel = false;
         byte c = 0;
         ziel = x;
@@ -33,18 +50,24 @@ static class Schutz
         {
             case "links":
                 if (x >= links)
-                    throw new Exception("Die Grenze nach links (" + links + "°) ist erreicht.");
+                    throw new Exception("Grenze links erreicht");
                 ziel = Math.Min(links, x + schritt);
                 drehen = true;
                 break;
             case "rechts":
                 if (x <= rechts)
-                    throw new Exception("Die Grenze nach rechts (" + -rechts + "°) ist erreicht.");
+                    throw new Exception("Grenze rechts erreicht");
                 ziel = Math.Max(rechts, x - schritt);
                 drehen = true;
                 break;
             case "mitte":
-                ziel = 0;
+                ziel = Math.Max(rechts, Math.Min(links, Mitte));
+                drehen = true;
+                break;
+            case "hinten": // genau 180 Grad, nur für Tablet und Share
+                if (Einst.Zahl("maxlinks") < Motor.MaxLinks)
+                    throw new Exception("Grenze links steht unter 180°");
+                ziel = Motor.MaxLinks;
                 drehen = true;
                 break;
             case "auf":
@@ -66,7 +89,7 @@ static class Schutz
                 if (aktion.StartsWith("deckel:") && int.TryParse(aktion.Substring(7), out wert))
                 {
                     if (y < 70)
-                        throw new Exception("Der Deckel ist erst " + y + "° offen. Klapp ihn zuerst auf.");
+                        throw new Exception("Deckel nur " + y + "° offen");
                     zielY = Math.Max(90, Math.Min(Favorit.MaxDeckel, wert));
                     drehen = deckel = true;
                     break;
@@ -76,9 +99,9 @@ static class Schutz
                 {
                     var f = Favorit.Lies(aktion.Substring(4));
                     if (f == null)
-                        throw new Exception("Diesen Favoriten gibt es nicht mehr.");
+                        throw new Exception("Favorit nicht gefunden");
                     if (f.X > links || f.X < rechts || f.Y < Einst.Zahl("mindeckel") || f.Y > Favorit.MaxDeckel)
-                        throw new Exception("„" + f.Name + "“ liegt außerhalb deiner Schutzgrenzen.");
+                        throw new Exception("„" + f.Name + "“ liegt außerhalb der Grenzen");
                     ziel = f.X;
                     zielY = f.Y;
                     drehen = true;
@@ -93,11 +116,11 @@ static class Schutz
         }
 
         if (drehen && !deckel && y < Einst.Zahl("mindeckel"))
-            throw new Exception("Der Deckel ist nur " + y + "° offen. Gedreht wird erst ab " + Einst.Zahl("mindeckel") + "°.");
-        if ((aktion == "share" || aktion == "tablet") && links < 180)
-            throw new Exception("Dieser Modus dreht bis 180°, deine Grenze nach links steht auf " + links + "°.");
+            throw new Exception("Deckel nur " + y + "° offen, Drehen ab " + Einst.Zahl("mindeckel") + "°");
+        if ((aktion == "share" || aktion == "tablet") && Einst.Zahl("maxlinks") < 180)
+            throw new Exception("Grenze links steht unter 180°");
         if (aktion == "zu" && Einst.An("zumitte") && Math.Abs(x) > 5)
-            throw new Exception("Das Display ist verdreht. Stell es vor dem Zuklappen erst auf Mitte.");
+            throw new Exception("Zuklappen nur aus der Mitte");
         byte[] cmd;
         if (drehen)
             cmd = Drehbefehl(ziel, zielY);
@@ -110,7 +133,8 @@ static class Schutz
                 0
             };
         info = aktion + ": Drehwinkel " + x + ", Deckel " + y + (drehen ? ", Ziel " + ziel + (zielY != y ? "/Deckel " + zielY : "") : "") + ", Befehl " + BitConverter.ToString(cmd);
-        return drehen && ziel == x && Math.Abs(zielY - y) <= 1 ? null : cmd;
+        // 1 Grad ist Messrauschen, dafür läuft der Motor nicht an.
+        return drehen && Math.Abs(ziel - x) <= 1 && Math.Abs(zielY - y) <= 1 ? null : cmd;
     }
 
     // Ablauf eines Befehls. einzel fuehrt ihn aus und liefert den Antwortcode, 5 = nicht ausgefuehrt. Der Ersatzweg laeuft nur, wenn er eingeschaltet ist.
@@ -125,10 +149,11 @@ static class Schutz
 
         int code = einzel(aktion);
         bool ersatz = Einst.An("ersatzweg");
-        if (ersatz && aktion == "laptop")
+        if (aktion == "laptop" && (ersatz || code != 5))
         {
-            if (Math.Abs(winkel()) > 4)
-                einzel("winkel:0");
+            // Der Laptop-Modus endet bei 0 Grad am Gerät. Bei eigener Mitte fehlt noch das letzte Stück.
+            if (Math.Abs(winkel() - Mitte) > (Mitte != 0 ? 1 : 4))
+                einzel("mitte");
             return;
         }
 
@@ -141,19 +166,19 @@ static class Schutz
 
         bool modus = aktion == "share" || aktion == "tablet";
         if (!ersatz || !modus)
-            throw new Exception("Die Motorsteuerung führt \"" + aktion + "\" gerade nicht aus (Code 5)." + (modus ? " In den Einstellungen gibt es dafür einen Ersatzweg." : ""));
-        einzel("winkel:180");
+            throw new Exception(char.ToUpper(aktion[0]) + aktion.Substring(1) + " gerade nicht möglich (Code 5)" + (modus ? ". Ersatzweg in den Einstellungen einschalten" : ""));
+        einzel("hinten");
         if (aktion == "tablet" && einzel("tablet") == 5)
-            throw new Exception("Das Display ist gedreht. Den letzten Schritt macht der Motor nicht: Klapp es bitte von Hand herunter.");
+            throw new Exception("Gedreht. Jetzt von Hand herunterklappen");
     }
 
     public static Exception Blockade(int x, int ziel, int y, int zielY)
     {
-        string t = "Das Display ist bei " + x + "° (Deckel " + y + "°) stehen geblieben, Ziel war " + ziel + "°" + (zielY < 0 ? "" : " (Deckel " + zielY + "°)") + ". Prüfe, ob etwas im Weg ist.";
+        string t = "Blockiert bei " + Steuerung.WinkelText(x) + ", Deckel " + y + "° (Ziel " + Steuerung.WinkelText(ziel) + (zielY < 0 ? "" : ", Deckel " + zielY + "°") + ")";
         if (Einst.An("blockadesperre"))
         {
             Einst.SperreErzwingen();
-            t += " Der Motor ist jetzt gesperrt.";
+            t += ". Motor gesperrt";
         }
 
         return new Exception(t);

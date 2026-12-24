@@ -1,67 +1,61 @@
 # Anleitung
 
-[← Zur Startseite](../README.md)
+[← Startseite](../README.md)
 
 ## Display bewegen
 
-| Was | Wie |
+| Aktion | Bedienung |
 |---|---|
-| Drehen | **Links** / **Rechts**, Pfeiltasten oder den Punkt auf dem Ring ziehen |
-| Zurück zur Mitte | **Mitte** oder Taste Pos1 |
-| Aufklappen, zuklappen | Kacheln unter **Deckel und Motor**. Zuklappen musst du zweimal auslösen, damit es nicht aus Versehen passiert |
-| Modus wechseln | **Laptop**, **Tablet**, **Share** |
-| Alles anhalten für später | **Motorsperre**. Eine laufende Bewegung stoppt sie nicht |
+| Drehen | **Links** / **Rechts**, Pfeiltasten oder Punkt auf dem Ring ziehen |
+| Zur Mitte | **Mitte** oder Pos1 |
+| Zuklappen | **Zuklappen** zweimal auslösen |
+| Alles sperren | **Motorsperre**. Eine laufende Bewegung stoppt sie nicht |
 
 ## Schnellfenster
 
-Klick auf das Symbol neben der Uhr. Siehst du es nicht, klick auf den Pfeil **^** und zieh das Symbol von dort auf die Taskleiste. Ein Rechtsklick öffnet ein Menü.
+Klick auf das Symbol neben der Uhr, Rechtsklick öffnet das Menü. Ist das Symbol ausgeblendet, lässt es sich über **^** auf die Taskleiste ziehen. Der Regler dreht beim Loslassen.
 
-Der Regler bewegt das Display erst, wenn du ihn loslässt.
+## Mitte anpassen
+
+Steht das Display in der Mitte nicht gerade, lässt sich die Mitte unter **Einstellungen** um bis zu 4° verschieben. Danach **Zur Mitte** wählen und prüfen. Die Höchstwinkel werden dadurch nicht größer.
 
 ## Tastenkürzel
 
 | Kürzel | Aktion |
 |---|---|
-| Strg + Alt + ← / → | drehen |
+| Strg + Alt + ← / → | Drehen |
 | Strg + Alt + Pos1 | Mitte |
 | Strg + Alt + L / T / S | Laptop / Tablet / Share |
 
-Ändern: **Tastenkürzel** → Kürzel anklicken → neue Tasten drücken. Entf löscht, Esc bricht ab. Die Kürzel wirken nur, solange die App läuft. Schalte dafür **Mit Windows starten** ein.
+Unter **Tastenkürzel** änderbar. Sie wirken, solange die App läuft.
 
-<img src="bilder/tasten-dunkel.png" width="600" alt="Seite Tastenkürzel mit einer Zeile je Aktion">
+<img src="bilder/tasten-dunkel.png" width="600" alt="Seite Tastenkürzel">
 
 ## Favoriten
 
-1. Stell das Display so ein, wie du es brauchst.
-2. Klick auf **+ Merken**.
-3. Name und Tastenkürzel änderst du auf der Seite **Favoriten**.
+**Merken** speichert die aktuelle Stellung (Deckelwinkel bis 135°). Name und Tastenkürzel stehen auf der Seite **Favoriten**.
 
-Merken geht bei einem Deckelwinkel bis 135°.
-
-<img src="bilder/favoriten-dunkel.png" width="600" alt="Seite Favoriten mit drei Beispielen">
+<img src="bilder/favoriten-dunkel.png" width="600" alt="Seite Favoriten">
 
 ## Tablet und Share
 
-Manchmal lehnt das Gerät diese beiden Befehle ab. Dann hilft der Schalter **Ersatzweg für Tablet und Share** in den Einstellungen: Die App dreht das Display selbst auf 180°. Beim Tablet-Modus musst du es danach eventuell von Hand herunterklappen.
-
-Eine halbe Drehung braucht viel Platz. Der Ersatzweg stammt nicht von Lenovo und ist am Gerät noch nicht getestet.
+Lehnt das Gerät einen dieser Modi ab, hilft **Ersatzweg für Tablet und Share** in den Einstellungen: Die App dreht dann selbst auf 180°. Beim Tablet-Modus muss das Display danach eventuell von Hand heruntergeklappt werden.
 
 ## Schutz
 
 | Einstellung | Wirkung |
 |---|---|
-| Motor sperren | Die App bewegt nichts mehr, auch nicht per Tastenkürzel |
-| Nach einer Blockade sperren | Bleibt das Display vor dem Ziel stehen, sperrt die App den Motor |
-| Pause zwischen Bewegungen | Schont den Motor |
-| Zuklappen: Zweimal bestätigen | Verhindert Zuklappen aus Versehen |
-| Zuklappen: Nur aus der Mitte | Verhindert Zuklappen, solange das Display verdreht ist |
-| Drehen nach links / rechts | So weit dreht die App höchstens |
-| Drehen erst ab Deckelwinkel | Hält Abstand zur Tastatur |
+| Motor sperren | Keine Bewegung über die App |
+| Nach einer Blockade sperren | Sperrt, wenn das Display vor dem Ziel stehen bleibt |
+| Pause zwischen Bewegungen | Der nächste Befehl wartet so lange |
+| Nur aus der Mitte | Kein Zuklappen bei gedrehtem Display |
+| Drehen nach links / rechts | Höchstwinkel |
+| Drehen erst ab Deckelwinkel | Abstand zur Tastatur |
 
-Der Schutz gilt nur für diese App, nicht für Sprachbefehle und Plus Center von Lenovo.
+Sprachbefehle und Plus Center von Lenovo sind davon nicht erfasst.
 
-<img src="bilder/schutz-hell.png" width="600" alt="Seite Schutz mit Schaltern und Grenzwerten">
+<img src="bilder/schutz-hell.png" width="600" alt="Seite Schutz">
 
-## Entfernen
+## Deinstallieren
 
-Windows-Einstellungen → **Apps** → **Installierte Apps** → **Display (Motorized Display Control)** → **Deinstallieren**.
+Windows-Einstellungen → **Apps** → **Installierte Apps** → **Display (Motorized Display Control)**

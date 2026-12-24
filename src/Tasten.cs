@@ -137,12 +137,12 @@ class Tasten
     {
         wert = (int)m + ":" + KeyInterop.VirtualKeyFromKey(t);
         if ((m & ~ModifierKeys.Shift) == ModifierKeys.None && !(t >= Key.F1 && t <= Key.F24))
-            return "Bitte mit Strg, Alt oder Win kombinieren, sonst fehlt dir die Taste beim Schreiben.";
+            return "Nur mit Strg, Alt oder Win möglich";
         if (m == (ModifierKeys.Control | ModifierKeys.Alt) && AltGr.Contains(t))
-            return "Strg + Alt entspricht AltGr. Damit tippst du ein Zeichen wie @ oder €, bitte andere Tasten nehmen.";
+            return "Durch AltGr belegt, bitte andere Tasten wählen";
         for (int i = 0; i < Alle.GetLength(0); i++)
             if (Alle[i, 0] != aktion && Einst.Wert("taste." + Alle[i, 0]) == wert)
-                return "Schon vergeben an „" + Alle[i, 1] + "“.";
+                return "Schon vergeben: " + Alle[i, 1];
         return null;
     }
 }

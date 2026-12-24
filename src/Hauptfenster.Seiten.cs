@@ -110,7 +110,7 @@ partial class Hauptfenster
             catch (Exception e)
             {
                 c.IsChecked = ist();
-                st.Melde("Das konnte nicht gespeichert werden: " + e.Message, Ton.Fehler);
+                st.Melde("Nicht gespeichert: " + e.Message, Ton.Fehler);
             }
         });
         Karte(zeichen, titel, erklaerung, c);
@@ -127,10 +127,11 @@ partial class Hauptfenster
         });
     }
 
-    void Zahl(string k, string zeichen, string titel, string erklaerung, string einheit)
+    void Zahl(string k, string zeichen, string titel, string erklaerung, string einheit, Func<int, string> text = null, Action danach = null)
     {
-        var wert = Text(Einst.Zahl(k) + einheit, "Text", 14);
-        wert.Width = 52;
+        text = text ?? (z => z + einheit);
+        var wert = Text(text(Einst.Zahl(k)), "Text", 14);
+        wert.Width = 64;
         wert.TextAlignment = TextAlignment.Center;
         wert.VerticalAlignment = VerticalAlignment.Center;
         Benennen(wert, "e_" + k, null);
@@ -145,8 +146,10 @@ partial class Hauptfenster
             var b = Symbolknopf(z, "e_" + k + (r > 0 ? "_plus" : "_minus"), titel + (r > 0 ? " erhöhen" : " verringern"), () =>
             {
                 Einst.Setze(k, Math.Max(Einst.Kleinster(k), Math.Min(Einst.Groesster(k), Einst.Zahl(k) + r * Einst.Stufe(k))).ToString());
-                wert.Text = Einst.Zahl(k) + einheit;
+                wert.Text = text(Einst.Zahl(k));
                 grenzen();
+                if (danach != null)
+                    danach();
             });
             b.FontSize = 12;
             b.Width = b.Height = 32;
@@ -168,7 +171,6 @@ partial class Hauptfenster
 
     void SeiteFavoriten()
     {
-        Absatz("Eine Stellung besteht aus Drehwinkel und Deckelwinkel. Du kannst bis zu " + Favorit.Max + " speichern.");
         var alle = Favorit.Alle();
         foreach (var f in alle)
         {
@@ -190,11 +192,11 @@ partial class Hauptfenster
 
             var rechts = new StackPanel { Orientation = Orientation.Horizontal };
             rechts.Children.Add(TastenKnopf(k));
-            rechts.Children.Add(Symbolknopf("\uE72C", "u_" + k, "Mit der aktuellen Stellung überschreiben", () => Frage("„" + fav.Name + "“ überschreiben?", "Der Favorit bekommt die aktuelle Stellung des Displays.", "Überschreiben", () =>
+            rechts.Children.Add(Symbolknopf("\uE72C", "u_" + k, "Mit der aktuellen Stellung überschreiben", () => Frage("„" + fav.Name + "“ überschreiben?", "Gespeichert wird die aktuelle Stellung.", "Überschreiben", () =>
             {
                 app.FavoritMerken(fav);
             })));
-            rechts.Children.Add(Symbolknopf("\uE74D", "l_" + k, "Löschen", () => Frage("„" + fav.Name + "“ löschen?", "Auch das Tastenkürzel dieses Favoriten wird entfernt.", "Löschen", () =>
+            rechts.Children.Add(Symbolknopf("\uE74D", "l_" + k, "Löschen", () => Frage("„" + fav.Name + "“ löschen?", "Sein Tastenkürzel wird mit gelöscht.", "Löschen", () =>
             {
                 fav.Loesche();
                 app.Tasten.Anmelden();
@@ -207,7 +209,7 @@ partial class Hauptfenster
         {
             var neu = Knopf("Merken", "f_neu", () => app.FavoritMerken());
             neu.Style = (Style)W.FindResource("Akzentknopf");
-            Karte("\uE710", "Aktuelle Stellung merken", "Stell das Display erst so ein, wie du es brauchst.", neu);
+            Karte("\uE710", "Aktuelle Stellung merken", null, neu);
         }
     }
 
@@ -235,32 +237,32 @@ partial class Hauptfenster
 
     void SeiteSchutz()
     {
-        Absatz("Diese Regeln gelten für alles, was über diese App läuft. Sprachbefehle und Plus Center von Lenovo laufen daran vorbei.");
-        sperrschalter = Schalter("gesperrt", "\uE72E", "Motor sperren", "Die App bewegt dann nichts mehr, auch nicht per Tastenkürzel", () => st.Gesperrt, an => st.SperreUmschalten());
-        Option("blockadesperre", "\uE7BA", "Nach einer Blockade sperren", "Wenn das Display vor dem Ziel stehen bleibt", null);
-        Zahl("pause", "\uE916", "Pause zwischen Bewegungen", "Schont den Motor", " s");
+        sperrschalter = Schalter("gesperrt", "\uE72E", "Motor sperren", "Gilt auch für Tastenkürzel", () => st.Gesperrt, an => st.SperreUmschalten());
+        Option("blockadesperre", "\uE7BA", "Nach einer Blockade sperren", null, null);
+        Zahl("pause", "\uE916", "Pause zwischen Bewegungen", null, " s");
         Abschnitt("Zuklappen");
-        Option("zubestaetigen", "\uE73E", "Zweimal bestätigen", "Verhindert Zuklappen aus Versehen", null);
-        Option("zumitte", "\uE8A0", "Nur aus der Mitte", "Verdreht zuklappen kann das Display beschädigen", null);
+        Option("zubestaetigen", "\uE73E", "Zweimal bestätigen", null, null);
+        Option("zumitte", "\uE8A0", "Nur aus der Mitte", null, null);
         Abschnitt("Grenzen");
-        Zahl("maxlinks", "\uE76B", "Drehen nach links", "Share und Tablet brauchen 180°", "°");
+        Zahl("maxlinks", "\uE76B", "Drehen nach links", "Für Share und Tablet nötig: 180°", "°");
         Zahl("maxrechts", "\uE76C", "Drehen nach rechts", null, "°");
-        Zahl("mindeckel", "\uE7F8", "Drehen erst ab Deckelwinkel", "Hält Abstand zur Tastatur", "°");
+        Zahl("mindeckel", "\uE7F8", "Drehen erst ab Deckelwinkel", null, "°");
     }
 
     void SeiteEinstellungen()
     {
         Abschnitt("App");
-        Schalter("autostart", "\uE7E8", "Mit Windows starten", "Startet unauffällig im Hintergrund", () => Einst.Autostart, an => Einst.Autostart = an);
-        Option("symbol", "\uE8BC", "Symbol neben der Uhr", "Ein Klick darauf öffnet das Schnellfenster", app.SymbolZeigen);
-        Option("weiterlaufen", "\uE73F", "Beim Schließen weiterlaufen", "Sonst wirken die Tastenkürzel nicht mehr", null);
+        Schalter("autostart", "\uE7E8", "Mit Windows starten", null, () => Einst.Autostart, an => Einst.Autostart = an);
+        Option("symbol", "\uE8BC", "Symbol neben der Uhr", null, app.SymbolZeigen);
+        Option("weiterlaufen", "\uE73F", "Nach dem Schließen weiterlaufen", "Für Tastenkürzel nötig", null);
         Abschnitt("Bewegung");
-        Zahl("schritt", "\uE7AD", "Drehschritt", "Pro Klick oder Tastendruck", "°");
-        Zahl("aufwinkel", "\uE7F8", "Aufklappwinkel", "110° ist Lenovos Standard", "°");
-        Option("ersatzweg", "\uE8CB", "Ersatzweg für Tablet und Share", "Dreht selbst auf 180°, wenn das Gerät den Befehl ablehnt. Nicht von Lenovo.", null);
-        Abschnitt("Zurücksetzen und beenden");
-        Karte("\uE777", "Auf Standard zurücksetzen", "Schutz, Tastenkürzel und Anzeige. Favoriten bleiben.", Knopf("Zurücksetzen", "e_reset", () =>
-            Frage("Alles auf Standard?", "Schutz, Tastenkürzel und Anzeige werden zurückgesetzt. Deine Favoriten und eine eingeschaltete Motorsperre bleiben.", "Zurücksetzen", () =>
+        Zahl("schritt", "\uE7AD", "Drehschritt", null, "°");
+        Zahl("mittelage", "\uE81D", "Mitte anpassen", "Falls das Display in der Mitte nicht gerade steht", "°", v => v == 0 ? "0°" : Math.Abs(v) + "° " + (v > 0 ? "links" : "rechts"), st.Ruhe);
+        Zahl("aufwinkel", "\uE7F8", "Aufklappwinkel", "Standard: 110°", "°");
+        Option("ersatzweg", "\uE8CB", "Ersatzweg für Tablet und Share", "Dreht auf 180°, wenn das Gerät den Modus ablehnt", null);
+        Abschnitt("Weiteres");
+        Karte("\uE777", "Auf Standard zurücksetzen", "Favoriten bleiben erhalten", Knopf("Zurücksetzen", "e_reset", () =>
+            Frage("Auf Standard zurücksetzen?", "Favoriten und Motorsperre bleiben erhalten.", "Zurücksetzen", () =>
             {
                 Einst.Zuruecksetzen();
                 app.Tasten.Anmelden();
@@ -268,20 +270,18 @@ partial class Hauptfenster
                 BaueSeite();
                 st.Ruhe();
             })));
-        Karte("\uE7E8", "App beenden", "Tastenkürzel und Symbol sind dann aus.", Knopf("Beenden", "e_ende", app.Beenden));
+        Karte("\uE7E8", "App beenden", null, Knopf("Beenden", "e_ende", app.Beenden));
     }
 
     void SeiteInfo()
     {
         var name = new StackPanel();
         name.Children.Add(Text("Display", "Text", 18));
-        name.Children.Add(Text("Motorized Display Control, Version " + Programm.Version, "Leise", 12));
+        name.Children.Add(Text("Version " + Programm.Version, "Leise", 12));
         Karte("\uE7F4", name, Knopf("Diagnose kopieren", "i_diagnose", Diagnose));
-        Karte("\uE8B7", "Protokoll und Einstellungen", "Beides liegt nur auf diesem Notebook", Knopf("Ordner öffnen", "i_ordner", () =>
+        Karte("\uE8B7", "Protokoll und Einstellungen", "Alle Daten bleiben auf diesem Gerät", Knopf("Ordner öffnen", "i_ordner", () =>
             Process.Start(new ProcessStartInfo(System.IO.Path.GetDirectoryName(Einst.Exe)) { UseShellExecute = true, Verb = "open" })));
 
-        Abschnitt("Datenschutz");
-        Langtext("Datenschutz", "Die App baut keine Internetverbindung auf. Es gibt kein Konto, keine Werbung und keine Statistik. Kamera und Mikrofon benutzt sie nicht.");
         Abschnitt("Rechtliches");
         Langtext("Rechtliches", Stil.Datei("Rechtliches.txt"));
         Abschnitt("Lizenz");
@@ -322,11 +322,11 @@ partial class Hauptfenster
         try
         {
             Clipboard.SetText(t);
-            st.Melde("Kopiert. Der Text enthält keine persönlichen Angaben.", Ton.Info);
+            st.Melde("Diagnose kopiert", Ton.Info);
         }
         catch (System.Runtime.InteropServices.ExternalException)
         {
-            st.Melde("Die Zwischenablage ist gerade belegt. Versuch es noch einmal.", Ton.Achtung);
+            st.Melde("Zwischenablage gerade belegt", Ton.Achtung);
         }
     }
 
@@ -338,7 +338,7 @@ partial class Hauptfenster
         {
             aufnahme = k;
             app.Tasten.Abmelden();
-            TastenHinweis("Drück jetzt die neue Kombination. Entf entfernt das Kürzel, Esc bricht ab.", false);
+            TastenHinweis("Neue Kombination drücken. Entf löscht, Esc bricht ab.", false);
             TastenZeigen();
         });
         b.MinWidth = 168;
@@ -355,7 +355,7 @@ partial class Hauptfenster
             return;
         }
 
-        tastenHinweis.Text = t ?? "Klick auf ein Kürzel und drück dann die neue Kombination. Die Kürzel wirken überall in Windows, solange die App läuft.";
+        tastenHinweis.Text = t ?? "Zum Ändern anklicken";
         tastenHinweis.SetResourceReference(TextBlock.ForegroundProperty, fehler ? "Fehler" : "Leise");
     }
 
@@ -367,7 +367,7 @@ partial class Hauptfenster
             string n = Tasten.Name(Einst.Wert("taste." + p.Key));
             p.Value.Content = aufnahme == p.Key ? "Tasten drücken …" : (n ?? "Nicht belegt") + (belegt ? " (belegt)" : "");
             p.Value.SetResourceReference(Control.ForegroundProperty, belegt ? "Fehler" : n == null ? "Leise" : "Text");
-            p.Value.ToolTip = belegt ? "Ein anderes Programm nutzt diese Kombination schon." : null;
+            p.Value.ToolTip = belegt ? "Von einem anderen Programm belegt" : null;
         }
     }
 
