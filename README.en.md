@@ -47,6 +47,7 @@ The display rotates up to 180° to the left and 90° to the right. Both limits c
 If the device reports a blockage, the app locks the motor until you release it.
 
 <br clear="right">
+
 ## Installation
 
 1. Download [Display.zip](../../releases/latest) and open it.

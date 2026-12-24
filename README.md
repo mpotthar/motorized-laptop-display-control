@@ -45,6 +45,7 @@ Das Display dreht bis zu 180° nach links und 90° nach rechts. Beide Grenzen la
 Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder freigibst.
 
 <br clear="right">
+
 ## Installation
 
 1. [Display.zip](../../releases/latest) herunterladen und öffnen.
