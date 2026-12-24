@@ -1,6 +1,6 @@
-# Hilfe
+# <img src="bilder/symbol.png" width="32" alt=""> Hilfe
 
-[← Startseite](../README.md)
+[Startseite](../README.md) · [Anleitung](anleitung.md) · **Hilfe** · [Datenschutz](datenschutz.md)
 
 ## Windows warnt vor der Datei
 

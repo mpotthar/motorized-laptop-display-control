@@ -19,7 +19,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 | `src/Anwendung.cs` | hält Fenster, Symbol, Menü und Tastenkürzel zusammen |
 | `src/Hauptfenster*.cs`, `src/Schnellfenster.cs` | die Fenster |
 | `src/ui` | Aussehen (XAML) und rechtliche Hinweise |
-| `scripts` | Bauen, Testen, App-Symbol zeichnen |
+| `scripts` | Bauen, Testen, App-Symbol und Bilder erzeugen |
 | `docs` | Anleitung, Hilfe, Datenschutz und Bilder |
 
 ## Aufrufe
@@ -38,11 +38,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 - Am echten Motor nur testen, wenn jemand danebensitzt und Platz ist.
 - Keine Dateien oder Codeteile des Herstellers einchecken.
 - Keine fremden Symbole, Schriften oder Bibliotheken ohne passende Lizenz und Hinweis in `src/ui/Rechtliches.txt`.
-- Keine persönlichen Daten in Code, Bildern oder Commits. Bilder nur mit `--vorschau` erzeugen.
+- Keine persönlichen Daten in Code, Bildern oder Commits. Bilder nur mit `scripts\Bilder.ps1` erzeugen.
 - Beiträge stehen unter der [MIT-Lizenz](LICENSE).
 
 ## Neue Version veröffentlichen
 
-1. Nummer in `src/Version.cs` und `CHANGELOG.md` anpassen und auf `main` bringen.
+1. Nummer in `src/Version.cs` und `CHANGELOG.md` anpassen und per Pull-Request auf `main` bringen.
 2. Tag setzen, zum Beispiel `git tag v2.1.0`, und hochladen: `git push origin v2.1.0`. Mit Zusatz, etwa `v2.1.0-beta.1`, wird es eine Vorabversion.
 3. GitHub baut, testet und veröffentlicht `Display.zip` mit Prüfsumme automatisch.

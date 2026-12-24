@@ -1,6 +1,6 @@
-# Anleitung
+# <img src="bilder/symbol.png" width="32" alt=""> Anleitung
 
-[← Startseite](../README.md)
+[Startseite](../README.md) · **Anleitung** · [Hilfe](hilfe.md) · [Datenschutz](datenschutz.md)
 
 ## Display bewegen
 
@@ -29,13 +29,13 @@ Steht das Display in der Mitte nicht gerade, lässt sich die Mitte unter **Einst
 
 Unter **Tastenkürzel** änderbar. Sie wirken, solange die App läuft.
 
-<img src="bilder/tasten-dunkel.png" width="600" alt="Seite Tastenkürzel">
+<picture><source media="(prefers-color-scheme: dark)" srcset="bilder/tasten-dunkel.png"><img src="bilder/tasten-hell.png" width="600" alt="Seite Tastenkürzel"></picture>
 
 ## Favoriten
 
 **Merken** speichert die aktuelle Stellung (Deckelwinkel bis 135°). Name und Tastenkürzel stehen auf der Seite **Favoriten**.
 
-<img src="bilder/favoriten-dunkel.png" width="600" alt="Seite Favoriten">
+<picture><source media="(prefers-color-scheme: dark)" srcset="bilder/favoriten-dunkel.png"><img src="bilder/favoriten-hell.png" width="600" alt="Seite Favoriten"></picture>
 
 ## Tablet und Share
 
@@ -54,7 +54,7 @@ Lehnt das Gerät einen dieser Modi ab, hilft **Ersatzweg für Tablet und Share**
 
 Sprachbefehle und Plus Center von Lenovo sind davon nicht erfasst.
 
-<img src="bilder/schutz-hell.png" width="600" alt="Seite Schutz">
+<picture><source media="(prefers-color-scheme: dark)" srcset="bilder/schutz-dunkel.png"><img src="bilder/schutz-hell.png" width="600" alt="Seite Schutz"></picture>
 
 ## Deinstallieren
 
