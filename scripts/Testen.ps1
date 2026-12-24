@@ -157,6 +157,21 @@ Test-Regeln @() @(('0 111 links', 'BLOCKIERT Motor gesperrt'), ('0 111 laptop', 
 $griff.Close()
 Test-Fall 'belegte Datei unverändert' ((Get-Content $belegt) -contains 'schritt=30')
 
+# --- Doku: Verweise auf Dateien und Bilder, gleiche Versionsnummer an allen Stellen
+$repo = Split-Path $PSScriptRoot
+foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\docs" -Filter *.md)) {
+    $text = [IO.File]::ReadAllText($md.FullName)
+    foreach ($m in [regex]::Matches($text, '(?:\]\(|(?:src|srcset|href)=")([^)"#\s]+)')) {
+        $ziel = $m.Groups[1].Value
+        # Adressen im Netz und Seiten von GitHub (../../releases) liegen nicht im Ordner
+        if ($ziel -match '^(https?:|mailto:)|(releases|issues)(/|$)') { continue }
+        Test-Fall "$($md.Name) verweist auf $ziel" (Test-Path (Join-Path $md.DirectoryName $ziel))
+    }
+}
+$version = [regex]::Match([IO.File]::ReadAllText("$repo\src\Version.cs"), 'AssemblyFileVersion\("(\d+\.\d+\.\d+)').Groups[1].Value
+Test-Fall "Version $version im CHANGELOG" ([IO.File]::ReadAllText("$repo\CHANGELOG.md") -match "(?m)^## $([regex]::Escape($version))\s*$")
+Test-Fall "Version $version in fehler.yml" ([IO.File]::ReadAllText("$repo\.github\ISSUE_TEMPLATE\fehler.yml") -match "placeholder: $([regex]::Escape($version))\s")
+
 # --- Installation in einen Testordner
 Wait-App $installation
 $app = "$ordner\inst\Lokal\Programs\MotorizedDisplayControl"

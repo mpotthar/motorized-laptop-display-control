@@ -19,19 +19,34 @@ The user interface is in German.
 
 ## Features
 
-<img src="docs/bilder/drehung.svg" align="right" width="250" alt="Animation: the display rotates, seen from above">
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/drehen.svg" width="44" alt=""><br><b>Rotate and tilt</b><br>with live angles</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schnellfenster.svg" width="44" alt=""><br><b>Quick panel</b><br>right at the taskbar</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/favoriten.svg" width="44" alt=""><br><b>Favorites</b><br>for up to six positions</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/tasten.svg" width="44" alt=""><br><b>Global hotkeys</b><br>freely assignable</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/modi.svg" width="44" alt=""><br><b>Modes</b><br>laptop, tablet and share</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schutz.svg" width="44" alt=""><br><b>Protection</b><br>angle limits and a motor lock after a blockage</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/anpassen.svg" width="44" alt=""><br><b>Adjustable</b><br>center, rotation step and opening angle</td>
+<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/design.svg" width="44" alt=""><br><b>Themes</b><br>light, dark or high contrast</td>
+</tr>
+</table>
 
-- **Rotate and tilt** with live angles
-- **Quick panel** at the taskbar
-- **Favorites** for up to six positions
-- **Global hotkeys**, freely assignable
-- **Modes** laptop, tablet and share
-- **Protection** with angle limits and a motor lock that engages after a blockage
-- **Adjustable** center, rotation step and opening angle
-- **Themes** light, dark and high contrast, in your accent color
+## Movement
+
+<img src="docs/bilder/drehung.svg" align="right" width="230" alt="Animation: the display rotates, seen from above">
+
+The display rotates up to 180° to the left and 90° to the right. Both limits can be set lower.
+
+- **Laptop** turns the display towards you.
+- **Share** turns it to the person opposite.
+- **Tablet** turns it around and lays it flat on the device. The only way back is **Laptop**, rotation is locked until then.
+
+If the device reports a blockage, the app locks the motor until you release it.
 
 <br clear="right">
-
 ## Installation
 
 1. Download [Display.zip](../../releases/latest) and open it.
@@ -55,6 +70,14 @@ The user interface is in German.
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/favoriten-dunkel.png"><img src="docs/bilder/favoriten-hell.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schutz-dunkel.png"><img src="docs/bilder/schutz-hell.png" width="420" alt="Protection page"></picture> |
 | **Hotkeys** | **Quick panel** |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="260" alt="Quick panel"></picture> |
+
+## Default hotkeys
+
+| Hotkey | Action |
+|---|---|
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Rotate |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Home</kbd> | Center |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / tablet / share |
 
 ## Build
 
