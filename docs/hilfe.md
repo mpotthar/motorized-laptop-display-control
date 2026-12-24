@@ -1,4 +1,4 @@
-# <img src="bilder/symbol.png" width="32" alt=""> Hilfe
+# <img src="bilder/symbol.png" width="32" alt=""> Hilfe zum motorisierten Display
 
 [Startseite](../README.md) · [Anleitung](anleitung.md) · **Hilfe** · [Datenschutz](datenschutz.md)
 

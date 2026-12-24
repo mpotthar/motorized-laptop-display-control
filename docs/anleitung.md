@@ -1,4 +1,4 @@
-# <img src="bilder/symbol.png" width="32" alt=""> Anleitung
+# <img src="bilder/symbol.png" width="32" alt=""> Anleitung: Display drehen und klappen
 
 [Startseite](../README.md) · **Anleitung** · [Hilfe](hilfe.md) · [Datenschutz](datenschutz.md)
 
