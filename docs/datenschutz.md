@@ -1,6 +1,6 @@
-# Datenschutz
+# <img src="bilder/symbol.png" width="32" alt=""> Datenschutz
 
-[← Startseite](../README.md)
+[Startseite](../README.md) · [Anleitung](anleitung.md) · [Hilfe](hilfe.md) · **Datenschutz**
 
 Die App baut keine Internetverbindung auf. Alle Daten bleiben auf dem Gerät:
 

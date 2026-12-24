@@ -1,24 +1,36 @@
+<div align="center">
+
 # Motorized Laptop Display Control
 
-[Deutsch](README.md) · **English**
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="App icon, main window and quick panel"></picture>
 
-Windows app to rotate, open and close the motorized display of the **Lenovo ThinkBook Plus G7 Auto Twist** with a click, a hotkey or the tray icon. The user interface is in German.
+Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus G7 Auto Twist**
 
-**[Download](../../releases/latest)**
+<a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="https://img.shields.io/github/v/release/mpotthar/motorized-laptop-display-control?label=Version&color=2563eb" alt="Version"></a>
+<a href="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml"><img src="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml/badge.svg?branch=main" alt="Build"></a>
+<img src="https://img.shields.io/badge/Windows-11-2563eb" alt="Windows 11">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/mpotthar/motorized-laptop-display-control?color=2563eb" alt="MIT"></a>
 
-<img src="docs/bilder/steuerung-dunkel.png" width="720" alt="Main window with rotation ring, modes, lid, motor lock and favorites">
+**[Download](../../releases/latest)** · [Deutsch](README.md)
 
-<img src="docs/bilder/schnellfenster-dunkel.png" width="300" alt="Quick panel, dark mode"> <img src="docs/bilder/schnellfenster-hell.png" width="300" alt="Quick panel, light mode">
+</div>
+
+The user interface is in German.
 
 ## Features
 
-- Rotate and tilt with live angles
-- Quick panel at the taskbar
-- Up to six favorite positions
-- Customizable global hotkeys
-- Adjustable center, rotation step, opening angle and angle limits
-- Motor lock, also automatic after a blockage
-- Light and dark mode, accent color, high contrast
+<img src="docs/bilder/drehung.svg" align="right" width="250" alt="Animation: the display rotates, seen from above">
+
+- **Rotate and tilt** with live angles
+- **Quick panel** at the taskbar
+- **Favorites** for up to six positions
+- **Global hotkeys**, freely assignable
+- **Modes** laptop, tablet and share
+- **Protection** with angle limits and a motor lock that engages after a blockage
+- **Adjustable** center, rotation step and opening angle
+- **Themes** light, dark and high contrast, in your accent color
+
+<br clear="right">
 
 ## Installation
 
@@ -29,11 +41,24 @@ Windows app to rotate, open and close the motorized display of the **Lenovo Thin
 > [!WARNING]
 > Clear the space around the display before moving it. There is no emergency stop.
 
-## Requirements
+| Requirement | |
+|---|---|
+| Device | ThinkBook Plus G7 Auto Twist (type 22A9), tested with hinge firmware V24 |
+| System | Windows 11 |
+| Permissions | standard user account |
+| Internet | not needed, the app makes no connections |
 
-ThinkBook Plus G7 Auto Twist (type 22A9) with Windows 11. Tested with hinge firmware V24.
+## Screenshots
+
+| Favorites | Protection |
+|:---:|:---:|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/favoriten-dunkel.png"><img src="docs/bilder/favoriten-hell.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schutz-dunkel.png"><img src="docs/bilder/schutz-hell.png" width="420" alt="Protection page"></picture> |
+| **Hotkeys** | **Quick panel** |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="260" alt="Quick panel"></picture> |
 
 ## Build
+
+C# and WPF without third-party libraries, built with the compiler included in Windows 11:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
