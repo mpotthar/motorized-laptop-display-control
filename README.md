@@ -2,7 +2,7 @@
 
 # Motorized Laptop Display Control
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="App-Symbol, Hauptfenster und Schnellfenster"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="Motorized Laptop Display Control: App zum Drehen des Displays im Lenovo ThinkBook Plus G7 Auto Twist"></picture>
 
 Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Lenovo ThinkBook Plus G7 Auto Twist**
 
@@ -14,6 +14,8 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 **[Herunterladen](../../releases/latest)** · [Anleitung](docs/anleitung.md) · [Hilfe](docs/hilfe.md) · [Datenschutz](docs/datenschutz.md) · [English](README.en.md)
 
 </div>
+
+Kostenlose Open-Source-App, mit der du den motorisierten Bildschirm des Notebooks per Klick, Tastenkürzel oder Favorit steuerst, ganz ohne Sprachbefehl.
 
 ## Funktionen
 
@@ -79,6 +81,12 @@ Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder fre
 | <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / Tablet / Share |
 
 ## Fragen und Probleme
+
+**Läuft die App auf anderen Notebooks?** Nein, nur auf dem ThinkBook Plus G7 Auto Twist. Ansehen geht auf jedem PC mit Windows 11 über `Display.exe --demo`.
+
+**Lässt sich der Bildschirm ohne Sprachbefehl drehen?** Ja, mit Maus, Touch oder Tastatur.
+
+**Das Display dreht sich nicht?** Meist ist der Motor gesperrt oder der Deckel zu wenig oder zu weit offen. Die App zeigt den Grund an.
 
 - [Windows warnt vor der Datei](docs/hilfe.md#windows-warnt-vor-der-datei)
 - [Was eine Meldung bedeutet](docs/hilfe.md#meldungen)

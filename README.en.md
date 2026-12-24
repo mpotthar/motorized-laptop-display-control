@@ -2,7 +2,7 @@
 
 # Motorized Laptop Display Control
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="App icon, main window and quick panel"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist"></picture>
 
 Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus G7 Auto Twist**
 
@@ -15,7 +15,7 @@ Windows app to rotate, open and close the motorized display<br>of the **Lenovo T
 
 </div>
 
-The user interface is in German.
+Free, open-source app to control the motorized laptop screen by click, hotkey or saved position, no voice command needed. The user interface is in German.
 
 ## Features
 
@@ -79,6 +79,16 @@ If the device reports a blockage, the app locks the motor until you release it.
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Rotate |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Home</kbd> | Center |
 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / tablet / share |
+
+## FAQ
+
+**Does it work on other laptops?** No, only on the ThinkBook Plus G7 Auto Twist. `Display.exe --demo` lets you try the interface on any Windows 11 PC.
+
+**Can I rotate the screen without voice commands?** Yes, with mouse, touch or keyboard.
+
+**The display does not rotate?** Usually the motor is locked, or the lid is not open enough or too far open. The app shows the reason.
+
+[Report a bug or suggest an idea](../../issues/new/choose)
 
 ## Build
 
