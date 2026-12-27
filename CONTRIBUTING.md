@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 | `src/Hauptfenster*.cs`, `src/Schnellfenster.cs` | die Fenster |
 | `src/ui` | Aussehen (XAML) und rechtliche Hinweise |
 | `scripts` | Bauen, Testen, App-Symbol und Bilder erzeugen |
-| `docs` | Anleitung, Hilfe, Datenschutz und Bilder |
+| `docs` | Anleitung, Hilfe, Datenschutz, Bilder und die Webseite (`*.html`, neue Seiten auch in `sitemap.xml` eintragen) |
 
 ## Aufrufe
 
@@ -38,7 +38,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 - Am echten Motor nur testen, wenn jemand danebensitzt und Platz ist.
 - Keine Dateien oder Codeteile des Herstellers einchecken.
 - Keine fremden Symbole, Schriften oder Bibliotheken ohne passende Lizenz und Hinweis in `src/ui/Rechtliches.txt`.
-- Keine persönlichen Daten in Code, Bildern oder Commits. Bilder nur mit `scripts\Bilder.ps1` erzeugen.
+- Keine persönlichen Daten in Code, Bildern oder Commits. Bilder nur mit `scripts\Bilder.ps1` und `scripts\Animation.ps1` erzeugen.
 - Beiträge stehen unter der [MIT-Lizenz](LICENSE).
 
 ## Neue Version veröffentlichen

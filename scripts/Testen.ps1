@@ -159,7 +159,7 @@ Test-Fall 'belegte Datei unverändert' ((Get-Content $belegt) -contains 'schritt
 
 # --- Doku: Verweise auf Dateien und Bilder, gleiche Versionsnummer an allen Stellen
 $repo = Split-Path $PSScriptRoot
-foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\docs" -Filter *.md)) {
+foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\docs\*" -Include *.md, *.html)) {
     $text = [IO.File]::ReadAllText($md.FullName)
     foreach ($m in [regex]::Matches($text, '(?:\]\(|(?:src|srcset|href)=")([^)"#\s]+)')) {
         $ziel = $m.Groups[1].Value
@@ -167,6 +167,10 @@ foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\doc
         if ($ziel -match '^(https?:|mailto:)|(releases|issues)(/|$)') { continue }
         Test-Fall "$($md.Name) verweist auf $ziel" (Test-Path (Join-Path $md.DirectoryName $ziel))
     }
+}
+$karte = [IO.File]::ReadAllText("$repo\docs\sitemap.xml")
+foreach ($seite in Get-ChildItem "$repo\docs\*.html") {
+    Test-Fall "$($seite.Name) in sitemap.xml" ($seite.Name -eq 'index.html' -or $karte.Contains("/$($seite.Name)<"))
 }
 $version = [regex]::Match([IO.File]::ReadAllText("$repo\src\Version.cs"), 'AssemblyFileVersion\("(\d+\.\d+\.\d+)').Groups[1].Value
 Test-Fall "Version $version im CHANGELOG" ([IO.File]::ReadAllText("$repo\CHANGELOG.md") -match "(?m)^## $([regex]::Escape($version))\s*$")
