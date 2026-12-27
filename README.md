@@ -113,6 +113,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
 
 [Mitentwickeln](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md) · [Sicherheit](SECURITY.md)
 
-## Lizenz
+## Lizenz und Haftung
 
-[MIT](LICENSE). Inoffizielles Projekt, nicht mit Lenovo verbunden. Lenovo und ThinkBook sind Marken ihrer Inhaber.
+Die Software wird kostenlos und so, wie sie ist („as is“), bereitgestellt, ohne Garantie oder Gewährleistung. Die Nutzung erfolgt auf eigene Gefahr. Das gilt auch für Schäden am Gerät, zum Beispiel an Motor, Scharnier oder Display, und für Datenverlust. Die Haftung ist ausgeschlossen, soweit das Gesetz es zulässt. Maßgeblich ist der Text der [MIT-Lizenz](LICENSE).
+
+Inoffizielles Projekt, nicht mit Lenovo verbunden. Lenovo und ThinkBook sind Marken ihrer Inhaber.

@@ -111,6 +111,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 
 `Display.exe --demo` runs without a device.
 
-## License
+## License and liability
 
-[MIT](LICENSE). Unofficial project, not affiliated with Lenovo. Lenovo and ThinkBook are trademarks of their owners.
+The software is provided free of charge and “as is”, without warranty of any kind. You use it at your own risk. This includes damage to the device, such as the motor, hinge or display, and loss of data. Liability is excluded to the extent permitted by law. The [MIT License](LICENSE) is authoritative.
+
+Unofficial project, not affiliated with Lenovo. Lenovo and ThinkBook are trademarks of their owners.
