@@ -168,6 +168,10 @@ foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\doc
         Test-Fall "$($md.Name) verweist auf $ziel" (Test-Path (Join-Path $md.DirectoryName $ziel))
     }
 }
+$karte = [IO.File]::ReadAllText("$repo\docs\sitemap.xml")
+foreach ($seite in Get-ChildItem "$repo\docs\*.html") {
+    Test-Fall "$($seite.Name) in sitemap.xml" ($seite.Name -eq 'index.html' -or $karte.Contains("/$($seite.Name)<"))
+}
 $version = [regex]::Match([IO.File]::ReadAllText("$repo\src\Version.cs"), 'AssemblyFileVersion\("(\d+\.\d+\.\d+)').Groups[1].Value
 Test-Fall "Version $version im CHANGELOG" ([IO.File]::ReadAllText("$repo\CHANGELOG.md") -match "(?m)^## $([regex]::Escape($version))\s*$")
 Test-Fall "Version $version in fehler.yml" ([IO.File]::ReadAllText("$repo\.github\ISSUE_TEMPLATE\fehler.yml") -match "placeholder: $([regex]::Escape($version))\s")

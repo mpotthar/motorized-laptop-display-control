@@ -2,7 +2,7 @@
 
 # Motorized Laptop Display Control
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist"></picture>
+<img src="docs/bilder/titel.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist">
 
 Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, type 22A9)
 
@@ -11,7 +11,9 @@ Windows app to rotate, open and close the motorized display<br>of the **Lenovo T
 <img src="https://img.shields.io/badge/Windows-11-2563eb" alt="Windows 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/mpotthar/motorized-laptop-display-control?color=2563eb" alt="MIT"></a>
 
-**[Download](../../releases/latest)** · [Deutsch](README.md)
+<a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="docs/bilder/download.svg" width="290" alt="Download for Windows 11"></a>
+
+[Website](https://mpotthar.github.io/motorized-laptop-display-control/) · [Rotate the screen](https://mpotthar.github.io/motorized-laptop-display-control/rotate-screen.html) · [Troubleshooting](https://mpotthar.github.io/motorized-laptop-display-control/screen-not-rotating.html) · [Deutsch](README.md)
 
 </div>
 
@@ -33,6 +35,12 @@ Free, open-source app to control the hinge motor yourself: rotate, open and clos
 <td align="center" valign="top" width="25%"><img src="docs/bilder/icons/design.svg" width="44" alt=""><br><b>Themes</b><br>light, dark or high contrast</td>
 </tr>
 </table>
+
+<div align="center">
+
+<img src="docs/bilder/demo.png" width="720" alt="Animation: the app rotates the display to saved positions, share mode and back">
+
+</div>
 
 ## Movement
 
@@ -70,7 +78,7 @@ If the device reports a blockage, the app locks the motor until you release it.
 |:---:|:---:|
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/favoriten-dunkel.png"><img src="docs/bilder/favoriten-hell.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schutz-dunkel.png"><img src="docs/bilder/schutz-hell.png" width="420" alt="Protection page"></picture> |
 | **Hotkeys** | **Quick panel** |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="260" alt="Quick panel"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="420" alt="Quick panel"></picture> |
 
 ## Default hotkeys
 
