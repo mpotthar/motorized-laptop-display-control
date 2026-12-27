@@ -109,6 +109,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 
 ## License and liability
 
-The software is provided free of charge and “as is”, without warranty of any kind. You use it at your own risk. This includes damage to the device, such as the motor, hinge or display, and loss of data. Liability is excluded to the extent permitted by law. The [MIT License](LICENSE) is authoritative.
+The software is provided free of charge and “as is”, without warranty of any kind. Use is at your own risk. Liability for damages, in particular to the device, its motor, hinge and display, and for loss of data is excluded to the maximum extent permitted by law. The [MIT License](LICENSE) is authoritative.
 
 Unofficial project, not affiliated with Lenovo. Lenovo and ThinkBook are trademarks of their owners.

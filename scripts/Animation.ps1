@@ -1,6 +1,6 @@
 ﻿# Nimmt docs\bilder\demo.png auf: die App im Demo-Modus, mit erfundenen Beispieldaten und ohne Motor.
 # Die Bilder kommen direkt aus dem Fenster der Demo, nicht vom Bildschirm. Das Ergebnis ist ein animiertes PNG.
-param([int]$Breite = 800)
+# Aufgenommen wird Bildpunkt für Bildpunkt, damit die Schrift scharf bleibt. Am besten bei 175 % Skalierung.
 $ErrorActionPreference = 'Stop'
 $wurzel = Split-Path $PSScriptRoot
 Add-Type -AssemblyName System.Drawing, UIAutomationClient, UIAutomationTypes
@@ -35,7 +35,7 @@ public static class Film
     }
 
     // px, py: Stelle des Klicks (Anteil an Breite und Höhe), alter: 0 bis 1, darüber ohne Ring
-    public static void Aufnehmen(IntPtr h, int breite, int zeit, double px, double py, double alter)
+    public static void Aufnehmen(IntPtr h, int zeit, double px, double py, double alter)
     {
         Rand innen = Rahmen(h), aussen;
         GetWindowRect(h, out aussen);
@@ -49,15 +49,15 @@ public static class Film
                 g.ReleaseHdc(dc);
             }
 
-            int zb = breite, zh = breite * hoch / w;
+            int zb = w, zh = hoch;
             var ziel = new Bitmap(zb, zh, PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(ziel))
             using (var form = new GraphicsPath())
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.InterpolationMode = InterpolationMode.HighQualityBilinear;
-                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                int d = 24;
+                g.InterpolationMode = InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode = PixelOffsetMode.Half;
+                int d = 32;
                 form.AddArc(0, 0, d, d, 180, 90);
                 form.AddArc(zb - d - 1, 0, d, d, 270, 90);
                 form.AddArc(zb - d - 1, zh - d - 1, d, d, 0, 90);
@@ -68,11 +68,11 @@ public static class Film
                 g.DrawImage(voll, new Rectangle(0, 0, zb, zh), innen.L - aussen.L, innen.T - aussen.T, w, hoch, GraphicsUnit.Pixel);
                 if (alter <= 1)
                 {
-                    float r = (float)(9 + 17 * alter);
+                    float r = (float)(16 + 30 * alter);
                     int a = (int)(230 * (1 - alter * 0.8));
                     using (var f = new SolidBrush(Color.FromArgb(a / 3, 96, 165, 250)))
                         g.FillEllipse(f, (float)(px * zb) - r, (float)(py * zh) - r, 2 * r, 2 * r);
-                    using (var s = new Pen(Color.FromArgb(a, 147, 197, 253), 2.5f))
+                    using (var s = new Pen(Color.FromArgb(a, 147, 197, 253), 4f))
                         g.DrawEllipse(s, (float)(px * zb) - r, (float)(py * zh) - r, 2 * r, 2 * r);
                 }
             }
@@ -84,9 +84,13 @@ public static class Film
 
     static int[] Punkte(Bitmap b)
     {
-        var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
         var p = new int[b.Width * b.Height];
         Marshal.Copy(d.Scan0, p, 0, p.Length);
+        // Das feine Rauschen im Fenstergrund ist nicht zu sehen, macht die Datei aber sehr groß.
+        for (int i = 0; i < p.Length; i++)
+            p[i] &= unchecked((int)0xfffcfcfc);
+        Marshal.Copy(p, 0, d.Scan0, p.Length);
         b.UnlockBits(d);
         return p;
     }
@@ -204,12 +208,15 @@ try {
         if ($schritt[0]) {
             $knopf = $fenster.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new($auto::AutomationIdProperty, $schritt[0]))
             if (-not $knopf) { throw "Knopf $($schritt[0]) fehlt" }
+            # Während sich das Display dreht, sind die Knöpfe gesperrt
+            for ($i = 0; $i -lt 60 -and -not $knopf.Current.IsEnabled; $i++) { [Film]::Aufnehmen($h, [int]$uhr.ElapsedMilliseconds, 0, 0, 2) }
+            $los = $uhr.ElapsedMilliseconds
             $r = [Film]::Rahmen($h); $k = $knopf.Current.BoundingRectangle
             $x = ($k.X + $k.Width / 2 - $r.L) / ($r.R - $r.L); $y = ($k.Y + $k.Height / 2 - $r.T) / ($r.B - $r.T)
             $knopf.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
         }
         while (($t = $uhr.ElapsedMilliseconds - $los) -lt $schritt[1]) {
-            [Film]::Aufnehmen($h, $Breite, [int]$uhr.ElapsedMilliseconds, $x, $y, $(if ($schritt[0]) { $t / 500 } else { 2 }))
+            [Film]::Aufnehmen($h, [int]$uhr.ElapsedMilliseconds, $x, $y, $(if ($schritt[0]) { $t / 500 } else { 2 }))
             Start-Sleep -Milliseconds 5
         }
     }

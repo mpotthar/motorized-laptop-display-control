@@ -111,6 +111,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
 
 ## Lizenz und Haftung
 
-Die Software wird kostenlos und so, wie sie ist („as is“), bereitgestellt, ohne Garantie oder Gewährleistung. Die Nutzung erfolgt auf eigene Gefahr. Das gilt auch für Schäden am Gerät, zum Beispiel an Motor, Scharnier oder Display, und für Datenverlust. Die Haftung ist ausgeschlossen, soweit das Gesetz es zulässt. Maßgeblich ist der Text der [MIT-Lizenz](LICENSE).
+Die Bereitstellung erfolgt unentgeltlich im vorliegenden Zustand („as is“) unter Ausschluss jeglicher Gewährleistung und Garantie. Die Nutzung erfolgt auf eigene Gefahr. Die Haftung für Schäden, insbesondere am Gerät, an Motor, Scharnier und Display, sowie für Datenverlust ist ausgeschlossen, soweit gesetzlich zulässig. Maßgeblich ist der Text der [MIT-Lizenz](LICENSE).
 
 Inoffizielles Projekt, nicht mit Lenovo verbunden. Lenovo und ThinkBook sind Marken ihrer Inhaber.

@@ -57,19 +57,30 @@ function Speichere-Bild($datei) {
 $dunkel = '#0B1430', '#2348B5', '#5B8CFF'
 $hell = '#EAF0FF', '#A9C2FF', '#FFFFFF'
 
-# Hauptfenster, geteilt genau durch die Mitte der Anzeige: links hell, rechts dunkel
-$links = [Drawing.Image]::FromFile("$roh\steuerung-hell.png")
-$rechts = [Drawing.Image]::FromFile("$roh\steuerung-dunkel.png")
-Neue-Flaeche $links.Width $links.Height
-$schnitt = 659
-foreach ($t in @($links, 0, $schnitt), @($rechts, $schnitt, ($links.Width - $schnitt))) {
-    $stueck = [Drawing.Rectangle]::new($t[1], 0, $t[2], $links.Height)
-    $g.DrawImage($t[0], $stueck, $stueck, [Drawing.GraphicsUnit]::Pixel)
+# Ein Fenster in beiden Designs, im Winkel von 45° durch die Bildmitte geteilt: oben links hell, unten rechts dunkel
+function Teile-Fenster($seite, $datei) {
+    $oben = [Drawing.Image]::FromFile("$roh\$seite-hell.png")
+    $unten = [Drawing.Image]::FromFile("$roh\$seite-dunkel.png")
+    $w = $oben.Width; $h = $oben.Height; $m = $w + $h
+    # Doppelt so groß und ohne Überlappung zeichnen, das Verkleinern glättet die Schnittkante
+    $gross = [Drawing.Bitmap]::new(2 * $w, 2 * $h)
+    $gg = [Drawing.Graphics]::FromImage($gross)
+    $gg.CompositingMode = 'SourceCopy'; $gg.InterpolationMode = 'NearestNeighbor'; $gg.PixelOffsetMode = 'Half'
+    $flaeche = [Drawing.Rectangle]::new(0, 0, 2 * $w, 2 * $h)
+    $gg.DrawImage($oben, $flaeche)
+    $form = [Drawing.Drawing2D.GraphicsPath]::new()
+    $form.AddPolygon([Drawing.PointF[]]@([Drawing.PointF]::new($m, 0), [Drawing.PointF]::new(2 * $m, 0), [Drawing.PointF]::new(2 * $m, 2 * $m), [Drawing.PointF]::new(0, 2 * $m), [Drawing.PointF]::new(0, $m)))
+    $gg.SetClip($form)
+    $gg.DrawImage($unten, $flaeche)
+    $gg.Dispose(); $oben.Dispose(); $unten.Dispose()
+    Neue-Flaeche $w $h
+    $g.InterpolationMode = 'HighQualityBilinear'
+    $g.DrawImage($gross, 0, 0, $w, $h)
+    $gross.Dispose()
+    Speichere-Bild $datei
 }
-$g.FillRectangle([Drawing.SolidBrush]::new((Farbe '#3B82F6')), $schnitt - 1.5, 37, 3, $links.Height - 74)
-$links.Dispose(); $rechts.Dispose()
-Speichere-Bild 'fenster.png'
-
+Teile-Fenster 'steuerung' 'fenster.png'
+Teile-Fenster 'schnellfenster' 'schnellfenster.png'
 # Seiten auf farbigem Grund, das Fenster läuft unten aus dem Bild
 foreach ($thema in 'dunkel', 'hell') {
     $farben = if ($thema -eq 'dunkel') { $dunkel } else { $hell }
@@ -82,16 +93,12 @@ foreach ($thema in 'dunkel', 'hell') {
         $bild.Dispose()
         Speichere-Bild "$seite-$thema.png"
     }
-    # Schnellfenster in beiden Designs nebeneinander
     Neue-Flaeche 1400 900
     Male-Grund $farben 56
-    $x = 80
-    foreach ($art in 'hell', 'dunkel') {
-        $bild = [Drawing.Image]::FromFile("$roh\schnellfenster-$art.png")
-        $g.DrawImage($bild, $x, [int]((900 - $bild.Height) / 2), $bild.Width, $bild.Height)
-        $x += 625
-        $bild.Dispose()
-    }
+    $bild = [Drawing.Image]::FromFile("$ziel\schnellfenster.png")
+    $hoch = 860; $breit = [int]($hoch * $bild.Width / $bild.Height)
+    $g.DrawImage($bild, [int]((1400 - $breit) / 2), 20, $breit, $hoch)
+    $bild.Dispose()
     Speichere-Bild "schnellfenster-$thema.png"
 }
 
@@ -101,7 +108,7 @@ function Titelbild($datei, $breite, $hoehe, $rundung, $rand) {
     Male-Grund $dunkel $rundung
     $s = $hoehe / 640
     $haupt = [Drawing.Image]::FromFile("$ziel\fenster.png")
-    $schnell = [Drawing.Image]::FromFile("$roh\schnellfenster-dunkel.png")
+    $schnell = [Drawing.Image]::FromFile("$ziel\schnellfenster.png")
     $hb = $(if ($rand) { 600 } else { 700 }) * $s; $hh = $hb * $haupt.Height / $haupt.Width
     $sb = $(if ($rand) { 230 } else { 264 }) * $s; $sh = $sb * $schnell.Height / $schnell.Width
     $x = $breite - $hb - $(if ($rand) { $rand + 12 } else { 40 }) * $s
@@ -149,4 +156,5 @@ foreach ($sprache in $funktionen.Keys) {
 Titelbild 'titel.png' 1920 960 72 0
 Titelbild 'vorschau.png' 1280 640 0 80
 Remove-Item $roh -Recurse -Force
+Remove-Item "$ziel\schnellfenster.png"
 'Bilder erneuert'
