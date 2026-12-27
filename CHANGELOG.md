@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 2.0.4
+
+- Haftungshinweis unter „Info und Lizenz“ ergänzt
+
 ## 2.0.3
 
 - Behoben: Aus dem Tablet-Modus drehte die App direkt zu einem Favoriten oder Winkel, dabei stieß das Display an. Drehen geht jetzt erst, wenn „Laptop“ das Display aufgerichtet hat
