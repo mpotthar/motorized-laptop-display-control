@@ -4,7 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist"></picture>
 
-Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus G7 Auto Twist**
+Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, type 22A9)
 
 <a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="https://img.shields.io/github/v/release/mpotthar/motorized-laptop-display-control?label=Version&color=2563eb" alt="Version"></a>
 <a href="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml"><img src="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml/badge.svg?branch=main" alt="Build"></a>
@@ -15,7 +15,7 @@ Windows app to rotate, open and close the motorized display<br>of the **Lenovo T
 
 </div>
 
-Free, open-source app to control the motorized laptop screen by click, hotkey or saved position, no voice command needed. The user interface is in German.
+Free, open-source app to control the hinge motor yourself: rotate, open and close the screen by click, hotkey or saved position, no voice command needed. The user interface is in German.
 
 ## Features
 
@@ -83,6 +83,8 @@ If the device reports a blockage, the app locks the motor until you release it.
 ## FAQ
 
 **Does it work on other laptops?** No, only on the ThinkBook Plus G7 Auto Twist. `Display.exe --demo` lets you try the interface on any Windows 11 PC.
+
+**How do I control the motor of the ThinkBook Plus Gen 7 Auto Twist?** Install the app, then pick the angle in the window, from the tray icon or with a hotkey.
 
 **Can I rotate the screen without voice commands?** Yes, with mouse, touch or keyboard.
 

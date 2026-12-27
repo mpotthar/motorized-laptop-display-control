@@ -4,7 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/titel-dunkel.png"><img src="docs/bilder/titel-hell.png" width="100%" alt="Motorized Laptop Display Control: App zum Drehen des Displays im Lenovo ThinkBook Plus G7 Auto Twist"></picture>
 
-Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Lenovo ThinkBook Plus G7 Auto Twist**
+Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, Typ 22A9)
 
 <a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="https://img.shields.io/github/v/release/mpotthar/motorized-laptop-display-control?label=Version&color=2563eb" alt="Version"></a>
 <a href="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml"><img src="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml/badge.svg?branch=main" alt="Build"></a>
@@ -15,7 +15,7 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 
 </div>
 
-Kostenlose Open-Source-App, mit der du den motorisierten Bildschirm des Notebooks per Klick, Tastenkürzel oder Favorit steuerst, ganz ohne Sprachbefehl.
+Kostenlose Open-Source-App, mit der du den Motor im Scharnier selbst steuerst: Bildschirm drehen, auf- und zuklappen per Klick, Tastenkürzel oder Favorit, ganz ohne Sprachbefehl.
 
 ## Funktionen
 
@@ -83,6 +83,8 @@ Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder fre
 ## Fragen und Probleme
 
 **Läuft die App auf anderen Notebooks?** Nein, nur auf dem ThinkBook Plus G7 Auto Twist. Ansehen geht auf jedem PC mit Windows 11 über `Display.exe --demo`.
+
+**Wie steuere ich den Motor im ThinkBook Plus Gen 7 Auto Twist?** App installieren, dann im Fenster, über das Symbol neben der Uhr oder per Tastenkürzel den Winkel wählen.
 
 **Lässt sich der Bildschirm ohne Sprachbefehl drehen?** Ja, mit Maus, Touch oder Tastatur.
 

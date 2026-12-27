@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 | `src/Hauptfenster*.cs`, `src/Schnellfenster.cs` | die Fenster |
 | `src/ui` | Aussehen (XAML) und rechtliche Hinweise |
 | `scripts` | Bauen, Testen, App-Symbol und Bilder erzeugen |
-| `docs` | Anleitung, Hilfe, Datenschutz und Bilder |
+| `docs` | Anleitung, Hilfe, Datenschutz, Bilder und die Webseite (`index.html`, `de.html`) |
 
 ## Aufrufe
 

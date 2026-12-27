@@ -159,7 +159,7 @@ Test-Fall 'belegte Datei unverändert' ((Get-Content $belegt) -contains 'schritt
 
 # --- Doku: Verweise auf Dateien und Bilder, gleiche Versionsnummer an allen Stellen
 $repo = Split-Path $PSScriptRoot
-foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\docs" -Filter *.md)) {
+foreach ($md in @(Get-ChildItem $repo -Filter *.md) + @(Get-ChildItem "$repo\docs\*" -Include *.md, *.html)) {
     $text = [IO.File]::ReadAllText($md.FullName)
     foreach ($m in [regex]::Matches($text, '(?:\]\(|(?:src|srcset|href)=")([^)"#\s]+)')) {
         $ziel = $m.Groups[1].Value
