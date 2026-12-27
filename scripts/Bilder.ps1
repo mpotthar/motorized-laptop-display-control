@@ -122,6 +122,30 @@ function Titelbild($datei, $breite, $hoehe, $rundung, $rand) {
     Speichere-Bild $datei
 }
 
+# Funktionen für die Startseiten. Einzelne Bilder statt einer Tabelle, weil GitHub Tabellen immer mit Rändern zeichnet.
+$funktionen = @{
+    de = @(
+        @('drehen', 'Drehen und Klappen', 'mit Live-Anzeige', 'der Winkel'), @('schnellfenster', 'Schnellfenster', 'direkt an', 'der Taskleiste'),
+        @('favoriten', 'Favoriten', 'für bis zu', 'sechs Stellungen'), @('tasten', 'Tastenkürzel', 'frei belegbar,', 'überall in Windows'),
+        @('modi', 'Modi', 'Laptop, Tablet', 'und Share'), @('schutz', 'Schutz', 'Winkelgrenzen', 'und Motorsperre'),
+        @('anpassen', 'Anpassbar', 'Mitte, Drehschritt,', 'Aufklappwinkel'), @('design', 'Design', 'hell, dunkel oder', 'hoher Kontrast'))
+    en = @(
+        @('drehen', 'Rotate and tilt', 'with live', 'angles'), @('schnellfenster', 'Quick panel', 'right at', 'the taskbar'),
+        @('favoriten', 'Favorites', 'for up to', 'six positions'), @('tasten', 'Global hotkeys', 'freely', 'assignable'),
+        @('modi', 'Modes', 'laptop, tablet', 'and share'), @('schutz', 'Protection', 'angle limits', 'and motor lock'),
+        @('anpassen', 'Adjustable', 'center, rotation step,', 'opening angle'), @('design', 'Themes', 'light, dark or', 'high contrast'))
+}
+foreach ($sprache in $funktionen.Keys) {
+    $ordner = "$ziel\funktionen\$sprache"
+    New-Item -ItemType Directory $ordner -Force | Out-Null
+    foreach ($f in $funktionen[$sprache]) {
+        $icon = [IO.File]::ReadAllText("$ziel\icons\$($f[0]).svg").Trim().Replace('<svg ', '<svg x="78" y="10" width="48" height="48" ')
+        foreach ($t in @('hell', '#1f2328', '#59636e'), @('dunkel', '#f0f6fc', '#9198a1')) {
+            $svg = "<svg xmlns=`"http://www.w3.org/2000/svg`" viewBox=`"0 0 204 142`" font-family=`"Segoe UI, -apple-system, system-ui, sans-serif`" text-anchor=`"middle`">$icon<text x=`"102`" y=`"84`" font-size=`"16`" font-weight=`"600`" fill=`"$($t[1])`">$($f[1])</text><g font-size=`"14`" fill=`"$($t[2])`"><text x=`"102`" y=`"106`">$($f[2])</text><text x=`"102`" y=`"125`">$($f[3])</text></g></svg>`n"
+            [IO.File]::WriteAllText("$ordner\$($f[0])-$($t[0]).svg", $svg, [Text.UTF8Encoding]::new($false))
+        }
+    }
+}
 Titelbild 'titel.png' 1920 960 72 0
 Titelbild 'vorschau.png' 1280 640 0 80
 Remove-Item $roh -Recurse -Force

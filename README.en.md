@@ -21,20 +21,16 @@ Free, open-source app to control the hinge motor yourself: rotate, open and clos
 
 ## Features
 
-<table>
-<tr>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/drehen.svg" width="44" alt=""><br><b>Rotate and tilt</b><br>with live angles</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schnellfenster.svg" width="44" alt=""><br><b>Quick panel</b><br>right at the taskbar</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/favoriten.svg" width="44" alt=""><br><b>Favorites</b><br>for up to six positions</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/tasten.svg" width="44" alt=""><br><b>Global hotkeys</b><br>freely assignable</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/modi.svg" width="44" alt=""><br><b>Modes</b><br>laptop, tablet and share</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schutz.svg" width="44" alt=""><br><b>Protection</b><br>angle limits and a motor lock after a blockage</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/anpassen.svg" width="44" alt=""><br><b>Adjustable</b><br>center, rotation step and opening angle</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/design.svg" width="44" alt=""><br><b>Themes</b><br>light, dark or high contrast</td>
-</tr>
-</table>
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/drehen-dunkel.svg"><img src="docs/bilder/funktionen/en/drehen-hell.svg" width="204" alt="Rotate and tilt: with live angles"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/schnellfenster-dunkel.svg"><img src="docs/bilder/funktionen/en/schnellfenster-hell.svg" width="204" alt="Quick panel: right at the taskbar"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/favoriten-dunkel.svg"><img src="docs/bilder/funktionen/en/favoriten-hell.svg" width="204" alt="Favorites: for up to six positions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/tasten-dunkel.svg"><img src="docs/bilder/funktionen/en/tasten-hell.svg" width="204" alt="Global hotkeys: freely assignable"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/modi-dunkel.svg"><img src="docs/bilder/funktionen/en/modi-hell.svg" width="204" alt="Modes: laptop, tablet and share"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/schutz-dunkel.svg"><img src="docs/bilder/funktionen/en/schutz-hell.svg" width="204" alt="Protection: angle limits and motor lock"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/anpassen-dunkel.svg"><img src="docs/bilder/funktionen/en/anpassen-hell.svg" width="204" alt="Adjustable: center, rotation step, opening angle"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/en/design-dunkel.svg"><img src="docs/bilder/funktionen/en/design-hell.svg" width="204" alt="Themes: light, dark or high contrast"></picture>
+</div>
 
 <div align="center">
 

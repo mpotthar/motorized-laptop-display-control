@@ -21,20 +21,16 @@ Kostenlose Open-Source-App, mit der du den Motor im Scharnier selbst steuerst: B
 
 ## Funktionen
 
-<table>
-<tr>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/drehen.svg" width="44" alt=""><br><b>Drehen und Klappen</b><br>mit Live-Anzeige der Winkel</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schnellfenster.svg" width="44" alt=""><br><b>Schnellfenster</b><br>direkt an der Taskleiste</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/favoriten.svg" width="44" alt=""><br><b>Favoriten</b><br>für bis zu sechs Stellungen</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/tasten.svg" width="44" alt=""><br><b>Tastenkürzel</b><br>frei belegbar, überall in Windows</td>
-</tr>
-<tr>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/modi.svg" width="44" alt=""><br><b>Modi</b><br>Laptop, Tablet und Share</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/schutz.svg" width="44" alt=""><br><b>Schutz</b><br>Winkelgrenzen und Motorsperre nach einer Blockade</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/anpassen.svg" width="44" alt=""><br><b>Anpassbar</b><br>Mitte, Drehschritt und Aufklappwinkel</td>
-<td align="center" valign="top" width="25%"><img src="docs/bilder/icons/design.svg" width="44" alt=""><br><b>Design</b><br>hell, dunkel oder hoher Kontrast</td>
-</tr>
-</table>
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/drehen-dunkel.svg"><img src="docs/bilder/funktionen/de/drehen-hell.svg" width="204" alt="Drehen und Klappen: mit Live-Anzeige der Winkel"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/schnellfenster-dunkel.svg"><img src="docs/bilder/funktionen/de/schnellfenster-hell.svg" width="204" alt="Schnellfenster: direkt an der Taskleiste"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/favoriten-dunkel.svg"><img src="docs/bilder/funktionen/de/favoriten-hell.svg" width="204" alt="Favoriten: für bis zu sechs Stellungen"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/tasten-dunkel.svg"><img src="docs/bilder/funktionen/de/tasten-hell.svg" width="204" alt="Tastenkürzel: frei belegbar, überall in Windows"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/modi-dunkel.svg"><img src="docs/bilder/funktionen/de/modi-hell.svg" width="204" alt="Modi: Laptop, Tablet und Share"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/schutz-dunkel.svg"><img src="docs/bilder/funktionen/de/schutz-hell.svg" width="204" alt="Schutz: Winkelgrenzen und Motorsperre"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/anpassen-dunkel.svg"><img src="docs/bilder/funktionen/de/anpassen-hell.svg" width="204" alt="Anpassbar: Mitte, Drehschritt, Aufklappwinkel"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/design-dunkel.svg"><img src="docs/bilder/funktionen/de/design-hell.svg" width="204" alt="Design: hell, dunkel oder hoher Kontrast"></picture>
+</div>
 
 <div align="center">
 
