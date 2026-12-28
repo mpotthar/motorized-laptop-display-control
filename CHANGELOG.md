@@ -1,5 +1,12 @@
 # Änderungsverlauf
 
+## 2.1.0
+
+- Sprachauswahl: Oberfläche auf Deutsch und Englisch, auf Wunsch wie in Windows
+- Optimierungen am Bewegungsablauf: „Share“ und „Tablet“ starten erst, wenn „Laptop“ ein flach liegendes Display aufgerichtet hat, und die App meldet, wenn eine Drehung ihr Ziel nach 25 Sekunden nicht erreicht
+- Doku erweitert: [Geräteprotokoll](docs/device-protocol.md) und [Mitentwickeln auf Englisch](CONTRIBUTING.en.md)
+- Refactoring: Texte an einer Stelle gebündelt, Tests für Übersetzung und Zielprüfung ergänzt
+
 ## 2.0.4
 
 - Haftungshinweis unter „Info und Lizenz“ ergänzt

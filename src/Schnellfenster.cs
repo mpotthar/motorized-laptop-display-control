@@ -55,7 +55,7 @@ class Schnellfenster
     readonly Border fuellung = new Border { Height = 4, CornerRadius = new CornerRadius(2) };
     readonly Stopwatch gleiten = new Stopwatch();
     DateTime zuSeit = DateTime.MinValue;
-    bool zieht, setzt, gleitet;
+    bool zieht, setzt, gleitet, verworfen;
     double? halt; // Reglerstellung, die bis zum Ende der Bewegung stehen bleibt
     int endX, endY, wegY;
 
@@ -103,7 +103,7 @@ class Schnellfenster
         };
         W.Closing += (s, e) =>
         {
-            if (app.Beendet)
+            if (app.Beendet || verworfen)
                 return;
             e.Cancel = true;
             W.Dispatcher.BeginInvoke(new Action(Verbergen));
@@ -124,6 +124,14 @@ class Schnellfenster
         var h = new WindowInteropHelper(W).Handle;
         SetWindowLongW(h, -20, GetWindowLongW(h, -20) | 0x80); // nicht in Alt+Tab
         st.Geaendert += Zeigen;
+    }
+
+    public void Verwerfen()
+    {
+        GleitenEnde();
+        verworfen = true;
+        st.Geaendert -= Zeigen;
+        W.Close();
     }
 
     public void Farben()
@@ -242,7 +250,7 @@ class Schnellfenster
         F<ProgressBar>("Lauf").Visibility = st.Arbeitet ? Visibility.Visible : Visibility.Collapsed;
         // Nur zeigen, was sonst nirgends zu sehen ist: Die Sperre steht schon auf ihrer Kachel.
         leiste.Zeige(st.Art == Ton.Info || st.Meldung == Steuerung.SperrText ? null : st.Meldung, st.Art);
-        deckel.Text = st.Bekannt ? "Deckel " + st.Y + "° offen" : st.Meldung == null ? "Verbinde …" : "Nicht verbunden";
+        deckel.Text = st.Bekannt ? Sprache.T("Deckel {0}° offen", st.Y) : st.Meldung == null ? Sprache.T("Verbinde …") : Sprache.T("Nicht verbunden");
         winkel.Visibility = st.Bekannt ? Visibility.Visible : Visibility.Collapsed;
         if (!st.Arbeitet)
             halt = null;
@@ -263,8 +271,9 @@ class Schnellfenster
         foreach (var n in new[] { "links", "rechts" })
         {
             var b = F<Button>(n);
-            b.ToolTip = schritt + "° nach " + n;
-            Hauptfenster.Benennen(b, "k_" + n, schritt + "° nach " + n);
+            string text = n == "links" ? Sprache.T("{0}° nach links", schritt) : Sprache.T("{0}° nach rechts", schritt);
+            b.ToolTip = text;
+            Hauptfenster.Benennen(b, "k_" + n, text);
         }
 
         var u = F<UniformGrid>("Favoriten");

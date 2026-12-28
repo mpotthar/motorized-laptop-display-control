@@ -2,7 +2,7 @@
 
 # Motorized Laptop Display Control
 
-<img src="docs/bilder/titel.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist">
+<img src="docs/bilder/en/titel.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist">
 
 Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, type 22A9)
 
@@ -17,7 +17,7 @@ Windows app to rotate, open and close the motorized display<br>of the **Lenovo T
 
 </div>
 
-Free, open-source app to control the hinge motor yourself: rotate, open and close the screen by click, hotkey or saved position, no voice command needed. The user interface is in German.
+Free, open-source app to control the hinge motor yourself: rotate, open and close the screen by click, hotkey or saved position, no voice command needed. The app follows your Windows language (English or German).
 
 ## Features
 
@@ -34,7 +34,7 @@ Free, open-source app to control the hinge motor yourself: rotate, open and clos
 
 <div align="center">
 
-<img src="docs/bilder/demo.png" width="720" alt="Animation: the app rotates the display to saved positions, share mode and back">
+<img src="docs/bilder/en/demo.png" width="720" alt="Animation: the app rotates the display to saved positions, share mode and back">
 
 </div>
 
@@ -46,7 +46,7 @@ The display rotates up to 180° to the left and 90° to the right. Both limits c
 
 - **Laptop** turns the display towards you.
 - **Share** turns it to the person opposite.
-- **Tablet** turns it around and lays it flat on the device. The only way back is **Laptop**, rotation is locked until then.
+- **Tablet** turns it around and lays it flat on the device. The only way back is **Laptop**, everything else is locked until then.
 
 If the device reports a blockage, the app locks the motor until you release it.
 
@@ -56,7 +56,7 @@ If the device reports a blockage, the app locks the motor until you release it.
 
 1. Download [Display.zip](../../releases/latest) and open it.
 2. Run `Display.exe` in the **Display** folder. It is not code-signed, so Windows may show a warning. The checksum is in `SHA256.txt`.
-3. Click **Installieren**.
+3. Click **Install**.
 
 > [!WARNING]
 > Clear the space around the display before moving it. There is no emergency stop.
@@ -72,9 +72,9 @@ If the device reports a blockage, the app locks the motor until you release it.
 
 | Favorites | Protection |
 |:---:|:---:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/favoriten-dunkel.png"><img src="docs/bilder/favoriten-hell.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schutz-dunkel.png"><img src="docs/bilder/schutz-hell.png" width="420" alt="Protection page"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/en/favoriten-dunkel.png"><img src="docs/bilder/en/favoriten-hell.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/en/schutz-dunkel.png"><img src="docs/bilder/en/schutz-hell.png" width="420" alt="Protection page"></picture> |
 | **Hotkeys** | **Quick panel** |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="420" alt="Quick panel"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/en/tasten-dunkel.png"><img src="docs/bilder/en/tasten-hell.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/en/schnellfenster-dunkel.png"><img src="docs/bilder/en/schnellfenster-hell.png" width="420" alt="Quick panel"></picture> |
 
 ## Default hotkeys
 
@@ -106,6 +106,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 ```
 
 `Display.exe --demo` runs without a device.
+
+[Contributing](CONTRIBUTING.en.md) · [Device protocol](docs/device-protocol.md)
 
 ## License and liability
 

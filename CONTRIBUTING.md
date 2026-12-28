@@ -1,5 +1,7 @@
 # Mitentwickeln
 
+[English](CONTRIBUTING.en.md)
+
 Gebraucht wird nur Windows 11. Der Compiler gehört zum mitgelieferten .NET Framework 4.8 (C# 5).
 
 ```powershell
@@ -13,11 +15,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 
 | Ort | Inhalt |
 |---|---|
-| `src/Motor.cs` | spricht mit dem Gerät |
+| `src/Motor.cs` | spricht mit dem Gerät, siehe [Geräteprotokoll](docs/device-protocol.md) (englisch) |
 | `src/Schutz.cs` | entscheidet, ob und wie weit bewegt wird |
 | `src/Steuerung.cs` | führt Befehle im Hintergrund aus und meldet den Zustand |
 | `src/Anwendung.cs` | hält Fenster, Symbol, Menü und Tastenkürzel zusammen |
 | `src/Hauptfenster*.cs`, `src/Schnellfenster.cs` | die Fenster |
+| `src/Sprache.cs`, `src/ui/Englisch.txt` | Sprachen. Neue Texte als `Sprache.T("…")` schreiben und in `Englisch.txt` ergänzen |
 | `src/ui` | Aussehen (XAML) und rechtliche Hinweise |
 | `scripts` | Bauen, Testen, App-Symbol und Bilder erzeugen |
 | `docs` | Anleitung, Hilfe, Datenschutz, Bilder und die Webseite (`*.html`, neue Seiten auch in `sitemap.xml` eintragen) |
@@ -30,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
 | `Display.exe --tray` | versteckt starten |
 | `Display.exe links` | einzelner Befehl: `links`, `rechts`, `mitte`, `auf`, `zu`, `laptop`, `tablet`, `share`, `fav:1` bis `fav:6` |
 | `Display.exe status` | Winkel anzeigen, ohne etwas zu bewegen |
-| `Display.exe --vorschau Ordner` | Bilder aller Seiten in beiden Designs erzeugen, mit erfundenen Daten |
+| `Display.exe --vorschau Ordner [en]` | Bilder aller Seiten in beiden Designs erzeugen, mit erfundenen Daten |
 
 ## Regeln
 

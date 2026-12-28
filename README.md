@@ -17,7 +17,7 @@ Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Le
 
 </div>
 
-Kostenlose Open-Source-App, mit der du den Motor im Scharnier selbst steuerst: Bildschirm drehen, auf- und zuklappen per Klick, Tastenkürzel oder Favorit, ganz ohne Sprachbefehl.
+Kostenlose Open-Source-App, mit der du den Motor im Scharnier selbst steuerst: Bildschirm drehen, auf- und zuklappen per Klick, Tastenkürzel oder Favorit, ganz ohne Sprachbefehl. Oberfläche auf Deutsch und Englisch.
 
 ## Funktionen
 
@@ -46,7 +46,7 @@ Das Display dreht bis zu 180° nach links und 90° nach rechts. Beide Grenzen la
 
 - **Laptop** richtet das Display zu dir aus.
 - **Share** dreht es zum Gegenüber.
-- **Tablet** dreht es um und legt es flach auf das Gerät. Zurück geht es nur über **Laptop**, Drehen ist so lange gesperrt.
+- **Tablet** dreht es um und legt es flach auf das Gerät. Zurück geht es nur über **Laptop**, alles andere ist so lange gesperrt.
 
 Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder freigibst.
 

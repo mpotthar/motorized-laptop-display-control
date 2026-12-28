@@ -70,7 +70,7 @@ class Motor : IDisposable
             h.Close();
         }
 
-        throw new Exception("Motorsteuerung nicht gefunden");
+        throw new Exception(Sprache.T("Motorsteuerung nicht gefunden"));
     }
 
     public void Dispose()
@@ -151,7 +151,7 @@ class Motor : IDisposable
         }
 
         if (!Sende(new byte[] { 0x56, 0x01 }))
-            throw new Exception("Motorsteuerung nicht erreichbar");
+            throw new Exception(Sprache.T("Motorsteuerung nicht erreichbar"));
         ende = DateTime.UtcNow.AddSeconds(2);
         while (DateTime.UtcNow < ende)
         {
@@ -160,7 +160,7 @@ class Motor : IDisposable
                 return;
         }
 
-        throw new Exception("Motorsteuerung antwortet nicht");
+        throw new Exception(Sprache.T("Motorsteuerung antwortet nicht"));
     }
 
     // Prueft nach dem Ende einer Drehung, ob das Ziel erreicht ist. Bleibt das Display vorher stehen, war etwas im Weg.
@@ -169,15 +169,18 @@ class Motor : IDisposable
         for (int i = 0;; i++)
         {
             Status();
-            if (!drehen || Math.Abs(X - ziel) <= 4 && (zielY < 0 || Math.Abs(Y - zielY) <= 4))
-                return;
-            if (i >= 12 && !Laeuft)
+            try
+            {
+                if (!drehen || Schutz.AmZiel(i, Laeuft, X, ziel, Y, zielY))
+                    return;
+            }
+            catch (Exception)
+            {
                 Notiz("Ziel " + ziel + "/" + zielY + " nicht erreicht, steht bei " + X + "/" + Y);
-            if (i >= 12 && !Laeuft)
-                throw Schutz.Blockade(X, ziel, Y, zielY);
-            if (i > 100)
-                return;
-            Thread.Sleep(250);
+                throw;
+            }
+
+            Thread.Sleep(Schutz.Takt);
         }
     }
 
@@ -187,7 +190,7 @@ class Motor : IDisposable
         using (var mx = new Mutex(true, "Local\\DisplaySteuerung", out neu))
         {
             if (!neu)
-                throw new Exception("Ein anderer Befehl läuft noch");
+                throw new Exception(Sprache.T("Ein anderer Befehl läuft noch"));
             if (aktion == "auf")
                 Status();
             Schutz.Ablauf(aktion, Einzel, () => X, () => Y);
@@ -205,7 +208,7 @@ class Motor : IDisposable
         }
 
         if (Laeuft)
-            throw new Exception("Das Display bewegt sich noch");
+            throw new Exception(Sprache.T("Das Display bewegt sich noch"));
         string info;
         int ziel, zielY;
         var cmd = Schutz.Befehl(aktion, X, Y, out ziel, out zielY, out info);
@@ -215,7 +218,7 @@ class Motor : IDisposable
         int x0 = X, y0 = Y, xv = X, yv = Y;
         bool bewegt = false, zweiter = false;
         if (!Sende(cmd))
-            throw new Exception("Befehl nicht gesendet");
+            throw new Exception(Sprache.T("Befehl nicht gesendet"));
         // Manche Befehle bestaetigt das Geraet spaet oder gar nicht: dann zaehlt, ob es sich bewegt hat und wieder steht.
         DateTime start = DateTime.UtcNow, ruhe = start, naechste = start.AddMilliseconds(250);
         while (true)
@@ -251,7 +254,7 @@ class Motor : IDisposable
                     cmd = Schutz.Drehbefehl(ziel, -1);
                     start = ruhe = DateTime.UtcNow;
                     if (!Sende(cmd))
-                        throw new Exception("Befehl nicht gesendet");
+                        throw new Exception(Sprache.T("Befehl nicht gesendet"));
                     continue;
                 }
 
@@ -283,7 +286,7 @@ class Motor : IDisposable
 
             double t = (jetzt - start).TotalSeconds;
             if (!bewegt && t > 8 || t > 30)
-                throw new Exception("Gerät antwortet nicht auf den Befehl");
+                throw new Exception(Sprache.T("Gerät antwortet nicht auf den Befehl"));
         }
     }
 }

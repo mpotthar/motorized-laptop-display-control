@@ -18,6 +18,7 @@ static class Einst
 
     static readonly Dictionary<string, string> Standard = new Dictionary<string, string>
     {
+        { "sprache", "auto" },
         { "symbol", "1" },
         { "weiterlaufen", "1" },
         { "gesperrt", "0" },
@@ -98,7 +99,7 @@ static class Einst
         if (Datei == null)
             return;
         if (unlesbar) // nicht mit Standardwerten überschreiben
-            throw new IOException("Einstellungen gerade nicht lesbar");
+            throw new IOException(Sprache.T("Einstellungen gerade nicht lesbar"));
         string neu = Datei + ".neu";
         var zeilen = werte.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value);
         for (int i = 0;; i++)
@@ -190,13 +191,13 @@ static class Einst
         }
     }
 
-    // Favoriten und eine eingeschaltete Motorsperre bleiben.
+    // Favoriten, Sprache und eine eingeschaltete Motorsperre bleiben.
     public static void Zuruecksetzen()
     {
         lock (schloss)
         {
             Laden();
-            werte = werte.Where(p => p.Key == "gesperrt" || p.Key.StartsWith("fav.") || p.Key.StartsWith("taste.fav:")).ToDictionary(p => p.Key, p => p.Value);
+            werte = werte.Where(p => p.Key == "gesperrt" || p.Key == "sprache" || p.Key.StartsWith("fav.") || p.Key.StartsWith("taste.fav:")).ToDictionary(p => p.Key, p => p.Value);
             Speichern();
         }
     }

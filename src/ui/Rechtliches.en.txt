@@ -1,0 +1,5 @@
+Unofficial project, not affiliated with Lenovo. Lenovo and ThinkBook are trademarks of their owners.
+
+The software is provided free of charge and “as is”, without warranty of any kind. Use is at your own risk. Liability for damages, in particular to the device, its motor, hinge and display, and for loss of data is excluded to the maximum extent permitted by law. The license text below is authoritative.
+
+App icon and device drawings: own work. Other icons: Segoe Fluent Icons, part of Windows 11, not included.

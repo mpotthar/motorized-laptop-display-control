@@ -15,9 +15,9 @@ static class Vorschau
     public static void Bilder(Application wpf, string ordner)
     {
         Directory.CreateDirectory(ordner);
-        new Favorit { Nr = 1, X = 0, Y = 110, Name = "Schreibtisch" }.Schreibe();
-        new Favorit { Nr = 2, X = 45, Y = 120, Name = "Besprechung" }.Schreibe();
-        new Favorit { Nr = 3, X = -30, Y = 115, Name = "Sofa" }.Schreibe();
+        new Favorit { Nr = 1, X = 0, Y = 110, Name = Sprache.T("Schreibtisch") }.Schreibe();
+        new Favorit { Nr = 2, X = 45, Y = 120, Name = Sprache.T("Besprechung") }.Schreibe();
+        new Favorit { Nr = 3, X = -30, Y = 115, Name = Sprache.T("Sofa") }.Schreibe();
         foreach (var thema in new[] { "dunkel", "hell" })
         {
             Stil.Fest = thema;
@@ -48,12 +48,12 @@ static class Vorschau
             Abseits(schnell.W);
             schnell.Zeige();
             Aufnehmen((FrameworkElement)schnell.W.Content, null, "Fluegrund", Path.Combine(ordner, "schnellfenster-" + thema + ".png"));
-            app.Steuerung.Melde("Zum Zuklappen noch einmal auslösen", Ton.Achtung);
+            app.Steuerung.Melde(Sprache.T("Zum Zuklappen noch einmal auslösen"), Ton.Achtung);
             Aufnehmen((FrameworkElement)schnell.W.Content, null, "Fluegrund", Path.Combine(ordner, "schnellfenster-meldung-" + thema + ".png"));
 
             var setup = Einrichtung.Fenster(true, null, null, null);
             Abseits(setup);
-            Aufnehmen((FrameworkElement)setup.Content, "Display installieren", "Grund", Path.Combine(ordner, "installation-" + thema + ".png"));
+            Aufnehmen((FrameworkElement)setup.Content, Sprache.T("Display installieren"), "Grund", Path.Combine(ordner, "installation-" + thema + ".png"));
             app.Beendet = true;
             setup.Close();
             schnell.W.Close();

@@ -27,17 +27,21 @@ static class Programm
                 case "--demo": // [ini] [klein]
                     Probe(a.Length > 1 ? a[1] : null);
                     return Starten(a.Length > 2 ? "schnell" : "haupt");
-                case "--vorschau": // <Ordner>
+                case "--vorschau": // <Ordner> [en]
                     Probe(null);
+                    Sprache.Windows = a.Length > 2 ? a[2] : "de";
                     return Oberflaeche(app => Vorschau.Bilder(app, a[1]));
                 case "--pruefe": // <ini> <Fälle> <Ausgabe>
                     Probe(a[1]);
+                    Sprache.Windows = "de";
                     Pruefung.Rechne(a[2], a[3]);
                     return 0;
                 case "--pruefe-fenster": // <Ausgabe>
                     Probe(null);
+                    Sprache.Windows = "de";
                     return Oberflaeche(app => Pruefung.Fenster(app, a[1]));
                 case "--deinstallieren":
+                    Einst.Laden();
                     return Oberflaeche(app => Einrichtung.Deinstallieren());
                 case "--einrichten-test": // <Ordner>
                     Einrichtung.Test = a[1];
@@ -105,7 +109,7 @@ static class Programm
             }
 
             m.Status();
-            string info = "Drehwinkel " + m.X + "°, Deckel " + m.Y + "°, Motor " + (m.Laeuft ? "läuft" : "steht");
+            string info = m.Laeuft ? Sprache.T("Drehwinkel {0}°, Deckel {1}°, Motor läuft", m.X, m.Y) : Sprache.T("Drehwinkel {0}°, Deckel {1}°, Motor steht", m.X, m.Y);
             if (aktion != "status")
             {
                 int z, zy;

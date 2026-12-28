@@ -3,11 +3,11 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $wurzel = Split-Path $PSScriptRoot
-$ziel = "$wurzel\docs\bilder"
-$roh = Join-Path ([IO.Path]::GetTempPath()) "display-bilder-$PID"
+$bilder = $ziel = "$wurzel\docs\bilder"
+$temp = Join-Path ([IO.Path]::GetTempPath()) "display-bilder-$PID"
 
-$p = Start-Process "$wurzel\Display.exe" -ArgumentList '--vorschau', "`"$roh`"" -PassThru
-if (-not $p.WaitForExit(45000)) { Stop-Process -Id $p.Id -Force; throw 'Die Vorschau antwortet nicht.' }
+$prozesse = foreach ($s in 'de', 'en') { Start-Process "$wurzel\Display.exe" -ArgumentList '--vorschau', "`"$temp\$s`"", $s -PassThru }
+foreach ($p in $prozesse) { if (-not $p.WaitForExit(45000)) { Stop-Process -Id $p.Id -Force; throw 'Die Vorschau antwortet nicht.' } }
 
 # Das größte Bild steht im Symbol als Letztes.
 $ico = [IO.File]::ReadAllBytes("$wurzel\src\Display.ico")
@@ -79,10 +79,12 @@ function Teile-Fenster($seite, $datei) {
     $gross.Dispose()
     Speichere-Bild $datei
 }
-Teile-Fenster 'steuerung' 'fenster.png'
-Teile-Fenster 'schnellfenster' 'schnellfenster.png'
+
 # Seiten auf farbigem Grund, das Fenster läuft unten aus dem Bild
-foreach ($thema in 'dunkel', 'hell') {
+function Male-Seiten {
+  Teile-Fenster 'steuerung' 'fenster.png'
+  Teile-Fenster 'schnellfenster' 'schnellfenster.png'
+  foreach ($thema in 'dunkel', 'hell') {
     $farben = if ($thema -eq 'dunkel') { $dunkel } else { $hell }
     foreach ($seite in 'favoriten', 'tasten', 'schutz') {
         $bild = [Drawing.Image]::FromFile("$roh\$seite-$thema.png")
@@ -100,6 +102,7 @@ foreach ($thema in 'dunkel', 'hell') {
     $g.DrawImage($bild, [int]((1400 - $breit) / 2), 20, $breit, $hoch)
     $bild.Dispose()
     Speichere-Bild "schnellfenster-$thema.png"
+  }
 }
 
 # $rand: So viel bleibt am Bildrand frei. GitHub schneidet das Vorschaubild je nach Ort zu und empfiehlt 80 Pixel.
@@ -115,7 +118,7 @@ function Titelbild($datei, $breite, $hoehe, $rundung, $rand) {
     $g.DrawImage($haupt, [Drawing.RectangleF]::new($x, ($hoehe - $hh) / 2 - 14 * $s, $hb, $hh))
     $g.DrawImage($schnell, [Drawing.RectangleF]::new($breite - $sb - $(if ($rand) { $rand } else { 14 }) * $s, $hoehe - $sh - $(if ($rand) { $rand } else { 16 }) * $s, $sb, $sh))
 
-    $symbol = [Drawing.Image]::FromFile("$ziel\symbol.png")
+    $symbol = [Drawing.Image]::FromFile("$bilder\symbol.png")
     $l = $(if ($rand) { $rand } else { 64 }) * $s
     $g.DrawImage($symbol, [Drawing.RectangleF]::new($l, 112 * $s, 104 * $s, 104 * $s))
     $gross = [Drawing.Font]::new('Segoe UI Semibold', 58 * $s, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
@@ -153,8 +156,15 @@ foreach ($sprache in $funktionen.Keys) {
         }
     }
 }
-Titelbild 'titel.png' 1920 960 72 0
-Titelbild 'vorschau.png' 1280 640 0 80
-Remove-Item $roh -Recurse -Force
-Remove-Item "$ziel\schnellfenster.png"
+# Deutsche Bilder liegen direkt in docs\bilder, englische in docs\bilder\en
+foreach ($s in 'de', 'en') {
+    $roh = "$temp\$s"
+    $ziel = if ($s -eq 'de') { $bilder } else { "$bilder\$s" }
+    New-Item -ItemType Directory $ziel -Force | Out-Null
+    Male-Seiten
+    Titelbild 'titel.png' 1920 960 72 0
+    if ($s -eq 'de') { Titelbild 'vorschau.png' 1280 640 0 80 }
+    Remove-Item "$ziel\schnellfenster.png"
+}
+Remove-Item $temp -Recurse -Force
 'Bilder erneuert'

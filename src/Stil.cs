@@ -63,8 +63,7 @@ static class Stil
 
     public static object Xaml(string name)
     {
-        using (var s = Ressource(name))
-            return XamlReader.Load(s);
+        return XamlReader.Parse(Sprache.Xaml(Datei(name)));
     }
 
     public static string Datei(string name)

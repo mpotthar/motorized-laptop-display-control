@@ -84,7 +84,7 @@ static class Einrichtung
     {
         var f = new Window
         {
-            Title = "Display installieren",
+            Title = Sprache.T("Display installieren"),
             SizeToContent = SizeToContent.WidthAndHeight,
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterScreen,
@@ -96,23 +96,23 @@ static class Einrichtung
         f.Content = alles;
         var p = new StackPanel { Margin = new Thickness(28, 20, 28, 24) };
         alles.Children.Add(p);
-        Text(p, vorhanden != null ? "Display aktualisieren" : "Display installieren", "Text", 24, 0).FontWeight = FontWeights.SemiBold;
+        Text(p, vorhanden != null ? Sprache.T("Display aktualisieren") : Sprache.T("Display installieren"), "Text", 24, 0).FontWeight = FontWeights.SemiBold;
         Text(p, vorhanden != null ? "Version " + vorhanden + " → " + Programm.Version : "Version " + Programm.Version, "Leise", 14, 8);
 
         var z = new DockPanel();
         var zeichen = new TextBlock { Text = "\uE7BA", Style = (Style)Application.Current.FindResource("Zeichen"), VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 12, 0) };
         zeichen.SetResourceReference(TextBlock.ForegroundProperty, "Achtung");
         z.Children.Add(zeichen);
-        z.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen("Motorsteuerung nicht gefunden. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist."));
+        z.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen(Sprache.T("Motorsteuerung nicht gefunden. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist.")));
         if (!geraet)
             p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Margin = new Thickness(0, 18, 0, 0), Child = z });
 
         var auto = new CheckBox { Style = (Style)Application.Current.FindResource("Schalter"), VerticalAlignment = VerticalAlignment.Center, IsChecked = vorhanden != null && Einst.AutostartVon(ZielExe) };
-        Hauptfenster.Benennen(auto, "i_auto", "Mit Windows starten");
+        Hauptfenster.Benennen(auto, "i_auto", Sprache.T("Mit Windows starten"));
         var a = new DockPanel();
         DockPanel.SetDock(auto, Dock.Right);
         a.Children.Add(auto);
-        a.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen("Mit Windows starten"));
+        a.Children.Add(Text(new StackPanel(), "", "Text", 14, 0).Loslassen(Sprache.T("Mit Windows starten")));
         p.Children.Add(new Border { Style = (Style)Application.Current.FindResource("Kartenrahmen"), Padding = new Thickness(16, 13, 16, 14), Margin = new Thickness(0, geraet ? 18 : 4, 0, 0), Child = a });
 
         var k = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2 };
@@ -120,7 +120,7 @@ static class Einrichtung
         fuss.SetResourceReference(Border.BackgroundProperty, "Fuss");
         fuss.SetResourceReference(Border.BorderBrushProperty, "Trenner");
         alles.Children.Add(fuss);
-        var los = Knopf(k, "Akzentknopf", vorhanden != null ? "Aktualisieren" : "Installieren", "i_installieren", () =>
+        var los = Knopf(k, "Akzentknopf", vorhanden != null ? Sprache.T("Aktualisieren") : Sprache.T("Installieren"), "i_installieren", () =>
         {
             f.Close();
             installieren(auto.IsChecked == true);
@@ -149,7 +149,7 @@ static class Einrichtung
         string vorhanden = File.Exists(ZielExe) ? FileVersionInfo.GetVersionInfo(ZielExe).FileVersion : null;
         Version v;
         if (vorhanden != null)
-            vorhanden = Version.TryParse(vorhanden, out v) ? v.ToString(3) : "unbekannt";
+            vorhanden = Version.TryParse(vorhanden, out v) ? v.ToString(3) : Sprache.T("unbekannt");
         Fenster(GeraetDa(), vorhanden, auto =>
         {
             Installieren(auto);
@@ -183,14 +183,14 @@ static class Einrichtung
             catch (IOException)
             {
                 if (i >= 8)
-                    throw new Exception("Display läuft noch. Bitte beenden und erneut versuchen.");
+                    throw new Exception(Sprache.T("Display läuft noch. Bitte beenden und erneut versuchen."));
                 Thread.Sleep(500);
             }
 
         foreach (var v in Verknuepfungen)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(v));
-            Verknuepfung.Schreibe(v, ZielExe, Ziel, "Motorisiertes Display steuern");
+            Verknuepfung.Schreibe(v, ZielExe, Ziel, Sprache.T("Motorisiertes Display steuern"));
         }
 
         if (Test != null)
@@ -213,10 +213,10 @@ static class Einrichtung
 
     public static void Deinstallieren()
     {
-        if (MessageBox.Show("Display deinstallieren?\n\nEinstellungen und Favoriten werden gelöscht.", "Display", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
+        if (MessageBox.Show(Sprache.T("Display deinstallieren?\n\nEinstellungen und Favoriten werden gelöscht."), "Display", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
             return;
         Entfernen();
-        MessageBox.Show("Display wurde entfernt.", "Display", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(Sprache.T("Display wurde entfernt."), "Display", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     // Löscht nur, was die Installation angelegt hat. Fremde Dateien im Ordner bleiben.

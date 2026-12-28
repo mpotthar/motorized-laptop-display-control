@@ -85,20 +85,28 @@ static class Pruefung
             sage("Eigene Mitte (" + st.X + ")", st.X == -2 && regler.Value == 0 && !mitte.IsEnabled && ((TextBlock)f.W.FindName("Winkel")).Text == "Mitte");
             var ende = f.Ort();
             sage("Fenster ist nicht gewandert", ende.Oben == vorher.Oben && ende.Links == vorher.Links);
+
+            var alt = app.Haupt = new Hauptfenster(app);
+            alt.Seite("einstellungen");
+            app.SpracheWechseln("en");
+            Warte(() => app.Haupt != alt, 2000);
+            var titel = (TextBlock)app.Haupt.W.FindName("Titel");
+            var stand = (TextBlock)app.Haupt.W.FindName("Winkel");
+            sage("Sprache wechselt im Betrieb (" + titel.Text + ", " + stand.Text + ")", titel.Text == "Settings" && stand.Text == "Center" && app.Schnell == null);
         }
 
         app.Beendet = true;
-        f.W.Close();
+        app.Haupt.W.Close();
     }
 
-    // Zeilen: "Drehwinkel Deckelwinkel Aktion" "ablauf Aktion Winkel Antwortcodes…", "taste Zusatz:Code" oder "anonym Text…"
+    // Zeilen: "Drehwinkel Deckelwinkel Aktion", "ablauf Aktion Winkel Antwortcodes…", "ziel …", "taste Zusatz:Code" oder "anonym Text…"
     public static void Rechne(string faelle, string ausgabe)
     {
         using (var aus = new StreamWriter(ausgabe))
             foreach (var z in File.ReadAllLines(faelle))
             {
                 var p = z.Split(' ');
-                aus.WriteLine(z + " => " + (p[0] == "anonym" ? Hauptfenster.Anonym(z.Substring(7)) : p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : p[0] == "fehler" ? Fehler(p) : Regel(p)));
+                aus.WriteLine(z + " => " + (p[0] == "anonym" ? Hauptfenster.Anonym(z.Substring(7)) : p[0] == "taste" ? "" + (Tasten.Name(p[1]) ?? "ungültig") : p[0] == "ablauf" ? Ablauf(p) : p[0] == "einst" ? Einstellung(p) : p[0] == "fehler" ? Fehler(p) : p[0] == "ziel" ? Ziel(p) : Regel(p)));
             }
     }
 
@@ -125,6 +133,21 @@ static class Pruefung
         Einst.Laden();
         var z = Array.ConvertAll(p.Skip(1).ToArray(), int.Parse);
         return Schutz.Geraetefehler(z[0], z[1], z[2], z[3], z[4], z[5], z[6], -1).Message + " | " + Stand();
+    }
+
+    // "ziel Abfrage läuft x Ziel y zielY": Stellung nach einer Drehung
+    static string Ziel(string[] p)
+    {
+        Einst.Laden();
+        var z = Array.ConvertAll(p.Skip(1).ToArray(), int.Parse);
+        try
+        {
+            return Schutz.AmZiel(z[0], z[1] == 1, z[2], z[3], z[4], z[5]) ? "am Ziel" : "weiter abfragen";
+        }
+        catch (Exception e)
+        {
+            return e.Message + " | " + Stand();
+        }
     }
 
     static string Stand()

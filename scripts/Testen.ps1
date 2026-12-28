@@ -39,6 +39,7 @@ function Test-Regeln([string[]]$ini, $faelle, [string]$datei) {
 
 # Langsame Teile laufen nebenher
 $vorschau = Start-App '--vorschau', "`"$ordner\bilder`""
+$vorschauEn = Start-App '--vorschau', "`"$ordner\bilder-en`"", 'en'
 $bedienung = Start-App '--pruefe-fenster', "`"$ordner\bedienung.txt`""
 $installation = Start-App '--einrichten-test', "`"$ordner\inst`""
 
@@ -125,8 +126,51 @@ Test-Regeln @('fav.1=-2;133;Test') @(
     ('0 145 links', 'BLOCKIERT Deckel zu weit offen'),
     ('0 144 links', 'Ziel 15'),
     ('178 184 laptop', '56-04-54-00'),
-    ('178 184 deckel:120', 'Ziel 178/Deckel 120')
+    ('178 184 deckel:120', 'Ziel 178/Deckel 120'),
+    ('178 184 share', 'BLOCKIERT Deckel zu weit offen'),
+    ('0 145 share', 'BLOCKIERT Deckel zu weit offen'),
+    ('0 144 share', '56-04-55-00'),
+    ('0 184 tablet', 'BLOCKIERT Deckel zu weit offen'),
+    ('178 184 tablet', '56-04-60-00')
 )
+
+# Zielprüfung nach einer Drehung. Jeder Fall einzeln, weil eine Blockade sperrt.
+foreach ($fall in @(
+        @('ziel 0 0 44 45 111 -1', 'am Ziel'),
+        @('ziel 11 0 20 45 111 -1', 'weiter abfragen'),
+        @('ziel 12 0 20 45 111 -1', 'Motor gesperrt | gesperrt=1'),
+        @('ziel 99 1 20 45 111 -1', 'weiter abfragen'),
+        @('ziel 100 1 20 45 111 -1', 'Ziel nach 25 Sekunden nicht erreicht | gesperrt=0'),
+        @('ziel 100 1 45 45 100 120', 'Ziel nach 25 Sekunden nicht erreicht')
+    )) { Test-Regeln @('') @(, $fall) }
+
+# --- Sprache
+Test-Regeln @('sprache=en') @(
+    ('178 184 share', 'BLOCKIERT Lid too far open (184°). Choose “Laptop” first'),
+    ('ablauf tablet 0 5', 'MELDUNG Tablet not possible right now (code 5)'),
+    ('taste 3:36', 'Ctrl + Alt + Home'),
+    ('anonym “My “desk” 2” saved', '„…“ saved'),
+    ('fehler 1 0 -1 90 28 90 180', 'Blocked at 28° left, lid 90° (target 180° left). Motor locked')
+)
+Test-Regeln @('sprache=xy') @(, ('taste 3:36', 'Strg + Alt + Pos1'))
+# Jeder Text der Oberfläche braucht eine englische Fassung mit denselben Platzhaltern.
+$quellen = Join-Path (Split-Path $PSScriptRoot) 'src'
+$englisch = @{}
+foreach ($z in [IO.File]::ReadAllLines("$quellen\ui\Englisch.txt")) {
+    $n = $z.IndexOf(' = ')
+    if ($n -gt 0 -and $z[0] -ne '#') { $englisch[$z.Substring(0, $n)] = $z.Substring($n + 3) }
+}
+$texte = foreach ($datei in Get-ChildItem $quellen -Recurse -Include *.cs, *.xaml) {
+    $muster = if ($datei.Extension -eq '.cs') { 'Sprache\.T\("((?:[^"\\]|\\.)*)"' } else { '\s(?:Text|Content|Tag|ToolTip|Title|AutomationProperties\.Name)="([^"{&]+)"|<ListBoxItem [^>]*>([^<]+)<' }
+    foreach ($m in [regex]::Matches([IO.File]::ReadAllText($datei.FullName), $muster)) { $m.Groups[1].Value + $m.Groups[2].Value }
+}
+$texte += [regex]::Matches([IO.File]::ReadAllText("$quellen\Tasten.cs"), '\{ "[^"]+", "([^"]+)" \}') | ForEach-Object { $_.Groups[1].Value }
+$texte = $texte | Where-Object { $_.Trim() -and $_ -notin '–', 'Display' } | Sort-Object -Unique
+foreach ($t in $texte) {
+    $stellen = { param($s) ([regex]::Matches("$s", '\{\d\}') | ForEach-Object Value | Sort-Object) -join '' }
+    Test-Fall "Englisch für: $t" ($englisch.ContainsKey($t) -and (& $stellen $t) -eq (& $stellen $englisch[$t]))
+}
+foreach ($t in $englisch.Keys) { Test-Fall "Englisch.txt, nicht mehr gebraucht: $t" ($texte -contains $t) }
 
 # --- Einstellungen
 Test-Regeln @('schritt=30', 'fav.1=45;120;Test', 'fav.3=999;5;kaputt', 'fav.4=;;', '=', 'ohne Gleichheitszeichen') @(
@@ -197,10 +241,12 @@ if (Test-Path "$app\Display.exe") {
 Wait-App $bedienung 40
 $zeilen = @(Get-Content "$ordner\bedienung.txt" -Encoding UTF8 -ErrorAction SilentlyContinue)
 foreach ($z in $zeilen) { Test-Fall $z ($z -like 'ok *') }
-Test-Fall "Schnellfenster vollständig geprüft ($($zeilen.Count))" ($zeilen.Count -eq 9)
+Test-Fall "Schnellfenster vollständig geprüft ($($zeilen.Count))" ($zeilen.Count -eq 10)
 
 # --- Oberfläche: alle Seiten in beiden Designs zeichnen
 Wait-App $vorschau 40
+Wait-App $vorschauEn 40
+Test-Fall 'Oberfläche auf Englisch zeichnen' (@(Get-ChildItem "$ordner\bilder-en\*.png" -ErrorAction SilentlyContinue).Count -eq 20)
 Test-Fall "Oberfläche zeichnen $(if (Test-Path "$ordner\bilder\Fehler.txt") { Get-Content "$ordner\bilder\Fehler.txt" -TotalCount 2 })" (@(Get-ChildItem "$ordner\bilder\*.png" -ErrorAction SilentlyContinue).Count -eq 20)
 
 Remove-Item $ordner -Recurse -Force -ErrorAction SilentlyContinue

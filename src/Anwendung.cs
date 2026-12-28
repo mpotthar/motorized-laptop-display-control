@@ -73,7 +73,7 @@ class Anwendung
         wpf.DispatcherUnhandledException += (s, e) =>
         {
             e.Handled = true;
-            Steuerung.Melde("Unerwarteter Fehler: " + e.Exception.Message, Ton.Fehler);
+            Steuerung.Melde(Sprache.T("Unerwarteter Fehler: {0}", e.Exception.Message), Ton.Fehler);
         };
         Tasten.Anmelden();
         SymbolZeigen();
@@ -122,6 +122,27 @@ class Anwendung
         Schnell.Umschalten();
     }
 
+    // Die Texte entstehen beim Aufbau der Fenster. Deshalb öffnet sich das Hauptfenster an gleicher Stelle neu.
+    public void SpracheWechseln(string sprache)
+    {
+        Einst.Setze("sprache", sprache);
+        wpf.Dispatcher.BeginInvoke(new Action(() =>
+        {
+            menue = null;
+            if (Schnell != null)
+                Schnell.Verwerfen();
+            Schnell = null;
+            var alt = Haupt;
+            if (alt != null)
+            {
+                Haupt = new Hauptfenster(this);
+                Haupt.Ersetze(alt);
+            }
+
+            Steuerung.Ruhe();
+        }));
+    }
+
     public void SichtbarPruefen()
     {
         Steuerung.Sichtbar = Haupt != null && Haupt.W.IsVisible && Haupt.W.WindowState != WindowState.Minimized || Schnell != null && Schnell.W.IsVisible;
@@ -148,13 +169,13 @@ class Anwendung
         int min = Einst.Zahl("mindeckel");
         if (!st.Bekannt || st.Arbeitet)
         {
-            st.Melde("Display nicht bereit", Ton.Achtung);
+            st.Melde(Sprache.T("Display nicht bereit"), Ton.Achtung);
             return;
         }
 
         if (st.Y < min || st.Y > Favorit.MaxDeckel)
         {
-            st.Melde("Merken nur bei Deckelwinkel " + min + "° bis " + Favorit.MaxDeckel + "°", Ton.Achtung);
+            st.Melde(Sprache.T("Merken nur bei Deckelwinkel {0}° bis {1}°", min, Favorit.MaxDeckel), Ton.Achtung);
             return;
         }
 
@@ -163,14 +184,14 @@ class Anwendung
             int nr = Enumerable.Range(1, Favorit.Max).FirstOrDefault(n => Favorit.Lies(n.ToString()) == null);
             if (nr == 0)
                 return;
-            f = new Favorit { Nr = nr, Name = "Favorit " + nr };
+            f = new Favorit { Nr = nr, Name = Sprache.T("Favorit {0}", nr) };
         }
 
         f.X = st.X;
         f.Y = st.Y;
         f.Schreibe();
         FavoritenGeaendert();
-        st.Melde("„" + f.Name + "“ gemerkt", Ton.Info);
+        st.Melde(Sprache.T("„{0}“ gemerkt", f.Name), Ton.Info);
     }
 
     public void FavoritenGeaendert(bool seiteNeu = true)
@@ -216,10 +237,10 @@ class Anwendung
         Einst.Laden();
         menue = new ContextMenu { Placement = PlacementMode.MousePoint };
         Stil.Farben(menue.Resources, Stil.SystemDunkel);
-        Eintrag(menue, "App öffnen", "\uE8A7", "fenster", () => Oeffnen(null)).FontWeight = FontWeights.SemiBold;
+        Eintrag(menue, Sprache.T("App öffnen"), "\uE8A7", "fenster", () => Oeffnen(null)).FontWeight = FontWeights.SemiBold;
         menue.Items.Add(new Separator());
         bool frei = Steuerung.Frei || !Steuerung.Bekannt;
-        Eintrag(menue, "Zur Mitte", "\uE81D", "mitte", () => Steuerung.Los("mitte")).IsEnabled = frei;
+        Eintrag(menue, Sprache.T("Zur Mitte"), "\uE81D", "mitte", () => Steuerung.Los("mitte")).IsEnabled = frei;
         foreach (var f in Favorit.Alle())
         {
             string a = "fav:" + f.Nr;
@@ -227,9 +248,9 @@ class Anwendung
         }
 
         menue.Items.Add(new Separator());
-        Eintrag(menue, "Motor sperren", null, "sperre", Steuerung.SperreUmschalten).IsChecked = Steuerung.Gesperrt;
-        Eintrag(menue, "Einstellungen", "\uE713", null, () => Oeffnen("einstellungen"));
-        Eintrag(menue, "Beenden", "\uE7E8", null, Beenden);
+        Eintrag(menue, Sprache.T("Motor sperren"), null, "sperre", Steuerung.SperreUmschalten).IsChecked = Steuerung.Gesperrt;
+        Eintrag(menue, Sprache.T("Einstellungen"), "\uE713", null, () => Oeffnen("einstellungen"));
+        Eintrag(menue, Sprache.T("Beenden"), "\uE7E8", null, Beenden);
         // Ohne Vordergrund würde ein Klick daneben das Menü nicht schließen.
         SetForegroundWindow(verborgen.Handle);
         menue.IsOpen = true;

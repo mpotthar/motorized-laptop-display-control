@@ -29,7 +29,7 @@ partial class Hauptfenster
     readonly Leiste leiste;
     double gezeigt;
     int wunsch;
-    bool zieht, wechselt;
+    bool zieht, wechselt, verworfen;
     string seite;
     Action frageJa;
     IInputElement vorher;
@@ -71,7 +71,7 @@ partial class Hauptfenster
         NavigationEinrichten();
         FrageEinrichten();
 
-        leiste.Knopf.Content = "Entsperren";
+        leiste.Knopf.Content = Sprache.T("Entsperren");
         leiste.Knopf.Click += delegate { st.SperreUmschalten(); };
         F<ScrollViewer>("Roll").SizeChanged += delegate { Anordnen(); };
         W.PreviewKeyDown += Taste;
@@ -81,7 +81,7 @@ partial class Hauptfenster
         W.IsVisibleChanged += delegate { app.SichtbarPruefen(); };
         W.Closing += (s, e) =>
         {
-            if (app.Beendet)
+            if (app.Beendet || verworfen)
                 return;
             e.Cancel = true;
             bool weiter = Einst.An("weiterlaufen");
@@ -120,6 +120,29 @@ partial class Hauptfenster
         AutomationProperties.SetAutomationId(d, id);
         if (name != null)
             AutomationProperties.SetName(d, name);
+    }
+
+    // Nimmt Platz, Größe und Seite eines anderen Hauptfensters ein und schließt es.
+    public void Ersetze(Hauptfenster alt)
+    {
+        var ort = alt.W.RestoreBounds;
+        if (!ort.IsEmpty)
+        {
+            W.WindowStartupLocation = WindowStartupLocation.Manual;
+            W.Left = ort.Left;
+            W.Top = ort.Top;
+            W.Width = ort.Width;
+            W.Height = ort.Height;
+        }
+
+        W.WindowState = alt.W.WindowState;
+        Seite(alt.seite);
+        if (alt.W.IsVisible)
+            W.Show();
+        alt.verworfen = true;
+        alt.uhr.Stop();
+        st.Geaendert -= alt.Zeigen;
+        alt.W.Close();
     }
 
     public void Farben()
@@ -278,12 +301,12 @@ partial class Hauptfenster
             sperrschalter.IsChecked = st.Gesperrt;
         if (!st.Bekannt)
         {
-            deckel.Text = st.Meldung == null ? "Verbinde …" : "Nicht verbunden";
+            deckel.Text = st.Meldung == null ? Sprache.T("Verbinde …") : Sprache.T("Nicht verbunden");
             return;
         }
 
         F<Button>("mitte").IsEnabled = frei && Math.Abs(st.X - Schutz.Mitte) > 1;
-        deckel.Text = "Deckel " + st.Y + "° offen";
+        deckel.Text = Sprache.T("Deckel {0}° offen", st.Y);
         if (zieht)
             return;
         winkel.Text = Steuerung.WinkelText(st.X);
@@ -417,9 +440,9 @@ partial class Hauptfenster
             favoriten.Add(FavoritKnopf(f, "h_", st, u));
         if (alle.Count < Favorit.Max)
         {
-            var neu = new Button { Style = (Style)W.FindResource("Knopf"), Content = "Merken", Margin = new Thickness(3), ToolTip = "Aktuelle Stellung als Favorit speichern" };
-            neu.Content = MitZeichen("\uE710", "Merken");
-            Benennen(neu, "h_favneu", "Aktuelle Stellung merken");
+            var neu = new Button { Style = (Style)W.FindResource("Knopf"), Margin = new Thickness(3), ToolTip = Sprache.T("Aktuelle Stellung als Favorit speichern") };
+            neu.Content = MitZeichen("\uE710", Sprache.T("Merken"));
+            Benennen(neu, "h_favneu", Sprache.T("Aktuelle Stellung merken"));
             neu.Click += delegate { app.FavoritMerken(); };
             u.Children.Add(neu);
             favoriten.Add(neu);

@@ -21,7 +21,7 @@ class Favorit
             Nr = n,
             X = x,
             Y = y,
-            Name = Sauber(p[2]).Length == 0 ? "Favorit " + n : Sauber(p[2])
+            Name = Sauber(p[2]).Length == 0 ? Sprache.T("Favorit {0}", n) : Sauber(p[2])
         };
     }
 
@@ -52,7 +52,7 @@ class Favorit
     {
         get
         {
-            return Steuerung.WinkelText(X) + ", Deckel " + Y + "°";
+            return Sprache.T("{0}, Deckel {1}°", Steuerung.WinkelText(X), Y);
         }
     }
 }

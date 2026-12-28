@@ -1,6 +1,7 @@
-﻿# Nimmt docs\bilder\demo.png auf: die App im Demo-Modus, mit erfundenen Beispieldaten und ohne Motor.
+﻿# Nimmt docs\bilder\demo.png auf, mit "en" docs\bilder\en\demo.png: die App im Demo-Modus, mit erfundenen Beispieldaten und ohne Motor.
 # Die Bilder kommen direkt aus dem Fenster der Demo, nicht vom Bildschirm. Das Ergebnis ist ein animiertes PNG.
 # Aufgenommen wird Bildpunkt für Bildpunkt, damit die Schrift scharf bleibt. Am besten bei 175 % Skalierung.
+param([ValidateSet('de', 'en')][string]$Sprache = 'de')
 $ErrorActionPreference = 'Stop'
 $wurzel = Split-Path $PSScriptRoot
 Add-Type -AssemblyName System.Drawing, UIAutomationClient, UIAutomationTypes
@@ -189,7 +190,7 @@ public static class Film
 '@
 
 $ini = Join-Path ([IO.Path]::GetTempPath()) "display-film-$PID.ini"
-[IO.File]::WriteAllLines($ini, [string[]]@('fav.1=0;110;Schreibtisch', 'fav.2=45;120;Besprechung', 'fav.3=-30;115;Sofa', 'pause=0'))
+[IO.File]::WriteAllLines($ini, [string[]]@("sprache=$Sprache", "fav.1=0;110;$(if ($Sprache -eq 'en') { 'Desk' } else { 'Schreibtisch' })", "fav.2=45;120;$(if ($Sprache -eq 'en') { 'Meeting' } else { 'Besprechung' })", 'fav.3=-30;115;Sofa', 'pause=0'))
 $app = Start-Process "$wurzel\Display.exe" -ArgumentList '--demo', "`"$ini`"" -PassThru
 try {
     $auto = [Windows.Automation.AutomationElement]
@@ -220,7 +221,7 @@ try {
             Start-Sleep -Milliseconds 5
         }
     }
-    [Film]::Speichern("$wurzel\docs\bilder\demo.png", 1500)
+    [Film]::Speichern("$wurzel\docs\bilder\$(if ($Sprache -eq 'en') { 'en\' })demo.png", 1500)
 } finally {
     if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force }
     Remove-Item $ini -ErrorAction Ignore

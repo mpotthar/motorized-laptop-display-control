@@ -14,7 +14,6 @@ enum Ton
 
 class Steuerung
 {
-    public const string SperrText = "Motor gesperrt";
     const string Wecken = "";
     readonly BlockingCollection<string> auftrag = new BlockingCollection<string>();
     readonly Dispatcher ui;
@@ -36,6 +35,11 @@ class Steuerung
     {
         this.ui = ui;
         ausblenden.Tick += delegate { Ruhe(); };
+    }
+
+    public static string SperrText
+    {
+        get { return Sprache.T("Motor gesperrt"); }
     }
 
     public void Starten()
@@ -71,7 +75,13 @@ class Steuerung
     public static string WinkelText(int x)
     {
         x -= Schutz.Mitte;
-        return Math.Abs(x) <= 1 ? "Mitte" : Math.Abs(x) + "° " + (x > 0 ? "links" : "rechts");
+        return Math.Abs(x) <= 1 ? Sprache.T("Mitte") : Grad(x);
+    }
+
+    // Positive Winkel zeigen nach links.
+    public static string Grad(int x)
+    {
+        return x > 0 ? Sprache.T("{0}° links", x) : Sprache.T("{0}° rechts", -x);
     }
 
     // --- Meldungen
@@ -132,7 +142,7 @@ class Steuerung
         else
             Einst.SperreErzwingen();
         if (!sichtbar && Hinweis != null)
-            Hinweis(Gesperrt ? SperrText : "Motor entsperrt");
+            Hinweis(Gesperrt ? SperrText : Sprache.T("Motor entsperrt"));
         if (!Arbeitet)
             Ruhe();
         else
@@ -147,7 +157,7 @@ class Steuerung
         {
             // Nicht vormerken: Das Display soll sich nie überraschend später bewegen.
             auftrag.Add(Wecken);
-            Wichtig(stoerung ?? "Motorsteuerung noch nicht bereit", Ton.Fehler);
+            Wichtig(stoerung ?? Sprache.T("Motorsteuerung noch nicht bereit"), Ton.Fehler);
             return;
         }
 
@@ -162,7 +172,7 @@ class Steuerung
         if (aktion == "zu" && Einst.An("zubestaetigen") && (DateTime.UtcNow - zuFrage).TotalSeconds > 5)
         {
             zuFrage = DateTime.UtcNow;
-            Wichtig("Zum Zuklappen noch einmal auslösen", Ton.Achtung);
+            Wichtig(Sprache.T("Zum Zuklappen noch einmal auslösen"), Ton.Achtung);
             return;
         }
 

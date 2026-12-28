@@ -11,7 +11,8 @@ $optionen = @(
     '/r:PresentationFramework.dll', '/r:PresentationCore.dll', '/r:WindowsBase.dll', "/r:$net\System.Xaml.dll"
     "/win32icon:$wurzel\src\Display.ico", "/win32manifest:$wurzel\src\app.manifest"
     "/resource:$wurzel\src\ui\Stil.xaml,Stil.xaml", "/resource:$wurzel\src\ui\Hauptfenster.xaml,Hauptfenster.xaml", "/resource:$wurzel\src\ui\Schnellfenster.xaml,Schnellfenster.xaml"
-    "/resource:$wurzel\src\ui\Rechtliches.txt,Rechtliches.txt", "/resource:$wurzel\LICENSE,LICENSE"
+    "/resource:$wurzel\src\ui\Rechtliches.txt,Rechtliches.txt", "/resource:$wurzel\src\ui\Rechtliches.en.txt,Rechtliches.en.txt"
+    "/resource:$wurzel\src\ui\Englisch.txt,Englisch.txt", "/resource:$wurzel\LICENSE,LICENSE"
     "/out:$neu"
 )
 & "$net\csc.exe" $optionen (Get-ChildItem "$wurzel\src" -Filter *.cs).FullName

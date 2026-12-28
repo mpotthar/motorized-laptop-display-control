@@ -7,6 +7,10 @@ static class Schutz
     // Weiter offen liegt das Display flach auf dem Gerät, etwa im Tablet-Modus, und stößt beim Drehen an. Nur "laptop" richtet es vorher auf.
     const int FlachAb = 145;
 
+    // Abfrage nach einer Bewegung: Abstand in Millisekunden, Zahl der Abfragen bis "steht" und bis zum Abbruch nach 25 Sekunden
+    public const int Takt = 250;
+    const int StehtNach = 12, AbbruchNach = 100;
+
     // Gerätewinkel, der für den Nutzer die Mitte ist
     public static int Mitte
     {
@@ -53,13 +57,13 @@ static class Schutz
         {
             case "links":
                 if (x >= links)
-                    throw new Exception("Grenze links erreicht");
+                    throw new Exception(Sprache.T("Grenze links erreicht"));
                 ziel = Math.Min(links, x + schritt);
                 drehen = true;
                 break;
             case "rechts":
                 if (x <= rechts)
-                    throw new Exception("Grenze rechts erreicht");
+                    throw new Exception(Sprache.T("Grenze rechts erreicht"));
                 ziel = Math.Max(rechts, x - schritt);
                 drehen = true;
                 break;
@@ -69,7 +73,7 @@ static class Schutz
                 break;
             case "hinten": // genau 180 Grad, nur für Tablet und Share
                 if (Einst.Zahl("maxlinks") < Motor.MaxLinks)
-                    throw new Exception("Grenze links steht unter 180°");
+                    throw new Exception(Sprache.T("Grenze links steht unter 180°"));
                 ziel = Motor.MaxLinks;
                 drehen = true;
                 break;
@@ -92,7 +96,7 @@ static class Schutz
                 if (aktion.StartsWith("deckel:") && int.TryParse(aktion.Substring(7), out wert))
                 {
                     if (y < 70)
-                        throw new Exception("Deckel nur " + y + "° offen");
+                        throw new Exception(Sprache.T("Deckel nur {0}° offen", y));
                     zielY = Math.Max(90, Math.Min(Favorit.MaxDeckel, wert));
                     drehen = deckel = true;
                     break;
@@ -102,9 +106,9 @@ static class Schutz
                 {
                     var f = Favorit.Lies(aktion.Substring(4));
                     if (f == null)
-                        throw new Exception("Favorit nicht gefunden");
+                        throw new Exception(Sprache.T("Favorit nicht gefunden"));
                     if (f.X > links || f.X < rechts || f.Y < Einst.Zahl("mindeckel") || f.Y > Favorit.MaxDeckel)
-                        throw new Exception("„" + f.Name + "“ liegt außerhalb der Grenzen");
+                        throw new Exception(Sprache.T("„{0}“ liegt außerhalb der Grenzen", f.Name));
                     ziel = f.X;
                     zielY = f.Y;
                     drehen = true;
@@ -112,20 +116,22 @@ static class Schutz
                 }
 
                 if (!aktion.StartsWith("winkel:") || !int.TryParse(aktion.Substring(7), out wert))
-                    throw new Exception("Unbekannte Aktion: " + aktion);
+                    throw new Exception(Sprache.T("Unbekannte Aktion: {0}", aktion));
                 ziel = Math.Max(rechts, Math.Min(links, wert));
                 drehen = true;
                 break;
         }
 
         if (drehen && !deckel && y < Einst.Zahl("mindeckel"))
-            throw new Exception("Deckel nur " + y + "° offen, Drehen ab " + Einst.Zahl("mindeckel") + "°");
-        if (drehen && !deckel && y >= FlachAb && Math.Abs(ziel - x) > 1)
-            throw new Exception("Deckel zu weit offen (" + y + "°). Erst „Laptop“ wählen");
+            throw new Exception(Sprache.T("Deckel nur {0}° offen, Drehen ab {1}°", y, Einst.Zahl("mindeckel")));
+        // Share und Tablet drehen das Display ebenfalls. Nur wer schon im Tablet-Modus ist, darf ihn noch einmal wählen.
+        bool dreht = drehen && !deckel && Math.Abs(ziel - x) > 1 || aktion == "share" || aktion == "tablet" && Math.Abs(x - Motor.MaxLinks) > 5;
+        if (dreht && y >= FlachAb)
+            throw new Exception(Sprache.T("Deckel zu weit offen ({0}°). Erst „Laptop“ wählen", y));
         if ((aktion == "share" || aktion == "tablet") && Einst.Zahl("maxlinks") < 180)
-            throw new Exception("Grenze links steht unter 180°");
+            throw new Exception(Sprache.T("Grenze links steht unter 180°"));
         if (aktion == "zu" && Einst.An("zumitte") && Math.Abs(x) > 5)
-            throw new Exception("Zuklappen nur aus der Mitte");
+            throw new Exception(Sprache.T("Zuklappen nur aus der Mitte"));
         byte[] cmd;
         if (drehen)
             cmd = Drehbefehl(ziel, zielY);
@@ -171,10 +177,10 @@ static class Schutz
 
         bool modus = aktion == "share" || aktion == "tablet";
         if (!ersatz || !modus)
-            throw new Exception(char.ToUpper(aktion[0]) + aktion.Substring(1) + " gerade nicht möglich (Code 5)" + (modus ? ". Ersatzweg in den Einstellungen einschalten" : ""));
+            throw new Exception(modus ? Sprache.T("{0} gerade nicht möglich (Code 5). Ersatzweg in den Einstellungen einschalten", Tasten.Titel(aktion)) : Sprache.T("{0} gerade nicht möglich (Code 5)", Tasten.Titel(aktion)));
         einzel("hinten");
         if (aktion == "tablet" && einzel("tablet") == 5)
-            throw new Exception("Gedreht. Jetzt von Hand herunterklappen");
+            throw new Exception(Sprache.T("Gedreht. Jetzt von Hand herunterklappen"));
     }
 
     // Das Gerät meldet je Achse einen Fehler: 1 heißt unterwegs stehen geblieben, 2 gar nicht erst angenommen.
@@ -188,16 +194,31 @@ static class Schutz
     {
         if (IstBlockade(fx, fy, x0, y0, x, y))
             return Blockade(x, ziel, y, zielY);
-        return new Exception("Bewegung vom Gerät abgelehnt (Fehler " + fx + "/" + fy + ")");
+        return new Exception(Sprache.T("Bewegung vom Gerät abgelehnt (Fehler {0}/{1})", fx, fy));
+    }
+
+    // Prüft nach einer Drehung die gemeldete Stellung. false heißt: noch einmal abfragen.
+    public static bool AmZiel(int abfrage, bool laeuft, int x, int ziel, int y, int zielY)
+    {
+        if (Math.Abs(x - ziel) <= 4 && (zielY < 0 || Math.Abs(y - zielY) <= 4))
+            return true;
+        if (abfrage >= StehtNach && !laeuft)
+            throw Blockade(x, ziel, y, zielY);
+        if (abfrage >= AbbruchNach)
+            throw new Exception(Sprache.T("Ziel nach 25 Sekunden nicht erreicht"));
+        return false;
     }
 
     public static Exception Blockade(int x, int ziel, int y, int zielY)
     {
-        string t = "Blockiert bei " + Steuerung.WinkelText(x) + ", Deckel " + y + "° (Ziel " + Steuerung.WinkelText(ziel) + (zielY < 0 ? "" : ", Deckel " + zielY + "°") + ")";
+        string wohin = Steuerung.WinkelText(ziel);
+        if (zielY >= 0)
+            wohin = Sprache.T("{0}, Deckel {1}°", wohin, zielY);
+        string t = Sprache.T("Blockiert bei {0}, Deckel {1}° (Ziel {2})", Steuerung.WinkelText(x), y, wohin);
         if (Einst.An("blockadesperre"))
         {
             Einst.SperreErzwingen();
-            t += ". Motor gesperrt";
+            t = Sprache.T("{0}. Motor gesperrt", t);
         }
 
         return new Exception(t);

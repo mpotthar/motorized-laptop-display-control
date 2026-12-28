@@ -41,7 +41,7 @@ Unter **Tastenkürzel** änderbar. Sie wirken, solange die App läuft.
 
 Lehnt das Gerät einen dieser Modi ab, hilft **Ersatzweg für Tablet und Share** in den Einstellungen: Die App dreht dann selbst auf 180°. Beim Tablet-Modus muss das Display danach eventuell von Hand heruntergeklappt werden.
 
-Aus dem Tablet-Modus geht es nur über **Laptop** zurück. Drehen und Favoriten sind so lange gesperrt, weil das flach liegende Display sonst anstößt.
+Aus dem Tablet-Modus geht es nur über **Laptop** zurück. Alles andere ist so lange gesperrt, weil das flach liegende Display sonst anstößt.
 
 ## Schutz
 
@@ -57,6 +57,10 @@ Aus dem Tablet-Modus geht es nur über **Laptop** zurück. Drehen und Favoriten 
 Sprachbefehle und Plus Center von Lenovo sind davon nicht erfasst.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="bilder/schutz-dunkel.png"><img src="bilder/schutz-hell.png" width="600" alt="Seite Schutz"></picture>
+
+## Sprache
+
+Die App folgt der Sprache von Windows. Unter **Einstellungen** → **Sprache** lässt sie sich fest auf Deutsch oder Englisch stellen.
 
 ## Deinstallieren
 

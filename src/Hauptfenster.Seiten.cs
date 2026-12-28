@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 partial class Hauptfenster
@@ -110,7 +111,7 @@ partial class Hauptfenster
             catch (Exception e)
             {
                 c.IsChecked = ist();
-                st.Melde("Nicht gespeichert: " + e.Message, Ton.Fehler);
+                st.Melde(Sprache.T("Nicht gespeichert: {0}", e.Message), Ton.Fehler);
             }
         });
         Karte(zeichen, titel, erklaerung, c);
@@ -143,7 +144,7 @@ partial class Hauptfenster
         };
         Func<string, int, Button> stufe = (z, r) =>
         {
-            var b = Symbolknopf(z, "e_" + k + (r > 0 ? "_plus" : "_minus"), titel + (r > 0 ? " erhöhen" : " verringern"), () =>
+            var b = Symbolknopf(z, "e_" + k + (r > 0 ? "_plus" : "_minus"), r > 0 ? Sprache.T("{0} erhöhen", titel) : Sprache.T("{0} verringern", titel), () =>
             {
                 Einst.Setze(k, Math.Max(Einst.Kleinster(k), Math.Min(Einst.Groesster(k), Einst.Zahl(k) + r * Einst.Stufe(k))).ToString());
                 wert.Text = text(Einst.Zahl(k));
@@ -177,7 +178,7 @@ partial class Hauptfenster
             var fav = f;
             string k = "fav:" + f.Nr;
             var name = new TextBox { Style = (Style)W.FindResource("Eingabe"), Text = f.Name, MaxLength = 24 };
-            Benennen(name, "n_" + k, "Name des Favoriten");
+            Benennen(name, "n_" + k, Sprache.T("Name des Favoriten"));
             var lage = Text(f.Lage, "Leise", 12);
             lage.Margin = new Thickness(1, 5, 0, 0);
             name.LostKeyboardFocus += delegate { NameSpeichern(fav, name); };
@@ -192,11 +193,11 @@ partial class Hauptfenster
 
             var rechts = new StackPanel { Orientation = Orientation.Horizontal };
             rechts.Children.Add(TastenKnopf(k));
-            rechts.Children.Add(Symbolknopf("\uE72C", "u_" + k, "Mit der aktuellen Stellung überschreiben", () => Frage("„" + fav.Name + "“ überschreiben?", "Gespeichert wird die aktuelle Stellung.", "Überschreiben", () =>
+            rechts.Children.Add(Symbolknopf("\uE72C", "u_" + k, Sprache.T("Mit der aktuellen Stellung überschreiben"), () => Frage(Sprache.T("„{0}“ überschreiben?", fav.Name), Sprache.T("Gespeichert wird die aktuelle Stellung."), Sprache.T("Überschreiben"), () =>
             {
                 app.FavoritMerken(fav);
             })));
-            rechts.Children.Add(Symbolknopf("\uE74D", "l_" + k, "Löschen", () => Frage("„" + fav.Name + "“ löschen?", "Sein Tastenkürzel wird mit gelöscht.", "Löschen", () =>
+            rechts.Children.Add(Symbolknopf("\uE74D", "l_" + k, Sprache.T("Löschen"), () => Frage(Sprache.T("„{0}“ löschen?", fav.Name), Sprache.T("Sein Tastenkürzel wird mit gelöscht."), Sprache.T("Löschen"), () =>
             {
                 fav.Loesche();
                 app.Tasten.Anmelden();
@@ -207,9 +208,9 @@ partial class Hauptfenster
 
         if (alle.Count < Favorit.Max)
         {
-            var neu = Knopf("Merken", "f_neu", () => app.FavoritMerken());
+            var neu = Knopf(Sprache.T("Merken"), "f_neu", () => app.FavoritMerken());
             neu.Style = (Style)W.FindResource("Akzentknopf");
-            Karte("\uE710", "Aktuelle Stellung merken", null, neu);
+            Karte("\uE710", Sprache.T("Aktuelle Stellung merken"), null, neu);
         }
     }
 
@@ -218,7 +219,7 @@ partial class Hauptfenster
         string n = Favorit.Sauber(t.Text);
         if (n == f.Name || Favorit.Lies(f.Nr.ToString()) == null)
             return;
-        f.Name = n.Length > 0 ? n : "Favorit " + f.Nr;
+        f.Name = n.Length > 0 ? n : Sprache.T("Favorit {0}", f.Nr);
         t.Text = f.Name;
         f.Schreibe();
         app.FavoritenGeaendert(false);
@@ -232,37 +233,38 @@ partial class Hauptfenster
         F<StackPanel>("Liste").Children.Add(tastenHinweis);
         TastenHinweis(null, false);
         for (int i = 0; i < Tasten.OhneFavoriten; i++)
-            Karte(null, Tasten.Alle[i, 1], null, TastenKnopf(Tasten.Alle[i, 0]));
+            Karte(null, Tasten.Titel(Tasten.Alle[i, 0]), null, TastenKnopf(Tasten.Alle[i, 0]));
     }
 
     void SeiteSchutz()
     {
-        sperrschalter = Schalter("gesperrt", "\uE72E", "Motor sperren", "Gilt auch für Tastenkürzel", () => st.Gesperrt, an => st.SperreUmschalten());
-        Option("blockadesperre", "\uE7BA", "Nach einer Blockade sperren", null, null);
-        Zahl("pause", "\uE916", "Pause zwischen Bewegungen", null, " s");
-        Abschnitt("Zuklappen");
-        Option("zubestaetigen", "\uE73E", "Zweimal bestätigen", null, null);
-        Option("zumitte", "\uE8A0", "Nur aus der Mitte", null, null);
-        Abschnitt("Grenzen");
-        Zahl("maxlinks", "\uE76B", "Drehen nach links", "Für Share und Tablet nötig: 180°", "°");
-        Zahl("maxrechts", "\uE76C", "Drehen nach rechts", null, "°");
-        Zahl("mindeckel", "\uE7F8", "Drehen erst ab Deckelwinkel", null, "°");
+        sperrschalter = Schalter("gesperrt", "\uE72E", Sprache.T("Motor sperren"), Sprache.T("Gilt auch für Tastenkürzel"), () => st.Gesperrt, an => st.SperreUmschalten());
+        Option("blockadesperre", "\uE7BA", Sprache.T("Nach einer Blockade sperren"), null, null);
+        Zahl("pause", "\uE916", Sprache.T("Pause zwischen Bewegungen"), null, " s");
+        Abschnitt(Sprache.T("Zuklappen"));
+        Option("zubestaetigen", "\uE73E", Sprache.T("Zweimal bestätigen"), null, null);
+        Option("zumitte", "\uE8A0", Sprache.T("Nur aus der Mitte"), null, null);
+        Abschnitt(Sprache.T("Grenzen"));
+        Zahl("maxlinks", "\uE76B", Sprache.T("Drehen nach links"), Sprache.T("Für Share und Tablet nötig: 180°"), "°");
+        Zahl("maxrechts", "\uE76C", Sprache.T("Drehen nach rechts"), null, "°");
+        Zahl("mindeckel", "\uE7F8", Sprache.T("Drehen erst ab Deckelwinkel"), null, "°");
     }
 
     void SeiteEinstellungen()
     {
         Abschnitt("App");
-        Schalter("autostart", "\uE7E8", "Mit Windows starten", null, () => Einst.Autostart, an => Einst.Autostart = an);
-        Option("symbol", "\uE8BC", "Symbol neben der Uhr", null, app.SymbolZeigen);
-        Option("weiterlaufen", "\uE73F", "Nach dem Schließen weiterlaufen", "Für Tastenkürzel nötig", null);
-        Abschnitt("Bewegung");
-        Zahl("schritt", "\uE7AD", "Drehschritt", null, "°");
-        Zahl("mittelage", "\uE81D", "Mitte anpassen", "Falls das Display in der Mitte nicht gerade steht", "°", v => v == 0 ? "0°" : Math.Abs(v) + "° " + (v > 0 ? "links" : "rechts"), st.Ruhe);
-        Zahl("aufwinkel", "\uE7F8", "Aufklappwinkel", "Standard: 110°", "°");
-        Option("ersatzweg", "\uE8CB", "Ersatzweg für Tablet und Share", "Dreht auf 180°, wenn das Gerät den Modus ablehnt", null);
-        Abschnitt("Weiteres");
-        Karte("\uE777", "Auf Standard zurücksetzen", "Favoriten bleiben erhalten", Knopf("Zurücksetzen", "e_reset", () =>
-            Frage("Auf Standard zurücksetzen?", "Favoriten und Motorsperre bleiben erhalten.", "Zurücksetzen", () =>
+        Karte("\uE774", Sprache.T("Sprache"), Sprache.Englisch ? "Sprache" : "Language", Sprachknopf());
+        Schalter("autostart", "\uE7E8", Sprache.T("Mit Windows starten"), null, () => Einst.Autostart, an => Einst.Autostart = an);
+        Option("symbol", "\uE8BC", Sprache.T("Symbol neben der Uhr"), null, app.SymbolZeigen);
+        Option("weiterlaufen", "\uE73F", Sprache.T("Nach dem Schließen weiterlaufen"), Sprache.T("Für Tastenkürzel nötig"), null);
+        Abschnitt(Sprache.T("Bewegung"));
+        Zahl("schritt", "\uE7AD", Sprache.T("Drehschritt"), null, "°");
+        Zahl("mittelage", "\uE81D", Sprache.T("Mitte anpassen"), Sprache.T("Falls das Display in der Mitte nicht gerade steht"), "°", v => v == 0 ? "0°" : Steuerung.Grad(v), st.Ruhe);
+        Zahl("aufwinkel", "\uE7F8", Sprache.T("Aufklappwinkel"), Sprache.T("Standard: 110°"), "°");
+        Option("ersatzweg", "\uE8CB", Sprache.T("Ersatzweg für Tablet und Share"), Sprache.T("Dreht auf 180°, wenn das Gerät den Modus ablehnt"), null);
+        Abschnitt(Sprache.T("Weiteres"));
+        Karte("\uE777", Sprache.T("Auf Standard zurücksetzen"), Sprache.T("Favoriten bleiben erhalten"), Knopf(Sprache.T("Zurücksetzen"), "e_reset", () =>
+            Frage(Sprache.T("Auf Standard zurücksetzen?"), Sprache.T("Favoriten und Motorsperre bleiben erhalten."), Sprache.T("Zurücksetzen"), () =>
             {
                 Einst.Zuruecksetzen();
                 app.Tasten.Anmelden();
@@ -270,7 +272,41 @@ partial class Hauptfenster
                 BaueSeite();
                 st.Ruhe();
             })));
-        Karte("\uE7E8", "App beenden", null, Knopf("Beenden", "e_ende", app.Beenden));
+        Karte("\uE7E8", Sprache.T("App beenden"), null, Knopf(Sprache.T("Beenden"), "e_ende", app.Beenden));
+    }
+
+    // Knopf mit Auswahlmenü, denn eine Auswahlliste gibt es sonst nirgends in der App.
+    Button Sprachknopf()
+    {
+        Button b = null;
+        string gewaehlt = Einst.Wert("sprache"), name = null;
+        var menue = new ContextMenu { Placement = PlacementMode.Bottom };
+        for (int i = 0; i < Sprache.Auswahl.GetLength(0); i++)
+        {
+            string k = Sprache.Auswahl[i, 0], text = Sprache.Auswahl[i, 1] ?? Sprache.T("Wie Windows");
+            var punkt = new MenuItem { Header = text, IsChecked = k == gewaehlt };
+            punkt.Click += delegate
+            {
+                if (k != gewaehlt)
+                    app.SpracheWechseln(k);
+            };
+            Benennen(punkt, "e_sprache_" + k, text);
+            menue.Items.Add(punkt);
+            if (k == gewaehlt || name == null)
+                name = text;
+        }
+
+        b = Knopf(name, "e_sprache", () =>
+        {
+            menue.PlacementTarget = b;
+            menue.IsOpen = true;
+        });
+        var inhalt = new StackPanel { Orientation = Orientation.Horizontal };
+        inhalt.Children.Add(new TextBlock { Text = name });
+        inhalt.Children.Add(new TextBlock { Text = "\uE70D", Style = (Style)W.FindResource("Zeichen"), FontSize = 10, Margin = new Thickness(10, 2, 0, 0) });
+        b.Content = inhalt;
+        Benennen(b, "e_sprache", Sprache.T("Sprache") + ": " + name);
+        return b;
     }
 
     void SeiteInfo()
@@ -278,14 +314,14 @@ partial class Hauptfenster
         var name = new StackPanel();
         name.Children.Add(Text("Display", "Text", 18));
         name.Children.Add(Text("Version " + Programm.Version, "Leise", 12));
-        Karte("\uE7F4", name, Knopf("Diagnose kopieren", "i_diagnose", Diagnose));
-        Karte("\uE8B7", "Protokoll und Einstellungen", "Alle Daten bleiben auf diesem Gerät", Knopf("Ordner öffnen", "i_ordner", () =>
+        Karte("\uE7F4", name, Knopf(Sprache.T("Diagnose kopieren"), "i_diagnose", Diagnose));
+        Karte("\uE8B7", Sprache.T("Protokoll und Einstellungen"), Sprache.T("Alle Daten bleiben auf diesem Gerät"), Knopf(Sprache.T("Ordner öffnen"), "i_ordner", () =>
             Process.Start(new ProcessStartInfo(System.IO.Path.GetDirectoryName(Einst.Exe)) { UseShellExecute = true, Verb = "open" })));
 
-        Abschnitt("Rechtliches");
-        Langtext("Rechtliches", Stil.Datei("Rechtliches.txt"));
-        Abschnitt("Lizenz");
-        Langtext("Lizenz", Stil.Datei("LICENSE"));
+        Abschnitt(Sprache.T("Rechtliches"));
+        Langtext(Sprache.T("Rechtliches"), Stil.Datei(Sprache.Englisch ? "Rechtliches.en.txt" : "Rechtliches.txt"));
+        Abschnitt(Sprache.T("Lizenz"));
+        Langtext(Sprache.T("Lizenz"), Stil.Datei("LICENSE"));
     }
 
     void Langtext(string titel, string t)
@@ -306,27 +342,27 @@ partial class Hauptfenster
         Karte(null, b, null);
     }
 
-    // Meldungen können Pfade mit dem Benutzernamen und in „…“ den Namen eines Favoriten enthalten.
+    // Meldungen können Pfade mit dem Benutzernamen und in „…“ oder “…” den Namen eines Favoriten enthalten.
     public static string Anonym(string t)
     {
         t = t.Replace(System.IO.Path.GetDirectoryName(Einst.Exe), "<App-Ordner>").Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "<Profil>");
-        return System.Text.RegularExpressions.Regex.Replace(t, "„.*“", "„…“");
+        return System.Text.RegularExpressions.Regex.Replace(t, "[„“].*[“”]", "„…“");
     }
 
     // Für Fehlermeldungen: bewusst ohne Namen, Pfade und Seriennummern.
     void Diagnose()
     {
         string t = "Display " + Programm.Version + "\r\nWindows " + Environment.OSVersion.Version + "\r\nMotor: " +
-            (st.Bekannt ? "Drehwinkel " + st.X + ", Deckel " + st.Y : "nicht verbunden") + (st.Gesperrt ? ", gesperrt" : "") + "\r\nMeldung: " + (st.Meldung ?? "keine");
+            (st.Bekannt ? Sprache.T("Drehwinkel {0}, Deckel {1}", st.X, st.Y) : Sprache.T("nicht verbunden")) + (st.Gesperrt ? Sprache.T(", gesperrt") : "") + "\r\n" + Sprache.T("Meldung") + ": " + (st.Meldung ?? Sprache.T("keine"));
         t = Anonym(t);
         try
         {
             Clipboard.SetText(t);
-            st.Melde("Diagnose kopiert", Ton.Info);
+            st.Melde(Sprache.T("Diagnose kopiert"), Ton.Info);
         }
         catch (System.Runtime.InteropServices.ExternalException)
         {
-            st.Melde("Zwischenablage gerade belegt", Ton.Achtung);
+            st.Melde(Sprache.T("Zwischenablage gerade belegt"), Ton.Achtung);
         }
     }
 
@@ -338,7 +374,7 @@ partial class Hauptfenster
         {
             aufnahme = k;
             app.Tasten.Abmelden();
-            TastenHinweis("Neue Kombination drücken. Entf löscht, Esc bricht ab.", false);
+            TastenHinweis(Sprache.T("Neue Kombination drücken. Entf löscht, Esc bricht ab."), false);
             TastenZeigen();
         });
         b.MinWidth = 168;
@@ -355,7 +391,7 @@ partial class Hauptfenster
             return;
         }
 
-        tastenHinweis.Text = t ?? "Zum Ändern anklicken";
+        tastenHinweis.Text = t ?? Sprache.T("Zum Ändern anklicken");
         tastenHinweis.SetResourceReference(TextBlock.ForegroundProperty, fehler ? "Fehler" : "Leise");
     }
 
@@ -365,9 +401,9 @@ partial class Hauptfenster
         {
             bool belegt = app.Tasten.Belegt(p.Key);
             string n = Tasten.Name(Einst.Wert("taste." + p.Key));
-            p.Value.Content = aufnahme == p.Key ? "Tasten drücken …" : (n ?? "Nicht belegt") + (belegt ? " (belegt)" : "");
+            p.Value.Content = aufnahme == p.Key ? Sprache.T("Tasten drücken …") : n == null ? Sprache.T("Nicht belegt") : belegt ? Sprache.T("{0} (belegt)", n) : n;
             p.Value.SetResourceReference(Control.ForegroundProperty, belegt ? "Fehler" : n == null ? "Leise" : "Text");
-            p.Value.ToolTip = belegt ? "Von einem anderen Programm belegt" : null;
+            p.Value.ToolTip = belegt ? Sprache.T("Von einem anderen Programm belegt") : null;
         }
     }
 
