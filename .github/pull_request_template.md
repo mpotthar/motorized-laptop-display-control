@@ -1,5 +1,5 @@
-**Was ändert sich, und warum?**
+**What changes, and why?**
 
-- [ ] `scripts\Testen.ps1` läuft ohne Fehler
-- [ ] Neue Bewegungen gehen durch `Schutz.Befehl` und haben einen Test
-- [ ] Keine persönlichen Daten in Code, Bildern oder Commits
+- [ ] `scripts\Test.ps1` runs without errors
+- [ ] New movements go through `Safety.Command` and have a test
+- [ ] No personal data in code, images or commits

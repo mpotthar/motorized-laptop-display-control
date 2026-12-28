@@ -1,51 +1,57 @@
-# Mitentwickeln
+# Contributing
 
-[English](CONTRIBUTING.en.md)
-
-Gebraucht wird nur Windows 11. Der Compiler gehört zum mitgelieferten .NET Framework 4.8 (C# 5).
+All you need is Windows 11. The compiler is part of the included .NET Framework 4.8 (C# 5).
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\Testen.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\Build.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\Test.ps1
 ```
 
-`Bauen.ps1` erzeugt `Display.exe`. `Testen.ps1` prüft Schutzregeln, Abläufe, Einstellungen, Oberfläche, die Installation in einem Testordner und die Links der Doku, **ohne den Motor anzusprechen**. Aus dem Quellordner läuft die App ohne Installation.
+`Build.ps1` creates `Display.exe`. `Test.ps1` checks safety rules, sequences, settings, user interface, the installation in a test folder and the links of the documentation, **without touching the motor**. From the source folder the app runs without installation.
 
-## Aufbau
+Issues and pull requests are welcome in English and German. Code and comments are in English.
 
-| Ort | Inhalt |
+## Structure
+
+| Path | Content |
 |---|---|
-| `src/Motor.cs` | spricht mit dem Gerät, siehe [Geräteprotokoll](docs/device-protocol.md) (englisch) |
-| `src/Schutz.cs` | entscheidet, ob und wie weit bewegt wird |
-| `src/Steuerung.cs` | führt Befehle im Hintergrund aus und meldet den Zustand |
-| `src/Anwendung.cs` | hält Fenster, Symbol, Menü und Tastenkürzel zusammen |
-| `src/Hauptfenster*.cs`, `src/Schnellfenster.cs` | die Fenster |
-| `src/Sprache.cs`, `src/ui/Englisch.txt` | Sprachen. Neue Texte als `Sprache.T("…")` schreiben und in `Englisch.txt` ergänzen |
-| `src/ui` | Aussehen (XAML) und rechtliche Hinweise |
-| `scripts` | Bauen, Testen, App-Symbol und Bilder erzeugen |
-| `docs` | Anleitung, Hilfe, Datenschutz, Bilder und die Webseite (`*.html`, neue Seiten auch in `sitemap.xml` eintragen) |
+| `src/Motor.cs` | talks to the device, see [device protocol](docs/device-protocol.md) |
+| `src/Safety.cs` | decides whether and how far the display moves |
+| `src/Controller.cs` | runs commands in the background and reports the state |
+| `src/AppHost.cs` | holds windows, tray icon, menu and hotkeys together |
+| `src/MainWindow*.cs`, `src/QuickPanel.cs` | the windows |
+| `src/Language.cs`, `src/ui/German.txt` | languages |
+| `src/Legacy.cs` | takes over settings from versions before 2.1 |
+| `src/ui` | appearance (XAML) and legal notes |
+| `scripts` | build, test, app icon and images |
+| `docs` | guide, help, privacy, images and the website (`*.html`, add new pages to `sitemap.xml`), German versions in `docs/de` |
 
-## Aufrufe
+## Command line
 
-| Aufruf | Wirkung |
+| Call | Effect |
 |---|---|
-| `Display.exe --demo` | App ohne Gerät ausprobieren |
-| `Display.exe --tray` | versteckt starten |
-| `Display.exe links` | einzelner Befehl: `links`, `rechts`, `mitte`, `auf`, `zu`, `laptop`, `tablet`, `share`, `fav:1` bis `fav:6` |
-| `Display.exe status` | Winkel anzeigen, ohne etwas zu bewegen |
-| `Display.exe --vorschau Ordner [en]` | Bilder aller Seiten in beiden Designs erzeugen, mit erfundenen Daten |
+| `Display.exe --demo` | try the app without a device |
+| `Display.exe --tray` | start hidden |
+| `Display.exe left` | single command: `left`, `right`, `center`, `open`, `close`, `laptop`, `tablet`, `share`, `fav:1` to `fav:6` |
+| `Display.exe status` | show the angles without moving anything |
+| `Display.exe --preview folder [de]` | create images of all pages in both themes, with invented data |
 
-## Regeln
+## Add or change a text
 
-- Neue Bewegungen immer durch `Schutz.Befehl` führen und in `scripts/Testen.ps1` abdecken.
-- Am echten Motor nur testen, wenn jemand danebensitzt und Platz ist.
-- Keine Dateien oder Codeteile des Herstellers einchecken.
-- Keine fremden Symbole, Schriften oder Bibliotheken ohne passende Lizenz und Hinweis in `src/ui/Rechtliches.txt`.
-- Keine persönlichen Daten in Code, Bildern oder Commits. Bilder nur mit `scripts\Bilder.ps1` und `scripts\Animation.ps1` erzeugen.
-- Beiträge stehen unter der [MIT-Lizenz](LICENSE).
+1. Write the English text in the code as `Language.T("…")` or directly in the XAML.
+2. Add the line `English = German` to `src/ui/German.txt`. The tests report missing and unused entries.
 
-## Neue Version veröffentlichen
+## Rules
 
-1. Nummer in `src/Version.cs`, `CHANGELOG.md` und `.github/ISSUE_TEMPLATE/fehler.yml` anpassen und per Pull-Request auf `main` bringen.
-2. Tag setzen, zum Beispiel `git tag v2.1.0`, und hochladen: `git push origin v2.1.0`. Mit Zusatz, etwa `v2.1.0-beta.1`, wird es eine Vorabversion.
-3. GitHub baut, testet und veröffentlicht `Display.zip` mit Prüfsumme automatisch.
+- Every new movement goes through `Safety.Command` and gets a test in `scripts/Test.ps1`.
+- Test on a real motor only with someone sitting next to it and enough space.
+- No files or code from the manufacturer.
+- No third-party icons, fonts or libraries without a suitable license and a note in `src/ui/Legal.en.txt` and `src/ui/Legal.de.txt`.
+- No personal data in code, images or commits. Create images only with `scripts\Images.ps1` and `scripts\Animation.ps1`.
+- Contributions are licensed under the [MIT License](LICENSE).
+
+## Publish a new version
+
+1. Change the number in `src/Version.cs`, `CHANGELOG.md` and `.github/ISSUE_TEMPLATE/bug.yml` and bring it to `main` with a pull request.
+2. Create a tag, for example `git tag v2.1.0`, and push it: `git push origin v2.1.0`. With a suffix such as `v2.1.0-beta.1` it becomes a pre-release.
+3. GitHub builds, tests and publishes `Display.zip` with its checksum automatically.

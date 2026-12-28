@@ -1,4 +1,6 @@
 *.exe
+settings.ini
+settings.ini.new
+log.txt
 Einstellungen.ini
 Protokoll.txt
-Einstellungen.ini.neu

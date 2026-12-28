@@ -1,11 +1,11 @@
-# <img src="bilder/symbol.png" width="32" alt=""> Device protocol
+# <img src="images/app-icon.png" width="32" alt=""> Device protocol
 
-[Home](../README.en.md) · [Contributing](../CONTRIBUTING.en.md) · **Device protocol**
+[Home](../README.md) · [Contributing](../CONTRIBUTING.md) · **Device protocol**
 
-How the app talks to the hinge controller of the ThinkBook Plus G7 Auto Twist. This page describes what [`src/Motor.cs`](../src/Motor.cs) and [`src/Schutz.cs`](../src/Schutz.cs) send and read, tested with hinge firmware V24. It is not an official specification.
+How the app talks to the hinge controller of the ThinkBook Plus G7 Auto Twist. This page describes what [`src/Motor.cs`](../src/Motor.cs) and [`src/Safety.cs`](../src/Safety.cs) send and read, tested with hinge firmware V24. It is not an official specification.
 
 > [!WARNING]
-> The device has no emergency stop. Commands sent directly bypass every check of the app.
+> No command to stop a movement in progress is known. Commands sent directly bypass every check of the app.
 
 ## Connection
 
