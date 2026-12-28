@@ -1,0 +1,193 @@
+# German texts of the user interface: English = German. {0}, {1} … are placeholders, \n is a line break.
+
+# Windows and navigation
+Display quick panel = Display Schnellzugriff
+Pages = Seiten
+More pages = Weitere Seiten
+Control = Steuerung
+Favorites = Favoriten
+Hotkeys = Tastenkürzel
+Protection = Schutz
+Settings = Einstellungen
+About and license = Info und Lizenz
+Mode = Modus
+Lid and motor = Deckel und Motor
+Laptop = Laptop
+Tablet = Tablet
+Share = Share
+Open = Aufklappen
+Close = Zuklappen
+Motor lock = Motorsperre
+Left = Links
+Center = Mitte
+Right = Rechts
+To center = Zur Mitte
+Rotation angle = Drehwinkel
+Cancel = Abbrechen
+Open app = App öffnen
+The display is moving = Das Display bewegt sich
+Unlock = Entsperren
+Save = Merken
+Save current position = Aktuelle Stellung merken
+Save the current position as a favorite = Aktuelle Stellung als Favorit speichern
+Connecting … = Verbinde …
+Not connected = Nicht verbunden
+Lid open {0}° = Deckel {0}° offen
+{0}° left = {0}° links
+{0}° right = {0}° rechts
+{0}° to the left = {0}° nach links
+{0}° to the right = {0}° nach rechts
+{0}, lid {1}° = {0}, Deckel {1}°
+
+# Tray icon menu
+Lock motor = Motor sperren
+Quit = Beenden
+
+# Favorites page
+Favorite {0} = Favorit {0}
+Name of the favorite = Name des Favoriten
+Replace with the current position = Mit der aktuellen Stellung überschreiben
+Replace “{0}”? = „{0}“ überschreiben?
+The current position will be saved. = Gespeichert wird die aktuelle Stellung.
+Replace = Überschreiben
+Delete = Löschen
+Delete “{0}”? = „{0}“ löschen?
+Its hotkey will be deleted as well. = Sein Tastenkürzel wird mit gelöscht.
+“{0}” saved = „{0}“ gemerkt
+Display not ready = Display nicht bereit
+Saving requires a lid angle of {0}° to {1}° = Merken nur bei Deckelwinkel {0}° bis {1}°
+
+# Hotkeys page
+Rotate left = Links drehen
+Rotate right = Rechts drehen
+Lock and unlock motor = Motor sperren und entsperren
+Open quick panel = Schnellfenster öffnen
+Favorite 1 = Favorit 1
+Favorite 2 = Favorit 2
+Favorite 3 = Favorit 3
+Favorite 4 = Favorit 4
+Favorite 5 = Favorit 5
+Favorite 6 = Favorit 6
+Click to change = Zum Ändern anklicken
+Press the new combination. Del clears it, Esc cancels. = Neue Kombination drücken. Entf löscht, Esc bricht ab.
+Press keys … = Tasten drücken …
+Not set = Nicht belegt
+{0} (in use) = {0} (belegt)
+Used by another program = Von einem anderen Programm belegt
+Requires Ctrl, Alt or Win = Nur mit Strg, Alt oder Win möglich
+Used by AltGr, please choose other keys = Durch AltGr belegt, bitte andere Tasten wählen
+Already used: {0} = Schon vergeben: {0}
+Ctrl = Strg
+Shift = Umschalt
+Home = Pos1
+End = Ende
+Page Up = Bild ↑
+Page Down = Bild ↓
+Insert = Einfg
+Del = Entf
+Space = Leertaste
+Enter = Eingabe
+
+# Protection page
+Applies to hotkeys as well = Gilt auch für Tastenkürzel
+Lock after a blockage = Nach einer Blockade sperren
+Pause between movements = Pause zwischen Bewegungen
+Confirm twice = Zweimal bestätigen
+Only from the center = Nur aus der Mitte
+Limits = Grenzen
+Rotate to the left = Drehen nach links
+Share and tablet need 180° = Für Share und Tablet nötig: 180°
+Rotate to the right = Drehen nach rechts
+Rotate only from lid angle = Drehen erst ab Deckelwinkel
+
+# Settings page
+Language = Sprache
+Same as Windows = Wie Windows
+Start with Windows = Mit Windows starten
+Icon next to the clock = Symbol neben der Uhr
+Keep running after closing = Nach dem Schließen weiterlaufen
+Required for hotkeys = Für Tastenkürzel nötig
+Movement = Bewegung
+Rotation step = Drehschritt
+Align center = Mitte anpassen
+If the display is not straight in the center = Falls das Display in der Mitte nicht gerade steht
+Opening angle = Aufklappwinkel
+Default: 110° = Standard: 110°
+Alternative way for tablet and share = Ersatzweg für Tablet und Share
+Rotates to 180° if the device refuses the mode = Dreht auf 180°, wenn das Gerät den Modus ablehnt
+More = Weiteres
+Reset to defaults = Auf Standard zurücksetzen
+Favorites are kept = Favoriten bleiben erhalten
+Reset = Zurücksetzen
+Reset to defaults? = Auf Standard zurücksetzen?
+Favorites and the motor lock are kept. = Favoriten und Motorsperre bleiben erhalten.
+Quit app = App beenden
+Increase: {0} = {0} erhöhen
+Decrease: {0} = {0} verringern
+Not saved: {0} = Nicht gespeichert: {0}
+
+# About page
+Copy diagnostics = Diagnose kopieren
+Log and settings = Protokoll und Einstellungen
+All data stays on this device = Alle Daten bleiben auf diesem Gerät
+Open folder = Ordner öffnen
+Legal = Rechtliches
+License = Lizenz
+Diagnostics copied = Diagnose kopiert
+Clipboard is busy = Zwischenablage gerade belegt
+Rotation {0}, lid {1} = Drehwinkel {0}, Deckel {1}
+not connected = nicht verbunden
+, locked = , gesperrt
+Message = Meldung
+none = keine
+
+# Messages
+Motor locked = Motor gesperrt
+Motor unlocked = Motor entsperrt
+Motor controller not ready yet = Motorsteuerung noch nicht bereit
+Trigger again to close = Zum Zuklappen noch einmal auslösen
+Unexpected error: {0} = Unerwarteter Fehler: {0}
+Motor controller not found = Motorsteuerung nicht gefunden
+Motor controller not reachable = Motorsteuerung nicht erreichbar
+Motor controller does not respond = Motorsteuerung antwortet nicht
+Another command is still running = Ein anderer Befehl läuft noch
+The display is still moving = Das Display bewegt sich noch
+Command not sent = Befehl nicht gesendet
+Device does not respond to the command = Gerät antwortet nicht auf den Befehl
+Target not reached after 25 seconds = Ziel nach 25 Sekunden nicht erreicht
+Left limit reached = Grenze links erreicht
+Right limit reached = Grenze rechts erreicht
+Left limit is below 180° = Grenze links steht unter 180°
+Lid only open {0}° = Deckel nur {0}° offen
+Lid only open {0}°, rotation starts at {1}° = Deckel nur {0}° offen, Drehen ab {1}°
+Lid too far open ({0}°). Choose “Laptop” first = Deckel zu weit offen ({0}°). Erst „Laptop“ wählen
+Closing only from the center = Zuklappen nur aus der Mitte
+Favorite not found = Favorit nicht gefunden
+“{0}” is outside the limits = „{0}“ liegt außerhalb der Grenzen
+Unknown action: {0} = Unbekannte Aktion: {0}
+{0} not possible right now (code 5) = {0} gerade nicht möglich (Code 5)
+{0} not possible right now (code 5). Turn on the alternative way in the settings = {0} gerade nicht möglich (Code 5). Ersatzweg in den Einstellungen einschalten
+Rotated. Now fold it down by hand = Gedreht. Jetzt von Hand herunterklappen
+Movement refused by the device (error {0}/{1}) = Bewegung vom Gerät abgelehnt (Fehler {0}/{1})
+Blocked at {0}, lid {1}° (target {2}) = Blockiert bei {0}, Deckel {1}° (Ziel {2})
+{0}. Motor locked = {0}. Motor gesperrt
+Settings cannot be read right now = Einstellungen gerade nicht lesbar
+Rotation {0}°, lid {1}°, motor running = Drehwinkel {0}°, Deckel {1}°, Motor läuft
+Rotation {0}°, lid {1}°, motor idle = Drehwinkel {0}°, Deckel {1}°, Motor steht
+
+# Installation
+Install Display = Display installieren
+Update Display = Display aktualisieren
+Install = Installieren
+Update = Aktualisieren
+unknown = unbekannt
+Motor controller not found. Only the ThinkBook Plus G7 Auto Twist is supported. = Motorsteuerung nicht gefunden. Unterstützt wird nur das ThinkBook Plus G7 Auto Twist.
+Display is still running. Please quit it and try again. = Display läuft noch. Bitte beenden und erneut versuchen.
+Control the motorized display = Motorisiertes Display steuern
+Uninstall Display?\n\nSettings and favorites will be deleted. = Display deinstallieren?\n\nEinstellungen und Favoriten werden gelöscht.
+Display has been removed. = Display wurde entfernt.
+
+# Samples for the images
+Desk = Schreibtisch
+Meeting = Besprechung
+Sofa = Sofa

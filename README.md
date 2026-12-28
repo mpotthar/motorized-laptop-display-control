@@ -2,115 +2,118 @@
 
 # Motorized Laptop Display Control
 
-<img src="docs/bilder/titel.png" width="100%" alt="Motorized Laptop Display Control: App zum Drehen des Displays im Lenovo ThinkBook Plus G7 Auto Twist">
+<img src="docs/images/en/hero.png" width="100%" alt="Motorized Laptop Display Control: app to rotate the screen of the Lenovo ThinkBook Plus G7 Auto Twist">
 
-Windows-App zum Drehen, Auf- und Zuklappen des motorisierten Displays<br>im **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, Typ 22A9)
+Windows app to rotate, open and close the motorized display<br>of the **Lenovo ThinkBook Plus Gen 7 Auto Twist** (G7, type 22A9)
 
 <a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="https://img.shields.io/github/v/release/mpotthar/motorized-laptop-display-control?label=Version&color=2563eb" alt="Version"></a>
-<a href="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml"><img src="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/bauen.yml/badge.svg?branch=main" alt="Build"></a>
+<a href="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/build.yml"><img src="https://github.com/mpotthar/motorized-laptop-display-control/actions/workflows/build.yml/badge.svg?branch=main" alt="Build"></a>
 <img src="https://img.shields.io/badge/Windows-11-2563eb" alt="Windows 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/mpotthar/motorized-laptop-display-control?color=2563eb" alt="MIT"></a>
 
-<a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="docs/bilder/laden.svg" width="290" alt="Für Windows 11 herunterladen"></a>
+<a href="https://github.com/mpotthar/motorized-laptop-display-control/releases/latest"><img src="docs/images/en/download.svg" width="290" alt="Download for Windows 11"></a>
 
-[Anleitung](docs/anleitung.md) · [Hilfe](docs/hilfe.md) · [Datenschutz](docs/datenschutz.md) · [Webseite](https://mpotthar.github.io/motorized-laptop-display-control/de.html) · [English](README.en.md)
+[Guide](docs/guide.md) · [Help](docs/help.md) · [Privacy](docs/privacy.md) · [Website](https://mpotthar.github.io/motorized-laptop-display-control/) · [Deutsch](README.de.md)
 
 </div>
 
-Kostenlose Open-Source-App, mit der du den Motor im Scharnier selbst steuerst: Bildschirm drehen, auf- und zuklappen per Klick, Tastenkürzel oder Favorit, ganz ohne Sprachbefehl.
+Free, open-source app to control the hinge motor yourself: rotate, open and close the screen by click, hotkey or saved position, no voice command needed. The app follows your Windows language (English or German).
 
-## Funktionen
+## Features
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/drehen-dunkel.svg"><img src="docs/bilder/funktionen/de/drehen-hell.svg" width="204" alt="Drehen und Klappen: mit Live-Anzeige der Winkel"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/schnellfenster-dunkel.svg"><img src="docs/bilder/funktionen/de/schnellfenster-hell.svg" width="204" alt="Schnellfenster: direkt an der Taskleiste"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/favoriten-dunkel.svg"><img src="docs/bilder/funktionen/de/favoriten-hell.svg" width="204" alt="Favoriten: für bis zu sechs Stellungen"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/tasten-dunkel.svg"><img src="docs/bilder/funktionen/de/tasten-hell.svg" width="204" alt="Tastenkürzel: frei belegbar, überall in Windows"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/modi-dunkel.svg"><img src="docs/bilder/funktionen/de/modi-hell.svg" width="204" alt="Modi: Laptop, Tablet und Share"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/schutz-dunkel.svg"><img src="docs/bilder/funktionen/de/schutz-hell.svg" width="204" alt="Schutz: Winkelgrenzen und Motorsperre"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/anpassen-dunkel.svg"><img src="docs/bilder/funktionen/de/anpassen-hell.svg" width="204" alt="Anpassbar: Mitte, Drehschritt, Aufklappwinkel"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/funktionen/de/design-dunkel.svg"><img src="docs/bilder/funktionen/de/design-hell.svg" width="204" alt="Design: hell, dunkel oder hoher Kontrast"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/rotate-dark.svg"><img src="docs/images/en/features/rotate-light.svg" width="204" alt="Rotate and tilt: with live angles"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/quick-panel-dark.svg"><img src="docs/images/en/features/quick-panel-light.svg" width="204" alt="Quick panel: right at the taskbar"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/favorites-dark.svg"><img src="docs/images/en/features/favorites-light.svg" width="204" alt="Favorites: for up to six positions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/hotkeys-dark.svg"><img src="docs/images/en/features/hotkeys-light.svg" width="204" alt="Global hotkeys: freely assignable"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/modes-dark.svg"><img src="docs/images/en/features/modes-light.svg" width="204" alt="Modes: laptop, tablet and share"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/protection-dark.svg"><img src="docs/images/en/features/protection-light.svg" width="204" alt="Protection: angle limits and motor lock"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/adjust-dark.svg"><img src="docs/images/en/features/adjust-light.svg" width="204" alt="Adjustable: center, rotation step, opening angle"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/features/design-dark.svg"><img src="docs/images/en/features/design-light.svg" width="204" alt="Themes: light, dark or high contrast"></picture>
 </div>
 
 <div align="center">
 
-<img src="docs/bilder/demo.png" width="720" alt="Animation: Die App dreht das Display zu Favoriten, in den Share-Modus und zurück">
+<img src="docs/images/en/demo.png" width="720" alt="Animation: the app rotates the display to saved positions, share mode and back">
 
 </div>
 
-## Bewegung
+## Movement
 
-<img src="docs/bilder/drehung.svg" align="right" width="230" alt="Animation: Das Display dreht sich, von oben gesehen">
+<img src="docs/images/rotation.svg" align="right" width="230" alt="Animation: the display rotates, seen from above">
 
-Das Display dreht bis zu 180° nach links und 90° nach rechts. Beide Grenzen lassen sich enger stellen.
+The display rotates up to 180° to the left and 90° to the right. Both limits can be set lower.
 
-- **Laptop** richtet das Display zu dir aus.
-- **Share** dreht es zum Gegenüber.
-- **Tablet** dreht es um und legt es flach auf das Gerät. Zurück geht es nur über **Laptop**, Drehen ist so lange gesperrt.
+- **Laptop** turns the display towards you.
+- **Share** turns it to the person opposite.
+- **Tablet** turns it around and lays it flat on the device. The only way back is **Laptop**, everything else is locked until then.
 
-Meldet das Gerät eine Blockade, sperrt die App den Motor, bis du ihn wieder freigibst.
+If the device reports a blockage, the app locks the motor until you release it.
 
 <br clear="right">
 
 ## Installation
 
-1. [Display.zip](../../releases/latest) herunterladen und öffnen.
-2. `Display.exe` im Ordner **Display** starten. [Windows warnt vor der Datei?](docs/hilfe.md#windows-warnt-vor-der-datei)
-3. **Installieren** klicken.
+1. Download [Display.zip](../../releases/latest) and open it.
+2. Run `Display.exe` in the **Display** folder. [Windows warns about the file?](docs/help.md#windows-warns-about-the-file)
+3. Click **Install**.
 
 > [!WARNING]
-> Vor dem Bewegen Platz um das Display schaffen. Einen Not-Halt gibt es nicht.
+> Clear the space around the display before moving it. The device stops when it is blocked, but do not rely on it. The app cannot stop a movement in progress.
 
-| Voraussetzung | |
+| Requirement | |
 |---|---|
-| Gerät | ThinkBook Plus G7 Auto Twist (Typ 22A9), getestet mit Scharnier-Firmware V24 |
+| Device | ThinkBook Plus G7 Auto Twist (type 22A9), tested with hinge firmware V24 |
 | System | Windows 11 |
-| Rechte | normales Benutzerkonto |
-| Internet | nicht nötig, die App baut keine Verbindung auf |
+| Permissions | standard user account |
+| Internet | not needed, the app makes no connections |
 
-## Einblicke
+## Screenshots
 
-| Favoriten | Schutz |
+| Favorites | Protection |
 |:---:|:---:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/favoriten-dunkel.png"><img src="docs/bilder/favoriten-hell.png" width="420" alt="Seite Favoriten"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schutz-dunkel.png"><img src="docs/bilder/schutz-hell.png" width="420" alt="Seite Schutz"></picture> |
-| **Tastenkürzel** | **Schnellfenster** |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/tasten-dunkel.png"><img src="docs/bilder/tasten-hell.png" width="420" alt="Seite Tastenkürzel"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/bilder/schnellfenster-dunkel.png"><img src="docs/bilder/schnellfenster-hell.png" width="420" alt="Schnellfenster"></picture> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/favorites-dark.png"><img src="docs/images/en/favorites-light.png" width="420" alt="Favorites page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/protection-dark.png"><img src="docs/images/en/protection-light.png" width="420" alt="Protection page"></picture> |
+| **Hotkeys** | **Quick panel** |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/hotkeys-dark.png"><img src="docs/images/en/hotkeys-light.png" width="420" alt="Hotkeys page"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/quick-panel-dark.png"><img src="docs/images/en/quick-panel-light.png" width="420" alt="Quick panel"></picture> |
 
-## Standard-Tastenkürzel
+## Default hotkeys
 
-| Kürzel | Aktion |
+| Hotkey | Action |
 |---|---|
-| <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Drehen |
-| <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>Pos1</kbd> | Zur Mitte |
-| <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / Tablet / Share |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Rotate |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Home</kbd> | Center |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> / <kbd>T</kbd> / <kbd>S</kbd> | Laptop / tablet / share |
 
-## Fragen und Probleme
+## FAQ
 
-**Läuft die App auf anderen Notebooks?** Nein, nur auf dem ThinkBook Plus G7 Auto Twist. Ansehen geht auf jedem PC mit Windows 11 über `Display.exe --demo`.
+**Does it work on other laptops?** No, only on the ThinkBook Plus G7 Auto Twist. `Display.exe --demo` lets you try the interface on any Windows 11 PC.
 
-**Wie steuere ich den Motor im ThinkBook Plus Gen 7 Auto Twist?** App installieren, dann im Fenster, über das Symbol neben der Uhr oder per Tastenkürzel den Winkel wählen.
+**How do I control the motor of the ThinkBook Plus Gen 7 Auto Twist?** Install the app, then pick the angle in the window, from the tray icon or with a hotkey.
 
-**Lässt sich der Bildschirm ohne Sprachbefehl drehen?** Ja, mit Maus, Touch oder Tastatur.
+**Can I rotate the screen without voice commands?** Yes, with mouse, touch or keyboard.
 
-**Das Display dreht sich nicht?** Meist ist der Motor gesperrt oder der Deckel zu wenig oder zu weit offen. Die App zeigt den Grund an.
+**The display does not rotate?** Usually the motor is locked, or the lid is not open enough or too far open. The app shows the reason.
 
-- [Windows warnt vor der Datei](docs/hilfe.md#windows-warnt-vor-der-datei)
-- [Was eine Meldung bedeutet](docs/hilfe.md#meldungen)
-- [Tablet oder Share geht nicht](docs/anleitung.md#tablet-und-share)
-- [Fehler melden oder Idee vorschlagen](../../issues/new/choose)
+- [Windows warns about the file](docs/help.md#windows-warns-about-the-file)
+- [What a message means](docs/help.md#messages)
+- [Tablet or share does not work](docs/guide.md#tablet-and-share)
+- [Report a bug or suggest an idea](../../issues/new/choose)
 
-## Entwicklung
+## Build
 
-C# und WPF, ohne fremde Bibliotheken. Gebaut wird mit dem Compiler, der in Windows 11 enthalten ist:
+C# and WPF without third-party libraries, built with the compiler included in Windows 11:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Bauen.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\Build.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\Test.ps1
 ```
 
-[Mitentwickeln](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md) · [Sicherheit](SECURITY.md)
+`Display.exe --demo` runs without a device.
 
-## Lizenz und Haftung
+[Contributing](CONTRIBUTING.md) · [Device protocol](docs/device-protocol.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-Die Bereitstellung erfolgt unentgeltlich im vorliegenden Zustand („as is“) unter Ausschluss jeglicher Gewährleistung und Garantie. Die Nutzung erfolgt auf eigene Gefahr. Die Haftung für Schäden, insbesondere am Gerät, an Motor, Scharnier und Display, sowie für Datenverlust ist ausgeschlossen, soweit gesetzlich zulässig. Maßgeblich ist der Text der [MIT-Lizenz](LICENSE).
+## License and liability
 
-Inoffizielles Projekt, nicht mit Lenovo verbunden. Lenovo und ThinkBook sind Marken ihrer Inhaber.
+The software is provided free of charge and “as is”, without warranty of any kind. Use is at your own risk. Liability for damages, in particular to the device, its motor, hinge and display, and for loss of data is excluded to the maximum extent permitted by law. The [MIT License](LICENSE) is authoritative.
+
+Unofficial project, not affiliated with Lenovo. Lenovo and ThinkBook are trademarks of their owners.

@@ -1,0 +1,36 @@
+name: Report a bug
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or German, both are fine. Please leave out personal data such as names, serial numbers or user paths.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown under "About and license"
+      placeholder: 2.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Which button or hotkey? What did the message say?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Matching lines from log.txt
+      description: Located in %LOCALAPPDATA%\Programs\MotorizedDisplayControl. Only the lines about the problem.
+      render: text
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Privacy
+      options:
+        - label: I have checked that no personal data is included.
+          required: true
