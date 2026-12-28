@@ -1,4 +1,4 @@
-// Spricht die Motorsteuerung (USB-HID 17EF:F010) an: Status lesen, Befehle senden, Ergebnis prüfen.
+// Talks to the motor controller (USB HID 17EF:F010): reads the status, sends commands, checks the result.
 using Microsoft.Win32.SafeHandles;
 using System;
 using System.IO;
@@ -7,7 +7,7 @@ using System.Threading;
 
 class Motor : IDisposable
 {
-    public const int MaxLinks = 180, MaxRechts = -90;
+    public const int MaxLeft = 180, MaxRight = -90;
     [DllImport("hid.dll")]
     static extern void HidD_GetHidGuid(out Guid g);
     [DllImport("hid.dll")]
@@ -25,8 +25,8 @@ class Motor : IDisposable
     [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
     static extern int CM_Get_Device_Interface_ListW(ref Guid g, string d, char[] b, int n, int f);
     public int X, Y;
-    public bool Laeuft;
-    public Action Neu;
+    public bool Moving;
+    public Action StatusReceived;
     SafeFileHandle dev;
     int outLen, inLen;
     FileStream fs;
@@ -70,7 +70,7 @@ class Motor : IDisposable
             h.Close();
         }
 
-        throw new Exception(Sprache.T("Motorsteuerung nicht gefunden"));
+        throw new Exception(Language.T("Motor controller not found"));
     }
 
     public void Dispose()
@@ -90,7 +90,7 @@ class Motor : IDisposable
         rd = fs.BeginRead(buf, 0, buf.Length, null, null);
     }
 
-    byte[] Lies(int ms)
+    byte[] Read(int ms)
     {
         if (!rd.AsyncWaitHandle.WaitOne(ms))
             return null;
@@ -100,14 +100,14 @@ class Motor : IDisposable
         return b;
     }
 
-    // Protokoll.txt: Befehle und Antworten (ohne Statusabfragen), hoechstens 200 KB.
-    static void Notiz(string t)
+    // log.txt: commands and responses (without status polls), 200 KB at most.
+    static void Log(string t)
     {
-        if (Einst.Demo)
+        if (Settings.Demo)
             return;
         try
         {
-            string p = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Einst.Exe), "Protokoll.txt");
+            string p = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Settings.Exe), "log.txt");
             if (File.Exists(p) && new FileInfo(p).Length > 200000)
                 File.Delete(p);
             File.AppendAllText(p, DateTime.Now.ToString("dd.MM. HH:mm:ss.fff ") + t + Environment.NewLine);
@@ -120,173 +120,173 @@ class Motor : IDisposable
         }
     }
 
-    bool Sende(byte[] cmd)
+    bool Send(byte[] cmd)
     {
         if (cmd[1] != 0x01)
-            Notiz("-> " + BitConverter.ToString(cmd) + "  bei Drehwinkel " + X + ", Deckel " + Y);
+            Log("-> " + BitConverter.ToString(cmd) + "  at rotation " + X + ", lid " + Y);
         var o = new byte[outLen];
         Array.Copy(cmd, o, cmd.Length);
         return HidD_SetOutputReport(dev, o, o.Length);
     }
 
-    bool Auswerten(byte[] b)
+    bool ParseStatus(byte[] b)
     {
         if (b[0] != 0x56 || b[1] != 0x01)
             return false;
         uint lo = BitConverter.ToUInt32(b, 2), hi = BitConverter.ToUInt32(b, 6);
         X = (int)(lo << 18) >> 22;
         Y = (int)(hi << 22) >> 22;
-        Laeuft = (lo & 15) == 2 || (lo >> 28) == 2;
-        if (Neu != null)
-            Neu();
+        Moving = (lo & 15) == 2 || (lo >> 28) == 2;
+        if (StatusReceived != null)
+            StatusReceived();
         return true;
     }
 
     public void Status()
     {
-        // Alte Meldungen verwerfen, aber nicht endlos: Ein gestörtes Gerät könnte ununterbrochen senden.
-        var ende = DateTime.UtcNow.AddSeconds(1);
-        while (DateTime.UtcNow < ende && Lies(5) != null)
+        // Drop old messages, but not forever: a faulty device could send without a pause.
+        var end = DateTime.UtcNow.AddSeconds(1);
+        while (DateTime.UtcNow < end && Read(5) != null)
         {
         }
 
-        if (!Sende(new byte[] { 0x56, 0x01 }))
-            throw new Exception(Sprache.T("Motorsteuerung nicht erreichbar"));
-        ende = DateTime.UtcNow.AddSeconds(2);
-        while (DateTime.UtcNow < ende)
+        if (!Send(new byte[] { 0x56, 0x01 }))
+            throw new Exception(Language.T("Motor controller not reachable"));
+        end = DateTime.UtcNow.AddSeconds(2);
+        while (DateTime.UtcNow < end)
         {
-            var b = Lies(100);
-            if (b != null && Auswerten(b))
+            var b = Read(100);
+            if (b != null && ParseStatus(b))
                 return;
         }
 
-        throw new Exception(Sprache.T("Motorsteuerung antwortet nicht"));
+        throw new Exception(Language.T("Motor controller does not respond"));
     }
 
-    // Prueft nach dem Ende einer Drehung, ob das Ziel erreicht ist. Bleibt das Display vorher stehen, war etwas im Weg.
-    void Angekommen(bool drehen, int ziel, int zielY)
+    // Checks after a rotation whether the target was reached. If the display stops earlier, something was in the way.
+    void WaitForArrival(bool rotate, int target, int targetLid)
     {
         for (int i = 0;; i++)
         {
             Status();
             try
             {
-                if (!drehen || Schutz.AmZiel(i, Laeuft, X, ziel, Y, zielY))
+                if (!rotate || Safety.AtTarget(i, Moving, X, target, Y, targetLid))
                     return;
             }
             catch (Exception)
             {
-                Notiz("Ziel " + ziel + "/" + zielY + " nicht erreicht, steht bei " + X + "/" + Y);
+                Log("target " + target + "/" + targetLid + " not reached, stopped at " + X + "/" + Y);
                 throw;
             }
 
-            Thread.Sleep(Schutz.Takt);
+            Thread.Sleep(Safety.PollMs);
         }
     }
 
-    public void Ausfuehren(string aktion)
+    public void Execute(string action)
     {
-        bool neu;
-        using (var mx = new Mutex(true, "Local\\DisplaySteuerung", out neu))
+        bool fresh;
+        using (var mx = new Mutex(true, "Local\\DisplayControl", out fresh))
         {
-            if (!neu)
-                throw new Exception(Sprache.T("Ein anderer Befehl läuft noch"));
-            if (aktion == "auf")
+            if (!fresh)
+                throw new Exception(Language.T("Another command is still running"));
+            if (action == "open")
                 Status();
-            Schutz.Ablauf(aktion, Einzel, () => X, () => Y);
+            Safety.Sequence(action, RunSingle, () => X, () => Y);
         }
     }
 
-    // Fuehrt einen Befehl aus. Rueckgabe: Antwortcode des Geraets bei Modus-Befehlen (0 erledigt, 4 war schon dort, 5 nicht ausgefuehrt).
-    int Einzel(string aktion)
+    // Runs one command. Returns the response code of the device for mode commands (0 done, 4 already there, 5 not executed).
+    int RunSingle(string action)
     {
         Status();
-        for (int i = 0; Laeuft && i < 20; i++)
+        for (int i = 0; Moving && i < 20; i++)
         {
             Thread.Sleep(250);
             Status();
         }
 
-        if (Laeuft)
-            throw new Exception(Sprache.T("Das Display bewegt sich noch"));
+        if (Moving)
+            throw new Exception(Language.T("The display is still moving"));
         string info;
-        int ziel, zielY;
-        var cmd = Schutz.Befehl(aktion, X, Y, out ziel, out zielY, out info);
+        int target, targetLid;
+        var cmd = Safety.Command(action, X, Y, out target, out targetLid, out info);
         if (cmd == null)
             return 0;
-        bool fahrt = cmd[1] == 0x02 && zielY != Y;
+        bool lidMoves = cmd[1] == 0x02 && targetLid != Y;
         int x0 = X, y0 = Y, xv = X, yv = Y;
-        bool bewegt = false, zweiter = false;
-        if (!Sende(cmd))
-            throw new Exception(Sprache.T("Befehl nicht gesendet"));
-        // Manche Befehle bestaetigt das Geraet spaet oder gar nicht: dann zaehlt, ob es sich bewegt hat und wieder steht.
-        DateTime start = DateTime.UtcNow, ruhe = start, naechste = start.AddMilliseconds(250);
+        bool moved = false, retried = false;
+        if (!Send(cmd))
+            throw new Exception(Language.T("Command not sent"));
+        // The device confirms some commands late or not at all. What counts then is whether it has moved and stopped again.
+        DateTime start = DateTime.UtcNow, lastMotion = start, nextPoll = start.AddMilliseconds(250);
         while (true)
         {
-            var jetzt = DateTime.UtcNow;
-            if (jetzt >= naechste)
+            var now = DateTime.UtcNow;
+            if (now >= nextPoll)
             {
-                Sende(new byte[] { 0x56, 0x01 });
-                naechste = DateTime.UtcNow.AddMilliseconds(250);
+                Send(new byte[] { 0x56, 0x01 });
+                nextPoll = DateTime.UtcNow.AddMilliseconds(250);
             }
 
-            var b = Lies(50);
-            jetzt = DateTime.UtcNow;
+            var b = Read(50);
+            now = DateTime.UtcNow;
             if (b != null && b[0] == 0x56 && b[1] == cmd[1])
             {
-                Notiz("<- " + BitConverter.ToString(b, 0, 10));
+                Log("<- " + BitConverter.ToString(b, 0, 10));
                 int fx = (int)(BitConverter.ToUInt32(b, 2) >> 26) & 3, fy = (int)(BitConverter.ToUInt32(b, 6) >> 22) & 3;
-                bool fehler = fx != 0 || fy != 0;
-                if (fehler)
+                bool error = fx != 0 || fy != 0;
+                if (error)
                     try
                     {
-                        Status(); // wo steht das Display jetzt?
+                        Status(); // where is the display now?
                     }
                     catch (Exception)
                     {
-                        // Ohne Antwort zählt der zuletzt gemeldete Winkel. Die Sperre darf daran nicht scheitern.
+                        // Without a response the last reported angle counts. The lock must not fail because of that.
                     }
 
-                // Nur ein Befehl, den das Gerät gar nicht angenommen hat, wird wiederholt. Gegen ein Hindernis fährt der Motor nicht noch einmal.
-                if (fehler && cmd[1] == 0x02 && !zweiter && !fahrt && !bewegt && !Schutz.IstBlockade(fx, fy, x0, y0, X, Y))
+                // Only a command that the device did not accept at all is repeated. The motor never tries again against an obstacle.
+                if (error && cmd[1] == 0x02 && !retried && !lidMoves && !moved && !Safety.IsBlockage(fx, fy, x0, y0, X, Y))
                 {
-                    zweiter = true;
-                    cmd = Schutz.Drehbefehl(ziel, -1);
-                    start = ruhe = DateTime.UtcNow;
-                    if (!Sende(cmd))
-                        throw new Exception(Sprache.T("Befehl nicht gesendet"));
+                    retried = true;
+                    cmd = Safety.RotateCommand(target, -1);
+                    start = lastMotion = DateTime.UtcNow;
+                    if (!Send(cmd))
+                        throw new Exception(Language.T("Command not sent"));
                     continue;
                 }
 
-                if (fehler && bewegt)
-                    throw Schutz.Blockade(X, ziel, Y, fahrt ? zielY : -1);
-                if (fehler)
-                    throw Schutz.Geraetefehler(fx, fy, x0, y0, X, Y, ziel, fahrt ? zielY : -1);
-                Angekommen(cmd[1] == 0x02, ziel, fahrt ? zielY : -1);
+                if (error && moved)
+                    throw Safety.Blockage(X, target, Y, lidMoves ? targetLid : -1);
+                if (error)
+                    throw Safety.DeviceError(fx, fy, x0, y0, X, Y, target, lidMoves ? targetLid : -1);
+                WaitForArrival(cmd[1] == 0x02, target, lidMoves ? targetLid : -1);
                 return cmd[1] == 0x04 ? b[2] & 15 : 0;
             }
 
-            if (b != null && Auswerten(b))
+            if (b != null && ParseStatus(b))
             {
-                if (Math.Abs(X - xv) > 1 || Math.Abs(Y - yv) > 1 || Laeuft)
+                if (Math.Abs(X - xv) > 1 || Math.Abs(Y - yv) > 1 || Moving)
                 {
-                    ruhe = jetzt;
+                    lastMotion = now;
                     xv = X;
                     yv = Y;
                 }
 
                 if (Math.Abs(X - x0) > 2 || Math.Abs(Y - y0) > 2)
-                    bewegt = true;
-                if (bewegt && (jetzt - ruhe).TotalSeconds > 2.5)
+                    moved = true;
+                if (moved && (now - lastMotion).TotalSeconds > 2.5)
                 {
-                    Angekommen(cmd[1] == 0x02, ziel, fahrt ? zielY : -1);
+                    WaitForArrival(cmd[1] == 0x02, target, lidMoves ? targetLid : -1);
                     return 0;
                 }
             }
 
-            double t = (jetzt - start).TotalSeconds;
-            if (!bewegt && t > 8 || t > 30)
-                throw new Exception(Sprache.T("Gerät antwortet nicht auf den Befehl"));
+            double t = (now - start).TotalSeconds;
+            if (!moved && t > 8 || t > 30)
+                throw new Exception(Language.T("Device does not respond to the command"));
         }
     }
 }

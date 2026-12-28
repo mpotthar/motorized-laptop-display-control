@@ -1,0 +1,11 @@
+name: Suggest an idea
+description: A new feature or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the app be able to do, and how does it help you?
+      description: English or German, both are fine.
+    validations:
+      required: true

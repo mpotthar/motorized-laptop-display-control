@@ -10,6 +10,6 @@ trim_trailing_whitespace = true
 [*.{xaml,yml,svg}]
 indent_size = 2
 
-# Windows PowerShell 5.1 liest Umlaute nur mit BOM richtig
+# Windows PowerShell 5.1 needs a BOM to read special characters correctly
 [*.ps1]
 charset = utf-8-bom
